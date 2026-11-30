@@ -327,6 +327,7 @@ def page_html():
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script defer src="assets/common.js"></script>
   <script defer src="assets/playbook.js"></script>
+  <script defer src="assets/pages.js"></script>
 </head>
 <!-- 자동 생성 파일 — tools/playbook_content.py 를 고친 뒤 python3 tools/make_playbook.py 로 다시 만드세요. -->
 <body class="pb-page bk-desk">
@@ -379,7 +380,7 @@ def page_html():
     <div class="wrap">{toc}</div>
   </nav>
 
-  <main class="wrap">
+  <main class="wrap" data-bk-pages="playbook">
     <section class="sec pb-unit" id="p-start" aria-labelledby="h-start">
       <div class="sec-h">
         <p class="k">시험장</p>
