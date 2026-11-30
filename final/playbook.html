@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>유형별 풀이 행동강령 — 공학수학2 기말고사 (Ch.12, 15, 17–19)</title>
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+  .pb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
+  .pb-card{
+    border:1px solid rgba(255,255,255,.12);border-radius:16px;
+    padding:18px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:10px;
+  }
+  .pb-tag{
+    display:inline-block;width:fit-content;font-size:.78rem;padding:3px 10px;border-radius:999px;
+    background:rgba(240,192,80,.15);border:1px solid rgba(240,192,80,.35);color:#f5d07a;font-weight:700;
+  }
+  .pb-card h3{margin:0;font-size:1.08rem}
+  .pb-steps{margin:0;padding-left:18px;line-height:1.6}
+  .pb-steps li{margin-bottom:5px}
+  .pb-trap{
+    padding:10px 12px;border-radius:10px;
+    background:rgba(155,28,49,.18);border-left:3px solid #e0526a;font-size:.9rem;line-height:1.55;
+  }
+  .pb-trap strong{color:#ff9dad}
+  .pb-check-row{margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
+  .pb-check-row label{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="site-hd">
+  <div class="inner">
+    <a class="brand" href="index.html">공학수학2 기말고사 <small>Ch.12 · Ch.15 · Ch.17–19</small></a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="index.html">홈</a>
+      <a href="concepts.html">개념 · 유형</a>
+      <a href="bank.html">문제 은행</a>
+      <a href="mock.html?set=1">모의고사</a>
+      <a href="playbook.html" aria-current="page">풀이 행동강령</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="chapter">
+    <h2><span class="n">PLAY</span>유형별 풀이 행동강령<small>시험장에서 막혔을 때 꺼내 쓰는 의사결정 루틴</small></h2>
+    <p class="lead">각 문제 유형을 마주했을 때 **어떤 정리·공식·순서로 진입해야 하는지**와 **자주 걸리는 함정**을 행동강령 형태로 정리했습니다.</p>
+
+    <div class="pb-grid" id="pb-grid">
+      <article class="pb-card">
+        <span class="pb-tag">행동강령 01 · Ch.12</span>
+        <h3>푸리에 급수(FS) · 반구간 전개(FCS/FSS)</h3>
+        <ol class="pb-steps">
+          <li>구간이 $[-p, p]$ 이면 우함수·기함수 판별로 $a_n$ 또는 $b_n$ 을 먼저 $0$ 으로 날립니다.</li>
+          <li>$(0, L)$ 반구간 문제에서 코사인 요구 시 우함수 확장, 사인 요구 시 기함수 확장 후 계수를 구합니다.</li>
+          <li>급수 합 문제에서는 급수를 완성한 뒤 특정 $x$ 값($0, L, \pm p$ 등)을 대입하고, 불연속점에서는 $\frac{f(x^+)+f(x^-)}{2}$ 를 적용합니다.</li>
+        </ol>
+        <div class="pb-trap"><strong>실수 방지:</strong> 기함수 적분을 $2\int_0^p$ 로 쓰거나, 우함수 적분을 $0$ 으로 두는 부호·대칭 착오를 먼저 검산하세요.</div>
+        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb1"> 루틴 숙지 완료</label></div>
+      </article>
+
+      <article class="pb-card">
+        <span class="pb-tag">행동강령 02 · Ch.15</span>
+        <h3>푸리에 변환·역변환 & 이상적분</h3>
+        <ol class="pb-steps">
+          <li>Zill 교재 기준 계수($\frac{1}{2\pi}$, $\frac{2}{\pi}$)와 지수 부호($e^{i\alpha x}$ vs $e^{-i\alpha x}$)를 먼저 확인합니다.</li>
+          <li>$e^{-ax}\cos(\alpha x)$, $e^{-ax}\sin(\alpha x)$ 적분표를 활용해 $\mathcal{F}_c$, $\mathcal{F}_s$ 변환 쌍을 확보합니다.</li>
+          <li>역변환 공식에 $x$ 값을 대입하여 원하는 실수 이상적분 형태를 뽑아냅니다.</li>
+        </ol>
+        <div class="pb-trap"><strong>실수 방지:</strong> 코사인/사인 변환 정의식 앞에 $\frac{2}{\pi}$ 가 붙는지, 역변환 식 앞에 붙는지 혼동하지 마세요.</div>
+        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb2"> 루틴 숙지 완료</label></div>
+      </article>
+
+      <article class="pb-card">
+        <span class="pb-tag">행동강령 03 · Ch.17</span>
+        <h3>해석성 판별 & 복소 초월방정식</h3>
+        <ol class="pb-steps">
+          <li>$f(z) = u(x,y) + iv(x,y)$ 로 나눈 뒤 코시-리만 방정식 $u_x = v_y$, $u_y = -v_x$ 를 세웁니다.</li>
+          <li>C-R 성립 집합이 **열린 원판(근방)**을 포함하는지 확인합니다. 점이나 직선 위에서만 성립하면 **nowhere analytic**입니다.</li>
+          <li>조화켤레 $v$ 는 $v_y = u_x$ 적분 후 $v_x = -u_y$ 로 $h'(x)$ 를 맞춰 구합니다.</li>
+        </ol>
+        <div class="pb-trap"><strong>실수 방지:</strong> 한 점에서 미분가능하다고 해서 곧바로 해석적(analytic)이라고 단정하지 마세요.</div>
+        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb3"> 루틴 숙지 완료</label></div>
+      </article>
+
+      <article class="pb-card">
+        <span class="pb-tag">행동강령 04 · Ch.18</span>
+        <h3>복소 선적분 3초 판별법</h3>
+        <ol class="pb-steps">
+          <li><strong>열린 경로:</strong> 단순연결영역에서 해석적이면 역도함수 $F(z_1)-F(z_0)$ 로 바로 계산합니다.</li>
+          <li><strong>닫힌 경로 + 내부 무특이점:</strong> 코시-구르사 정리에 의해 즉시 **$0$** 입니다.</li>
+          <li><strong>닫힌 경로 + 내부 특이점:</strong> $\frac{f(z)}{(z-z_0)^{n+1}}$ 꼴로 정리해 $\frac{2\pi i}{n!}f^{(n)}(z_0)$ 를 적용하고, 경로 밖 특이점은 $f(z)$ 에 포함시킵니다.</li>
+        </ol>
+        <div class="pb-trap"><strong>실수 방지:</strong> 분모 $(z-z_0)^3$ 이면 $n=2$ 이므로 $2!$ 로 나누고 **2차 도함수** $f''(z_0)$ 를 구해야 합니다.</div>
+        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb4"> 루틴 숙지 완료</label></div>
+      </article>
+
+      <article class="pb-card">
+        <span class="pb-tag">행동강령 05 · Ch.19</span>
+        <h3>로랑 급수 & 특이점 분류</h3>
+        <ol class="pb-steps">
+          <li>유리함수를 부분분수로 쪼갠 뒤 주어진 반경 조건($|z|<R$ 또는 $|z|>R$)에 맞게 공비 $|r|<1$ 로 급수를 만듭니다.</li>
+          <li>특이점을 분류하기 전 **분자·분모의 공통 인수(영점 차수)를 반드시 약분·상쇄**합니다.</li>
+          <li>음의 거듭제곱항(주부)이 없으면 제거가능, 유한 차수면 극점, 무한이면 본질적 특이점입니다.</li>
+        </ol>
+        <div class="pb-trap"><strong>실수 방지:</strong> $|z|>1$ 영역에서 $\frac{1}{1-z}$ 를 $\sum z^n$ 으로 전개하면 수렴하지 않습니다. 반드시 $-\frac{1/z}{1-1/z}$ 형태로 바꾸세요.</div>
+        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb5"> 루틴 숙지 완료</label></div>
+      </article>
+
+      <article class="pb-card">
+        <span class="pb-tag">행동강령 06 · Ch.19</span>
+        <h3>유수 정리 & 실수 이상적분</h3>
+        <ol class="pb-steps">
+          <li>닫힌 경로 $C$ 내부에 있는 특이점 $z_k$ 들만 골라 $\oint_C f(z)\,dz = 2\pi i \sum \text{Res}(f, z_k)$ 를 계산합니다.</li>
+          <li>실수 이상적분 $\int_{-\infty}^{\infty} f(x)\,dx$ 에서는 반원 경로 $C_R$ 의 상반평면($\text{Im}\,z > 0$) 극점 유수만 합산합니다.</li>
+          <li>삼각함수 포함 적분($\cos, \sin$)은 $e^{iz}$ 를 피적분함수에 곱한 뒤 $\text{Re}$ 또는 $\text{Im}$ 을 취합니다.</li>
+        </ol>
+        <div class="pb-trap"><strong>실수 방지:</strong> 경로 $C$ 바깥에 있는 특이점의 유수를 더하지 않도록 경계 조건($|z_k| < R$ 또는 $\text{Im}\,z_k > 0$)을 꼭 확인하세요.</div>
+        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb6"> 루틴 숙지 완료</label></div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  const KEY = 'engmath2_final_playbook_v1';
+  let done = new Set();
+  try {
+    const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(arr)) done = new Set(arr);
+  } catch (e) {}
+
+  document.querySelectorAll('input.js-pb').forEach(cb => {
+    cb.checked = done.has(cb.dataset.id);
+    cb.addEventListener('change', () => {
+      if (cb.checked) done.add(cb.dataset.id);
+      else done.delete(cb.dataset.id);
+      try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {}
+    });
+  });
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.renderMathInElement) {
+      renderMathInElement(document.body, {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\[', right: '\\]', display: true},
+          {left: '$', right: '$', display: false},
+          {left: '\\(', right: '\\)', display: false}
+        ],
+        throwOnError: false
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
