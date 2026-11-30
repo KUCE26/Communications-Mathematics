@@ -29,21 +29,29 @@
 
   <main class="bk-room">
     <div class="bk-spread" data-book="cm">
+      <nav class="bk-tabs" id="terms" aria-label="시험">
+        <a href="#mid" data-term="mid" data-level="2"><span>MID</span><b>중간고사</b><small>벡터 ~ 그린 정리</small></a>
+        <a href="#final" data-term="final" data-level="4"><span>FINAL</span><b>기말고사</b><small>푸리에 해석 · 복소해석</small></a>
+      </nav>
       <div class="bk-book">
         <section class="bk-leaf bk-leaf-l bk-paper" aria-labelledby="cm-title">
           <div class="bk-label"><span class="bk-label-num">02</span><span>문제 은행</span></div>
-          <p class="bk-eyebrow">MIDTERM PROBLEM BANK</p>
-          <h1 class="bk-title" id="cm-title">기초<br>통신수학 II</h1>
-          <p class="bk-desc">벡터부터 그린 정리까지, <span class="nw">기초통신수학 II 중간고사 대비</span> <span class="nw">문제 은행에 오신 걸 환영합니다.</span></p>
+          <p class="bk-eyebrow" data-term-panel="mid">MIDTERM PROBLEM BANK</p>
+          <p class="bk-eyebrow" data-term-panel="final">FINAL EXAM</p>
+          <h1 class="bk-title" id="cm-title">기초<br>통신수학 II<span data-term-panel="final" hidden> · 기말고사</span></h1>
+          <p class="bk-desc" data-term-panel="mid">벡터부터 그린 정리까지, <span class="nw">기초통신수학 II 중간고사 대비</span> <span class="nw">문제 은행에 오신 걸 환영합니다.</span></p>
+          <p class="bk-desc" data-term-panel="final">푸리에 급수부터 복소해석까지, <span class="nw">기초통신수학 II 기말고사 대비</span> <span class="nw">개념과 문제를 모았어요.</span></p>
           <div class="bk-colophon">
-            <p><b>시험 범위 Ch.12 – 16.4:</b> 개념 한 장과 풀이 행동강령, 단계별 492문제와 모의고사 5세트, 계산기 없이 정확한 값으로</p>
+            <p data-term-panel="mid"><b>시험 범위 Ch.12 – 16.4:</b> 개념 한 장과 풀이 행동강령, 단계별 492문제와 모의고사 5세트, 계산기 없이 정확한 값으로</p>
+            <p data-term-panel="final"><b>시험 범위:</b> Zill Ch.12 푸리에 급수 · Ch.15 푸리에 적분·변환 · Ch.17–19 복소해석</p>
             <p class="bk-imprint"><img class="bk-emblem" src="assets/img/ku-emblem.webp" alt="고려대학교 엠블럼" width="164" height="220"><span>고려대학교 차세대통신학과<br><small>Korea University Department of Next Generation Telecommunication</small></span></p>
           </div>
         </section>
 
         <section class="bk-leaf bk-leaf-r bk-paper" aria-labelledby="cm-toc">
           <div class="bk-head"><h2 id="cm-toc">목차</h2><span>CONTENTS</span></div>
-          <ol class="bk-toc">
+          <ol class="bk-toc" data-term-panel="mid">
+            <li class="bk-toc-part" data-term-cap><span class="bk-toc-no"></span><span class="bk-toc-text"><b>중간고사</b><small>Ch.12 – 16.4</small></span></li>
             <li><a href="concepts.html" aria-describedby="d0">
               <span class="bk-toc-no">01</span>
               <span class="bk-toc-text"><b id="t0">개념 정리</b><small>Ch.12 – 16.4 · 출제 유형</small></span>
@@ -91,6 +99,13 @@
               <span class="bk-toc-go" aria-hidden="true">→</span>
             </a></li>
           </ol>
+          <ol class="bk-toc" data-term-panel="final">
+            <li class="bk-toc-part" data-term-cap><span class="bk-toc-no"></span><span class="bk-toc-text"><b>기말고사</b><small>Zill Ch.12 · 15 · 17–19</small></span></li>
+            <li><a href="final/concepts.html"><span class="bk-toc-no">01</span><span class="bk-toc-text"><b>개념 정리</b><small>Ch.12 · 15 · 17–19 · 출제 유형</small></span><span class="bk-toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="final/bank.html"><span class="bk-toc-no">02</span><span class="bk-toc-text"><b>문제 은행</b><small>푸리에 해석 · 복소해석 문제</small></span><span class="bk-toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="final/mock.html"><span class="bk-toc-no">03</span><span class="bk-toc-text"><b>모의고사</b><small>실전 예상 문제 세트</small></span><span class="bk-toc-go" aria-hidden="true">→</span></a></li>
+            <li><a href="final/playbook.html"><span class="bk-toc-no">04</span><span class="bk-toc-text"><b>풀이 행동강령</b><small>유형별 풀이 순서</small></span><span class="bk-toc-go" aria-hidden="true">→</span></a></li>
+          </ol>
           <p class="bk-leaf-foot">풀이 기록은 이 브라우저에만 저장돼요.</p>
         </section>
       </div>
@@ -115,6 +130,8 @@
           <dd id="mock-d">시험 범위 15개 주제를 10문항에 모두 담은 A–E 세트(각 10문항 · 권장 81분 · 목표 평균 70점). 시간을 재면서 실전처럼 풀어 보세요.</dd>
           <dt>풀이 행동강령 · 유형별 체크리스트</dt>
           <dd id="pb-d">문제를 보면 무엇부터 할지 — 적분 범위 잡기, 변환 고르기, 경계에서 임계점 찾기까지 유형마다 순서대로 정리했어요. 내 행동강령과 비교해 빠진 것을 체크해 보세요.</dd>
+          <dt>기말고사<small>Zill Ch.12 · 15 · 17–19</small></dt>
+          <dd>푸리에 급수·적분·변환과 복소해석 범위의 개념 정리, 문제 은행, 모의고사, 풀이 행동강령이에요. 위 목차의 「기말고사」 탭에서 골라요.</dd>
         </dl>
       </section>
       <div class="bk-folio">
@@ -126,6 +143,35 @@
 
   <script src="assets/common.js"></script>
   <script src="assets/playbook-map.js"></script>
+  <script>
+  /* 시험 탭: 주소가 #final 이면 기말고사, 아니면 중간고사 목차를 펼쳐요. 스크립트가 없으면 두 목차가 차례로 다 보여요 */
+  (function () {
+    var bar = document.getElementById('terms');
+    var spread = bar && bar.closest('.bk-spread');
+    if (!spread) return;
+    var tabs = bar.querySelectorAll('a[data-term]');
+    var panels = spread.querySelectorAll('[data-term-panel]');
+    var caps = spread.querySelectorAll('[data-term-cap]');
+    for (var c = 0; c < caps.length; c++) caps[c].hidden = true;
+    function render() {
+      var term = location.hash === '#final' ? 'final' : 'mid';
+      for (var i = 0; i < tabs.length; i++) {
+        if (tabs[i].getAttribute('data-term') === term) tabs[i].setAttribute('aria-current', 'page');
+        else tabs[i].removeAttribute('aria-current');
+      }
+      for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute('data-term-panel') !== term;
+    }
+    bar.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-term]');
+      if (!a) return;
+      e.preventDefault();
+      history.replaceState(null, '', a.getAttribute('data-term') === 'final' ? '#final' : location.pathname + location.search);
+      render();
+    });
+    window.addEventListener('hashchange', render);
+    render();
+  })();
+  </script>
   <script>
   (function () {
     var progress = window.CM ? window.CM.load() : {};
