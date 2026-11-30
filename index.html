@@ -50,7 +50,7 @@
 
         <section class="bk-leaf bk-leaf-r bk-paper" aria-labelledby="cm-toc">
           <div class="bk-head"><h2 id="cm-toc">목차</h2><span>CONTENTS</span></div>
-          <ol class="bk-toc" data-term-panel="mid">
+          <ol class="bk-toc" data-term-panel="mid" data-bk-toc>
             <li class="bk-toc-part" data-term-cap><span class="bk-toc-no"></span><span class="bk-toc-text"><b>중간고사</b><small>Ch.12 – 16.4</small></span></li>
             <li><a href="concepts.html" aria-describedby="d0">
               <span class="bk-toc-no">01</span>
@@ -99,7 +99,7 @@
               <span class="bk-toc-go" aria-hidden="true">→</span>
             </a></li>
           </ol>
-          <ol class="bk-toc" data-term-panel="final">
+          <ol class="bk-toc" data-term-panel="final" data-bk-toc>
             <li class="bk-toc-part" data-term-cap><span class="bk-toc-no"></span><span class="bk-toc-text"><b>기말고사</b><small>Zill Ch.12 · 15 · 17–19</small></span></li>
             <li><a href="final/concepts.html"><span class="bk-toc-no">01</span><span class="bk-toc-text"><b>개념 정리</b><small>Ch.12 · 15 · 17–19 · 출제 유형</small></span><span class="bk-toc-go" aria-hidden="true">→</span></a></li>
             <li><a href="final/bank.html"><span class="bk-toc-no">02</span><span class="bk-toc-text"><b>문제 은행</b><small>푸리에 해석 · 복소해석 문제</small></span><span class="bk-toc-go" aria-hidden="true">→</span></a></li>
@@ -172,6 +172,7 @@
     render();
   })();
   </script>
+  <script src="assets/spread.js"></script>
   <script>
   (function () {
     var progress = window.CM ? window.CM.load() : {};
