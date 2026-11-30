@@ -1,6 +1,7 @@
-/* KUCE26 book.css v1.1.0 — 정본: claude/design-spec.md
+/* KUCE26 book.css v1.2.0 — 정본: claude/design-spec.md
    책 양식 공통 CSS. 두 틀: 목차 펼침면(.bk-spread) · 본문 한 쪽(.bk-sheet). 바탕은 책장(kuce26.github.io)과 같은 어두운 벽.
    v1.1.0: 쪽 넘김(10장) — 긴 본문 한 쪽을 책장 넘기듯 쪽 단위로. 숨김은 pages.js 가 붙인 .bk-paged 안에서, 화면에서만.
+   v1.2.0: 화면 맞춤(11장) — 펼친 책과 본문 한 쪽이 브라우저 화면 하나에 들어간다. 책 크기는 화면에서 정한다(--desk-h).
    - 사이트마다 assets/book.css 로 같은 사본을 두고, site.css(·app.css) 다음에 불러온다. 다른 저장소 URL로 불러오지 않는다.
    - 색은 아래 :root 토큰으로만 쓴다. 새 클래스는 bk- 접두사. 사이트 전용 규칙은 각 사이트의 site.css·app.css 에 둔다.
    - 8장(옛 클래스 다시 매기기)은 site.css 의 공통 클래스(.prob .card .chip …)를 종이 위에서 읽히게 하는 다리다. */
@@ -58,7 +59,15 @@
   --slate-sub: #a39c8d;
   --slate-line: rgba(239, 230, 210, .12);
   --slate-err: #ff8f80;
-  --sheet-max: 1120px;
+  --sheet-max: 1140px;                         /* 본문 한 쪽 폭 = 펼친 책 폭 (v1.2.0) */
+  /* 화면 맞춤 (v1.2.0): 서가 막대 아래 "책상" 높이 하나로 펼친 책과 본문 한 쪽의 크기를 정한다 */
+  --bar-h: 48px;
+  --room-pt: 14px;
+  --room-pb: 14px;
+  --tabs-h: 80px;                              /* 색인 탭 줄 높이 */
+  --tabs-over: 8px;                            /* 탭이 책에 겹치는 만큼 */
+  --desk-h: clamp(460px, calc(100vh - var(--bar-h) - var(--room-pt) - var(--room-pb)), 960px);
+  --book-h: calc(var(--desk-h) - var(--tabs-h) + var(--tabs-over));
   --turn-shade: rgba(43, 34, 38, .16);         /* 쪽을 넘길 때 종이 위를 지나가는 그늘 */
   --turn-out: .17s;                            /* 넘김: 앞 쪽이 넘어가는 시간 (pages.js OUT_MS 와 같게) */
   --turn-in: .26s;                             /* 넘김: 새 쪽이 내려앉는 시간 (pages.js IN_MS 와 같게) */
@@ -717,6 +726,18 @@ body.bk-desk::before {
   vertical-align: middle;
   white-space: nowrap;
 }
+/* 한 화면보다 커서 나뉜 카드의 다음 쪽 조각: 위에 "이어서"(카드 번호가 있으면 번호도) */
+.bk-paged .bk-split-cont::before {
+  content: "이어서";
+  display: block;
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--paper-label);
+}
+.bk-paged .bk-split-cont[data-id]::before { content: attr(data-id) " · 이어서"; }
+@media print { .bk-paged .bk-split-cont::before { content: none; } }
 /* 쪽 넘김 막대: 아래(판권 자리)는 크게, 위(색인 띠 아래)는 작게 */
 .bk-pager {
   display: grid;
@@ -793,12 +814,113 @@ body.bk-desk::before {
 @keyframes bk-sweep-next { from { background-position: 140% 0; } to { background-position: -40% 0; } }
 @keyframes bk-sweep-prev { from { background-position: -40% 0; } to { background-position: 140% 0; } }
 @media (max-width: 560px) {
-  .bk-pager:not(.bk-pager-top) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .bk-pager:not(.bk-pager-top) .bk-pg-no { grid-column: 1 / -1; grid-row: 1; justify-self: center; }
-  .bk-pg-btn { padding: 6px 14px; font-size: 13.5px; }
+  .bk-pager { gap: 8px; margin-left: 14px; margin-right: 14px; }
+  .bk-pager:not(.bk-pager-top) .bk-pg-no::before, .bk-pager:not(.bk-pager-top) .bk-pg-no::after { content: none; }
+  .bk-pg-btn { min-height: 36px; max-width: 100%; padding: 5px 12px; font-size: 13px; }
+  .bk-pg-no { font-size: 13px; }
+  .bk-pg-no b { font-size: 16px; }
 }
 
-/* ═══════════ 11. 움직임 줄이기 · 인쇄 ═══════════ */
+/* ═══════════ 11. 화면 맞춤 (v1.2.0) ═══════════
+   spread.js 가 펼침면에 .bk-fit, pages.js 가 본문 한 쪽에 .bk-fit-sheet 를 붙이면(그리고 <html> 에 .bk-fit-on)
+   책 전체가 서가 막대 아래 화면 하나(--desk-h)에 들어간다. 높이는 내용이 아니라 화면에서 정하므로 모든 트랙·시험·장에서 같다.
+   스크립트가 없으면 이 규칙은 하나도 듣지 않고 지금처럼 길게 보인다. 인쇄에는 듣지 않는다. */
+@supports (height: 100svh) {
+  :root { --desk-h: clamp(460px, calc(100svh - var(--bar-h) - var(--room-pt) - var(--room-pb)), 960px); }
+}
+@media screen {
+  .bk-fit-on .bk-bar { height: var(--bar-h); min-height: 0; overflow: hidden; }
+  .bk-fit-on .bk-room { padding-top: var(--room-pt); }
+  .bk-room .bk-sheet { width: min(var(--sheet-max), 100%); }
+  /* 펼침면 */
+  .bk-spread.bk-fit { animation: none; margin-bottom: var(--room-pb); }
+  .bk-fit .bk-tabs { height: var(--tabs-h); margin-bottom: calc(-1 * var(--tabs-over)); overflow-y: hidden; }
+  .bk-fit .bk-book { height: var(--book-h); }
+  .bk-fit .bk-leaf { min-height: 0; overflow: hidden; }
+  .bk-fit .bk-leaf > * { flex-shrink: 0; }
+  .bk-fit .bk-leaf-l { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--paper-dot) var(--clear); }
+  .bk-fit .bk-leaf-r > .bk-pager-leaf { margin-top: auto; }
+  .bk-fit .bk-leaf-r > .bk-pager-leaf + .bk-leaf-foot { margin-top: 0; padding-top: 10px; }
+  .bk-fit .bk-leaf-r > .bk-pager-leaf[hidden] + .bk-leaf-foot { margin-top: auto; }
+  .bk-fit .bk-leaf-r { gap: 12px; }
+  .bk-fit .bk-toc a, .bk-fit .bk-toc-part { min-height: 48px; padding-top: 6px; padding-bottom: 6px; }
+  /* 본문 한 쪽: 종이 높이 = 책상 높이, 한 쪽이 화면 하나 */
+  .bk-fit-sheet {
+    display: flex;
+    flex-direction: column;
+    height: var(--desk-h);
+    margin: var(--room-pt) auto var(--room-pb);
+    padding-bottom: 0;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .bk-fit-sheet > * { flex-shrink: 0; }
+  .bk-fit-sheet > .bk-pager-top { display: none; }
+  .bk-fit-sheet > .bk-pager { margin-top: auto; padding: 10px 0 12px; }
+  .bk-fit-sheet .toc, .bk-fit-sheet .filterbar { position: static; }
+  .bk-fit-sheet .bk-folio { margin-top: 18px; padding-top: 12px; padding-bottom: 6px; }
+  /* 한 화면에 더 담도록 종이 위 여백을 줄여요 (글자 크기는 그대로) */
+  .bk-fit-sheet .bk-runhead { padding-top: 12px; padding-bottom: 7px; }
+  .bk-fit-sheet .toc, .bk-fit-sheet .filterbar { padding-top: 7px; padding-bottom: 7px; }
+  .bk-fit-sheet .chapter { padding-top: 16px; }
+  .bk-fit-sheet section.sec { padding-top: 22px; padding-bottom: 0; }
+  .bk-fit-sheet .sec-h { margin-bottom: 14px; }
+  .bk-fit-sheet h3.sub { margin-top: 16px; }
+  .bk-fit-sheet .secname { margin-top: 14px; }
+  .bk-fit-sheet .hero { padding-top: 22px; padding-bottom: 18px; }
+  .bk-fit-sheet .toolrow { padding-top: 10px; padding-bottom: 4px; }
+  .bk-fit-sheet .next { margin-top: 18px; padding-top: 14px; }
+  .bk-fit-sheet > .bk-pager .bk-pg-btn { min-height: 34px; padding-top: 4px; padding-bottom: 4px; }
+  /* 한 덩어리가 화면보다 커서 나눌 수 없는 쪽만 종이 안에서 스크롤한다. 쪽 넘김 막대는 아래에 붙어 있다 */
+  .bk-fit-sheet.bk-scroll { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--paper-dot) var(--clear); }
+  .bk-fit-sheet.bk-scroll > .bk-pager { position: sticky; bottom: 0; z-index: 3; background: var(--paper); }
+}
+/* 목차 면 안의 쪽 넘김 막대 (펼침면) */
+.bk-pager.bk-pager-leaf {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px dotted var(--paper-dot);
+}
+.bk-pager.bk-pager-leaf[hidden] { display: none; }
+.bk-pager-leaf .bk-pg-no b { font-size: 16px; }
+/* 휴대폰: 속표지를 짧게 줄이고 목차 면을 가운데에. 「속표지」 버튼으로 속표지 전체를 펼쳐 본다 */
+.bk-cover-btn { display: none; }
+@media screen and (max-width: 760px) {
+  :root { --bar-h: 44px; --room-pt: 8px; --room-pb: 8px; --tabs-h: 58px; }
+  .bk-fit .bk-book { display: flex; flex-direction: column; }
+  .bk-fit .bk-leaf-l { flex: none; gap: 6px; padding: 12px 16px 12px; overflow: hidden; }
+  .bk-fit .bk-book:not(.bk-cover-open) .bk-leaf-l > :not(.bk-label):not(.bk-title):not(.bk-cover-btn) { display: none; }
+  .bk-fit .bk-leaf-l .bk-title { margin: 0; font-size: 20px; line-height: 1.2; }
+  .bk-fit .bk-label { padding: 6px 10px; }
+  .bk-fit .bk-label-num { font-size: 17px; }
+  .bk-fit .bk-leaf-r { flex: 1 1 auto; padding-top: 16px; padding-bottom: 12px; gap: 10px; }
+  .bk-fit .bk-head h2 { font-size: 20px; }
+  .bk-fit .bk-head { padding-bottom: 8px; }
+  .bk-fit .bk-cover-btn {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 14px;
+    border: 1px solid var(--paper-rule-strong);
+    border-radius: 999px;
+    background: var(--clear);
+    color: var(--paper-ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .bk-fit .bk-cover-btn:focus-visible { outline: 2px solid var(--paper-mark); outline-offset: 2px; }
+  .bk-fit .bk-book.bk-cover-open .bk-leaf-l { flex: 1 1 auto; overflow-y: auto; }
+  .bk-fit .bk-book.bk-cover-open .bk-leaf-r { display: none; }
+  .bk-fit-sheet > .bk-pager { padding: 8px 0 10px; }
+}
+
+/* ═══════════ 12. 움직임 줄이기 · 인쇄 ═══════════ */
 @media (prefers-reduced-motion: reduce) {
   .bk-spread { animation: none; }
   [data-bk-pages].bk-turn-out, [data-bk-pages].bk-turn-in, .bk-sheet.bk-turning::after { animation: none !important; }
