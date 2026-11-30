@@ -11,23 +11,31 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="assets/book.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script defer src="assets/mock-problems.js"></script>
   <script defer src="assets/common.js"></script>
   <script defer src="assets/mock.js"></script>
 </head>
-<body>
-  <header class="top wrap">
-    <a class="brand" href="index.html">
-      <img src="assets/img/ku-emblem.webp" alt="" width="164" height="220">
-      <span><b>기초통신수학 II</b>중간고사 문제 은행</span>
-    </a>
+<body class="bk-desk">
+  <header class="top bk-bar">
+    <nav class="bk-crumbs" aria-label="위치">
+      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
+      <span class="bk-sep" aria-hidden="true">›</span>
+      <a class="brand" href="index.html"><span><b>기초통신수학 II</b>모의고사</span></a>
+    </nav>
     <nav class="top-links" aria-label="페이지">
       <a href="bank.html?level=1">문제 은행</a>
       <a href="index.html">대시보드</a>
     </nav>
   </header>
+
+  <div class="bk-sheet bk-paper">
+  <div class="bk-runhead" data-book="cm" aria-hidden="true"><span><b>02</b>기초통신수학 II</span><span>03 · 모의고사</span></div>
 
   <section class="hero wrap">
     <nav class="levels sets" id="set-tabs" aria-label="모의고사 세트">
@@ -112,9 +120,13 @@
     <a href="index.html">대시보드로</a>
   </nav></div>
 
+  <div class="bk-folio">
   <footer class="foot">
     시험 범위의 15개 주제를 바탕으로 강의 예제·복습문제·과제·기출 유형을 참고해 새로 만든 문제예요. 정답은 모두 sympy로 다시 계산해 확인했어요.<br>
     맞음/다시 풀기 기록은 이 브라우저에만 저장돼요. · <a href="index.html">대시보드</a> · <a href="concepts.html">개념 정리</a>
   </footer>
+    <nav class="bk-folio-nav" aria-label="쪽 이동"><a href="index.html">← 목차로</a><span class="bk-folio-no">03</span><a href="playbook.html">다음 장 · 풀이 행동강령 →</a></nav>
+  </div>
+  </div>
 </body>
 </html>
