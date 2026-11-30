@@ -1,66 +1,43 @@
-/* 쪽 넘김 (책 양식 book.css v1.1.0) — 긴 본문을 책장 넘기듯 한 쪽씩 보여 줘요.
-   - 쪽 경계는 화면 폭이 아니라 내용으로 정해요. 글자 수·목록·표·수식으로 휴대폰 높이를 어림해서 묶기 때문에
-     PC와 휴대폰에서 "3쪽"이 같은 내용이에요. 장(단원)은 항상 새 쪽에서 시작하고, 소단원 제목과 첫 카드는 떨어뜨리지 않아요.
-   - 기존 주소·앵커(#c12 #t-… #ch14 #p2-05 #q3 #sec-plan #u14a #p-14-domain …)는 그 앵커가 든 쪽을 펼친 뒤 그 자리로 가요.
-   - 숨김은 이 스크립트가 붙이는 클래스(.bk-paged · .bk-off)로만 해요. 스크립트가 꺼지거나 실패하면 지금처럼 긴 한 장이에요.
-   - 인쇄할 때는 쪽 나눔 없이 전부 찍혀요(book.css 의 숨김 규칙이 화면 전용).
-   - 저장소(localStorage)나 외부 요청은 쓰지 않아요. 쪽 위치는 주소의 # 에만 남겨요(새로고침해도 같은 쪽). */
+/* 쪽 넘김 (책 양식 book.css v1.2.0) — 긴 본문을 책장 넘기듯 한 쪽씩 보여 줘요. 한 쪽 = 브라우저 화면 하나.
+   - 종이 높이는 화면에서 정하고(book.css --desk-h), 덩어리(카드·절)를 실제로 그려 보며 스크롤 없이 들어가는 만큼 한 쪽에 담아요.
+     그래서 쪽 수는 화면 크기에 따라 달라요. 장(단원)은 새 쪽에서 시작하고, 소단원 제목과 첫 카드는 떨어뜨리지 않아요.
+   - 한 화면보다 큰 덩어리는 안의 문단·목록·표 줄 경계에서 나눠 다음 쪽으로 이어요. 그래도 안 되는 한 덩어리만 그 쪽 종이 안에서 스크롤해요.
+   - 힌트·정답·풀이 펼치기, 필터, 비교 모드, 창 크기 바꾸기가 일어나면 다시 담고, 보던 덩어리가 있는 쪽을 계속 보여 줘요.
+   - 기존 주소·앵커(#c12 #t-… #ch14 #p2-05 #q3 #sec-plan #u14a #p-14-domain …)는 그 앵커가 든 쪽을 펼쳐요.
+   - 숨김은 이 스크립트가 붙이는 클래스(.bk-fit-sheet · .bk-paged · .bk-off)로만 해요. 스크립트가 꺼지거나 실패하면 지금처럼 긴 한 장이에요.
+   - 인쇄할 때는 쪽 나눔 없이 전부 찍혀요(book.css 의 숨김·맞춤 규칙이 화면 전용).
+   - 저장소(localStorage)나 외부 요청은 쓰지 않아요. 쪽 위치는 주소의 # 에만 남겨요(새로고침해도 같은 자리). */
 (function () {
   'use strict';
   var root = document.querySelector('[data-bk-pages]');
   var sheet = root && root.closest('.bk-sheet');
-  if (!root || !sheet || !window.Map || !document.createTreeWalker) return;
+  if (!root || !sheet || !window.Map || !window.Set || !window.MutationObserver) return;
   var kind = root.getAttribute('data-bk-pages');
-
-  /* ── 쪽 크기 어림: 휴대폰(360px) 높이 px. 측정 1,000여 개로 맞춘 식 (평균 오차 9%) ── */
-  var BUDGET = 1900;      // 한 쪽 목표 (휴대폰 약 2.5화면, PC 약 1.2화면)
-  var STRETCH = 1.12;     // 묶음을 떼지 않으려고 넘겨도 되는 여유
   var OUT_MS = 170, IN_MS = 260;
-  var SKIP = '.katex-mathml, [hidden], .reveal, textarea, .pb-memo, .pb-memo-print, .pb-ck, .bk-cont-tag, script, style';
-  function chars(el) {
-    var n = 0;
-    var w = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
-      acceptNode: function (t) {
-        if (t.nodeType === 1) return t.matches(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
-        return NodeFilter.FILTER_ACCEPT;
-      }
-    });
-    while (w.nextNode()) n += w.currentNode.nodeValue.replace(/\s+/g, ' ').length;
-    return n;
-  }
-  // 높이 어림식 계수 [기본, 글자, 디스플레이 수식, 목록 항목, 표 줄] — 페이지마다 카드 모양이 달라 따로 맞췄어요
-  var COEF = {
-    concepts: [75, 0.97, 11.8, 18, 25],
-    bank: [166, 1.16, 22.3, 0, 25],
-    mock: [181, 1.34, 6.5, 0, 25],
-    playbook: [68, 0.54, 0, 66, 45]
-  }[kind] || [70, 1.2, 10, 20, 25];
-  function weight(el) {
-    var c = COEF;
-    return c[0] + c[1] * chars(el) + c[2] * el.querySelectorAll('.katex-display').length +
-      c[3] * el.querySelectorAll('li').length + c[4] * el.querySelectorAll('tr').length;
-  }
-  function headWeight(el) { return 30 + chars(el); }   // 제목·장 머리
+
   function kids(el, sel) { return Array.prototype.filter.call(el.children, function (c) { return c.matches(sel); }); }
   function shown(el) { return !el.hidden; }
-
-  /* ── 페이지별 구조: 장(chapter) → 묶음(group) → 단위(unit = 같은 쪽에 둘 카드들) ── */
-  function grid(box, per) {   // 2열·3열 격자는 한 줄씩 묶어 PC에서 줄이 반만 차지 않게
-    var cs = kids(box, '*').filter(shown), out = [];
-    for (var i = 0; i < cs.length; i += per) out.push(cs.slice(i, i + per));
+  function cols(box) {   // 격자 열 수 (PC 2열 · 휴대폰 1열)
+    var t = getComputedStyle(box).gridTemplateColumns;
+    return t && t !== 'none' ? t.split(' ').length : 1;
+  }
+  function rows(box) {
+    var cs = kids(box, '*').filter(shown), n = cols(box), out = [];
+    for (var i = 0; i < cs.length; i += n) out.push(cs.slice(i, i + n));
     return out;
   }
+
+  /* ── 페이지별 구조: 장(chapter) → 묶음(group: 제목 + 덩어리들) ── */
   var COLLECT = {
     concepts: function () {
       return kids(root, 'section.sec').map(function (sec) {
         var head = sec.querySelector(':scope > .sec-h');
-        var ch = { el: sec, head: head, mark: head && head.querySelector('h2'), contHide: head ? kids(head, 'p:not(.k)') : [], groups: [] };
+        var ch = { el: sec, heads: head ? [head] : [], mark: head && head.querySelector('h2'), contHide: head ? kids(head, 'p:not(.k)') : [], groups: [] };
         var g = { heads: [], units: [] };
         kids(sec, '*').forEach(function (k) {
           if (k === head) return;
           if (k.matches('h3.sub')) { if (g.units.length) ch.groups.push(g); g = { heads: [k], units: [] }; return; }
-          if (k.matches('.fgrid, .types')) { grid(k, 2).forEach(function (row) { g.units.push(row); }); return; }
-          if (k.matches('.grid3')) { grid(k, 3).forEach(function (row) { g.units.push(row); }); return; }
+          if (k.matches('.fgrid, .types, .grid3')) { rows(k).forEach(function (r) { g.units.push(r); }); return; }
           g.units.push([k]);
         });
         if (g.units.length) ch.groups.push(g);
@@ -71,7 +48,7 @@
       return kids(root, 'section.chapter').filter(shown).map(function (sec) {
         var h2 = sec.querySelector(':scope > h2');
         return {
-          el: sec, head: h2, mark: h2, contHide: [],
+          el: sec, heads: [h2], mark: h2, contHide: [],
           groups: kids(sec, '.secgroup').filter(shown).map(function (sg) {
             return { heads: [sg.querySelector('.secname')], units: kids(sg, '.prob').filter(shown).map(function (p) { return [p]; }) };
           }).filter(function (g) { return g.units.length; })
@@ -79,26 +56,22 @@
       }).filter(function (c) { return c.groups.length; });
     },
     mock: function () {
-      var out = [];
-      var exam = document.getElementById('sec-exam'), plan = document.getElementById('sec-plan');
-      if (exam) {
-        var cards = Array.prototype.slice.call(exam.querySelectorAll('.prob'));
+      return kids(root, 'section.chapter').map(function (sec) {
+        var h2 = sec.querySelector(':scope > h2');
         var units = [];
-        for (var i = 0; i < cards.length; i += 2) units.push(cards.slice(i, i + 2));   // 시험지처럼 문항 2개씩
-        var h = exam.querySelector(':scope > h2');
-        out.push({ el: exam, head: h, mark: h, contHide: [], groups: [{ heads: [], units: units, fixed: 1 }] });
-      }
-      if (plan) {
-        var h2 = plan.querySelector(':scope > h2');
-        out.push({ el: plan, head: h2, mark: h2, contHide: [], groups: [{ heads: [], units: [kids(plan, '*').filter(function (k) { return k !== h2; })] }] });
-      }
-      return out;
+        kids(sec, '*').forEach(function (k) {
+          if (k === h2) return;
+          if (k.id === 'exam-list') kids(k, '.prob').forEach(function (p) { units.push([p]); });
+          else units.push([k]);
+        });
+        return { el: sec, heads: [h2], mark: h2, contHide: [], groups: [{ heads: [], units: units }] };
+      });
     },
     playbook: function () {
       return kids(root, 'section.pb-unit').map(function (sec) {
         var head = sec.querySelector(':scope > .sec-h');
         var mini = sec.querySelector(':scope > .pb-mini');
-        var ch = { el: sec, head: head, extraHeads: mini ? [mini] : [], mark: head && head.querySelector('h2'), contHide: head ? kids(head, 'p:not(.k)') : [], groups: [] };
+        var ch = { el: sec, heads: [head, mini].filter(Boolean), mark: head && head.querySelector('h2'), contHide: head ? kids(head, 'p:not(.k)') : [], groups: [] };
         var g = { heads: [], units: [] };
         kids(sec, '*').forEach(function (k) {
           if (k === head || k === mini) return;
@@ -110,143 +83,189 @@
       });
     }
   };
-  var OPENER = { concepts: ['.bk-sheet > .hero'], bank: ['.bk-sheet > .hero'], mock: ['.bk-sheet > .hero'], playbook: ['.bk-sheet > .hero', '.bk-sheet > .pb-panel'] };
-  var TAIL = { concepts: ['main .next'], bank: ['.bk-sheet .next'], mock: ['.bk-sheet .next'], playbook: ['main .next'] };
   if (!COLLECT[kind]) return;
 
-  /* ── 쪽 나누기 ── */
-  var pages = [], leafPage = new Map(), boxPages = new Map(), heads = [], managed = [], cur = 0;
-  function sum(a) { var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
-  function paginate() {
-    pages = []; heads = []; leafPage = new Map(); boxPages = new Map();
-    var chapters = COLLECT[kind]();
-    var page = null, used = 0;
-    function open() { if (page) page.w = used; page = { units: [], anchor: null, ch: chi }; pages.push(page); used = 0; }
-    function put(u) { page.units.push(u); used += u.w; }
-    var chi = -1;
-    chapters.forEach(function (ch) {
-      chi++;
-      open();                                   // 장은 늘 새 쪽에서 시작
-      page.anchor = ch.el.id ? ch.el : (ch.head && ch.head.id ? ch.head : null);
-      used = (ch.head ? headWeight(ch.head) : 0) + sum((ch.extraHeads || []).map(headWeight));
-      ch.groups.forEach(function (g) {
-        var units = g.units.map(function (els) { return { els: els, w: sum(els.map(weight)) }; });
-        if (!units.length) return;
-        units[0].w += sum(g.heads.map(headWeight));  // 묶음 제목은 첫 카드와 같은 쪽에
-        var total = sum(units.map(function (u) { return u.w; }));
-        if (g.fixed) {                           // 단위 하나 = 한 쪽 (모의고사: 문항 2개씩)
-          units.forEach(function (u) { if (page.units.length) open(); put(u); });
-          return;
-        }
-        if (used + total <= BUDGET * STRETCH) { units.forEach(put); return; }   // 지금 쪽에 다 들어감
-        if (total <= BUDGET * STRETCH && (!page.units.length || used >= BUDGET * 0.45)) { if (page.units.length) open(); units.forEach(put); return; }   // 묶음째 다음 쪽
-        // 한 쪽보다 큰 묶음: 지금 쪽에 자리가 넉넉하면 한 쪽 크기까지 채우고, 나머지는 가장 긴 쪽이 가장 짧아지게 k 쪽으로 나눠요
-        var i0 = 0;
-        if (page.units.length && BUDGET - used >= BUDGET * 0.35) {
-          while (i0 < units.length && used + units[i0].w <= BUDGET) put(units[i0++]);
-        }
-        var rest = units.slice(i0);
-        if (!rest.length) return;
-        if (page.units.length) open();
-        split(rest, Math.ceil(sum(rest.map(function (u) { return u.w; })) / BUDGET)).forEach(function (chunk, ci) {
-          if (ci > 0) open();
-          chunk.forEach(put);
-        });
-      });
-    });
-    if (page) page.w = used;
-    pages = pages.filter(function (p) { return p.units.length; });
-    // 같은 장 끝에 아주 짧은 쪽이 남으면 앞 쪽에 붙여요
-    for (var q = pages.length - 1; q > 0; q--) {
-      var a = pages[q - 1], z = pages[q];
-      if (a.ch === z.ch && (z.w < BUDGET * 0.3 || a.w < BUDGET * 0.3) && a.w + z.w <= BUDGET * 1.25) {
-        a.units = a.units.concat(z.units); a.w += z.w; pages.splice(q, 1);
-      }
-    }
-    pages.forEach(function (p, i) {
-      p.leaves = [];
-      p.units.forEach(function (u) { u.els.forEach(function (el) { p.leaves.push(el); leafPage.set(el, i); }); });
-      if (!p.anchor) p.anchor = firstWithId(p.leaves);
-      p.leaves.forEach(function (el) {
-        for (var a = el.parentElement; a && a !== root && root.contains(a); a = a.parentElement) {
-          var s = boxPages.get(a); if (!s) { s = {}; boxPages.set(a, s); }
-          s[i] = true;
-        }
-      });
-    });
-    chapters.forEach(function (ch) {
-      var first = firstPageOf(ch.el);
-      var all = pagesOf(ch.el);
-      [ch.head].concat(ch.extraHeads || []).forEach(function (h) { if (h) heads.push({ el: h, pages: all, first: first, mark: h === ch.head ? ch.mark : null, contHide: h === ch.head ? ch.contHide : [] }); });
-      ch.groups.forEach(function (g) {
-        var gp = {}, gfirst = Infinity;
-        g.units.forEach(function (els) { els.forEach(function (el) { var pi = leafPage.get(el); if (pi != null) { gp[pi] = true; gfirst = Math.min(gfirst, pi); } }); });
-        g.heads.forEach(function (h) { heads.push({ el: h, pages: gp, first: gfirst, mark: h, contHide: [] }); });
-      });
-    });
+  /* 종이 위 크롬(늘 보임): 머리글 · 색인 띠 · 쪽 넘김 막대. 나머지 종이 자식은 앞(장 표제·도구 줄)·뒤(다음 장·판권) 덩어리 */
+  var band = sheet.querySelector(':scope > .toc, :scope > .filterbar');
+  function isChrome(el) {
+    return el === root || el === band || el.hidden || el.matches('.bk-runhead, .bk-pager, script, noscript, .pb-float');
   }
-  function split(units, k) {   // 이어진 단위들을 k 묶음으로: 가장 무거운 묶음이 가장 가볍게
-    var n = units.length;
-    k = Math.max(1, Math.min(k, n));
-    var pre = [0];
-    units.forEach(function (u, i) { pre.push(pre[i] + u.w); });
-    var best = [], cut = [];
-    for (var j = 0; j <= k; j++) { best.push([]); cut.push([]); }
-    for (var i = 0; i <= n; i++) { best[1][i] = pre[i]; cut[1][i] = 0; }
-    for (j = 2; j <= k; j++) {
-      for (i = 0; i <= n; i++) {
-        best[j][i] = Infinity;
-        for (var m = j - 1; m < i; m++) {
-          var v = Math.max(best[j - 1][m], pre[i] - pre[m]);
-          if (v < best[j][i]) { best[j][i] = v; cut[j][i] = m; }
-        }
-        if (best[j][i] === Infinity) { best[j][i] = best[j - 1][i]; cut[j][i] = i; }
-      }
-    }
-    var out = [], end = n;
-    for (j = k; j >= 1; j--) { var st = cut[j][end]; out.unshift(units.slice(st, end)); end = st; }
-    return out.filter(function (c) { return c.length; });
-  }
-  function firstWithId(els) {
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].id) return els[i];
-      var d = els[i].querySelector('[id]');
-      if (d) return d;
-    }
-    return null;
-  }
-  function pagesOf(el) { var s = {}; leafPage.forEach(function (pi, leaf) { if (el.contains(leaf)) s[pi] = true; }); return s; }
-  function firstPageOf(el) { var m = Infinity; leafPage.forEach(function (pi, leaf) { if (el.contains(leaf) && pi < m) m = pi; }); return m; }
 
+  /* ── 상태 ── */
+  var atoms = [], heads = [], pages = [], cur = 0, chFirst = {};
+  var managed = new Set(), containers = new Set(), cardFirst = new Map(), marked = new Set();
+  var CARD = '.prob, .pb-card, .pb-signal, .type, .fcard, .card, .purpose, .pitfall, .cmp-table, .pb-panel-in';
+  function cardOf(a) { return a.part ? a.els[0].parentElement && a.els[0].parentElement.closest(CARD) : null; }
+  function off(el, yes) { if (!el) return; el.classList.toggle('bk-off', !!yes); if (yes) managed.add(el); }
+  function clearAll() { managed.forEach(function (el) { el.classList.remove('bk-off'); }); managed = new Set(); }
+
+  function build() {
+    var pre = [], post = [], before = true;
+    atoms = []; heads = [];
+    Array.prototype.forEach.call(sheet.children, function (el) {
+      if (el === root) { before = false; return; }
+      if (isChrome(el)) return;
+      (before ? pre : post).push({ els: [el], ch: before ? -1 : -2 });
+    });
+    atoms = pre;
+    var inCh = new Set();
+    COLLECT[kind]().forEach(function (ch, ci) {
+      ch.heads.forEach(function (h, hi) { heads.push({ el: h, ch: ci, g: null, mark: hi === 0 ? ch.mark : null, contHide: hi === 0 ? ch.contHide : [] }); });
+      ch.groups.forEach(function (g, gi) {
+        var gid = ci + ':' + gi;
+        g.heads.forEach(function (h) { heads.push({ el: h, ch: ci, g: gid, mark: h, contHide: [] }); });
+        g.units.forEach(function (els) { atoms.push({ els: els, ch: ci, g: gid }); });
+      });
+      inCh.add(ch.el);
+    });
+    kids(root, '*').forEach(function (k) {     // 장에 들지 않는 main 자식: 다음 장 링크(.next) · 빈 결과 안내 등
+      if (!inCh.has(k) && !k.hidden && !k.matches('script, noscript')) atoms.push({ els: [k], ch: -2 });
+    });
+    atoms = atoms.concat(post);
+  }
+
+  /* 한 쪽(덩어리 목록 list)을 그려요. pi = 그 쪽 번호(이어지는 장 표시용) */
+  function apply(list, pi) {
+    var on = new Set(), chOn = {}, gOn = {}, vis = new Set();
+    function up(e) { for (var p = e.parentElement; p && p !== sheet; p = p.parentElement) vis.add(p); }
+    list.forEach(function (a) {
+      chOn[a.ch] = true; if (a.g) gOn[a.g] = true;
+      a.els.forEach(function (e) { on.add(e); up(e); });
+    });
+    atoms.forEach(function (a) { a.els.forEach(function (e) { off(e, !on.has(e)); }); });
+    heads.forEach(function (h) {
+      var show = h.g ? !!gOn[h.g] : !!chOn[h.ch];
+      off(h.el, !show);
+      if (show) up(h.el);
+      if (h.mark) {
+        var cont = show && chFirst[h.ch] != null && chFirst[h.ch] < pi;
+        tag(h.mark);
+        h.mark.classList.toggle('bk-cont', cont);
+        h.contHide.forEach(function (el) { off(el, cont); });
+      }
+    });
+    containers.forEach(function (c) { if (!on.has(c)) off(c, !vis.has(c)); });
+    /* 앞 쪽에서 이어지는 카드에 "이어서" 표시 */
+    var now = new Set();
+    list.forEach(function (a) { var c = cardOf(a); if (c && cardFirst.has(c) && cardFirst.get(c) < pi) now.add(c); });
+    marked.forEach(function (c) { if (!now.has(c)) c.classList.remove('bk-split-cont'); });
+    now.forEach(function (c) { c.classList.add('bk-split-cont'); });
+    marked = now;
+  }
+  function addContainers(a) {
+    a.els.forEach(function (e) { for (var p = e.parentElement; p && p !== sheet; p = p.parentElement) containers.add(p); });
+  }
   function tag(mark) {
-    if (!mark || mark.querySelector(':scope > .bk-cont-tag')) return;
+    if (mark.querySelector(':scope > .bk-cont-tag')) return;
     var t = document.createElement('span');
     t.className = 'bk-cont-tag';
     t.textContent = '이어서';
     mark.appendChild(t);
   }
+  function fits() { return sheet.scrollHeight <= sheet.clientHeight + 1; }
+  function height(a) {   // 지금 그려진 덩어리의 높이
+    var t = Infinity, b = -Infinity;
+    a.els.forEach(function (e) { var r = e.getBoundingClientRect(); t = Math.min(t, r.top); b = Math.max(b, r.bottom); });
+    return b - t;
+  }
+  function capacity() {  // 머리글·색인 띠·쪽 막대를 뺀 종이 안 높이
+    var h = sheet.clientHeight;
+    Array.prototype.forEach.call(sheet.children, function (c) {
+      if (c === bottom || c === band || c.classList.contains('bk-runhead')) h -= c.getBoundingClientRect().height;
+    });
+    return h - 24;
+  }
+
+  /* 한 화면보다 큰 덩어리는 안쪽의 "줄"(문단·목록 항목·표 줄·제목·수식 블록 등)로 풀어요. 나눌 수 없으면 null
+     블록 상자(div·section·article·ol·ul·표·1열 격자)만 열고, 줄 하나·여러 열 격자·가로 줄(flex)은 열지 않아요 */
+  var LINE = 'li, tr, p, h1, h2, h3, h4, h5, h6, pre, dt, dd, img, svg, textarea, .katex-display, .prob-actions, .prob-h, .pb-h, header';
+  function openable(el) {
+    if (el.matches(LINE)) return false;
+    if (el.matches('ol, ul, table, thead, tbody, tfoot')) return true;
+    var cs = getComputedStyle(el);
+    if (cs.display === 'grid') return cols(el) === 1;
+    return cs.display === 'block' || cs.display === 'flow-root';
+  }
+  function visibleKids(el) {
+    return Array.prototype.filter.call(el.children, function (c) {
+      return !c.hidden && !c.matches('script, style, .bk-cont-tag') && getComputedStyle(c).display !== 'none';
+    });
+  }
+  function lines(el) {
+    var cs = openable(el) ? visibleKids(el) : [];
+    if (cs.length < 1) return [el];
+    var out = [];
+    cs.forEach(function (c) { out = out.concat(lines(c)); });
+    return out;
+  }
+  function splitAtom(a) {
+    var out = [];
+    a.els.forEach(function (e) { out = out.concat(lines(e)); });
+    if (out.length < 2) return null;
+    return out.map(function (e) { return { els: [e], ch: a.ch, g: a.g, part: true, lead: e.matches('h1, h2, h3, h4, h5, h6, .lbl, .pb-grp, caption, thead, .prob-h, .pb-h, header') }; });
+  }
+
+  /* ── 쪽 나누기: 종이에 실제로 그려 보며 넘치기 직전까지 담아요 ── */
+  function paginate() {
+    clearAll();
+    sheet.classList.add('bk-fit-sheet', 'bk-paged');
+    sheet.classList.remove('bk-scroll');
+    document.documentElement.classList.add('bk-fit-on');
+    renderPager(0, 99);
+    build();
+    containers = new Set();
+    atoms.forEach(addContainers);
+    pages = []; chFirst = {}; cardFirst = new Map();
+    var i = 0;
+    while (i < atoms.length) {
+      var pi = pages.length, pg = [], scroll = false;
+      while (i < atoms.length) {
+        var a = atoms[i];
+        if (pg.length && a.ch >= 0 && pg.some(function (x) { return x.ch >= 0 && x.ch !== a.ch; })) break;   // 장은 새 쪽에서
+        var add = [a];
+        if (a.lead && i + 1 < atoms.length && atoms[i + 1].part && atoms[i + 1].ch === a.ch) add.push(atoms[i + 1]);   // 제목 줄은 다음 줄과 함께
+        var trial = pg.concat(add);
+        var first = a.ch >= 0 && chFirst[a.ch] == null;
+        if (first) chFirst[a.ch] = pi;
+        apply(trial, pi);
+        if (fits()) { pg = trial; i += add.length; continue; }
+        if (first) delete chFirst[a.ch];
+        if (pg.length && height(a) <= capacity() * 0.9) break;   // 다음 쪽에 통째로 들어가면 넘겨요
+        var parts = splitAtom(a);                // 한 화면보다 크면 안쪽 경계에서 나눠, 지금 쪽부터 채워요
+        if (parts) { atoms.splice.apply(atoms, [i, 1].concat(parts)); parts.forEach(addContainers); continue; }
+        if (pg.length) break;
+        if (first) chFirst[a.ch] = pi;
+        pg = [a]; i++; scroll = true;            // 나눌 수 없는 한 덩어리: 이 쪽만 종이 안에서 스크롤
+        break;
+      }
+      pg.forEach(function (x) { var c = cardOf(x); if (c && !cardFirst.has(c)) cardFirst.set(c, pi); });
+      pages.push({ atoms: pg, scroll: scroll });
+    }
+    if (pages.length < 2) { unpage(); return false; }
+    return true;
+  }
+  function unpage() {
+    clearAll();
+    sheet.classList.remove('bk-fit-sheet', 'bk-paged', 'bk-scroll');
+    document.documentElement.classList.remove('bk-fit-on');
+    Array.prototype.forEach.call(sheet.querySelectorAll('.bk-cont, .bk-split-cont'), function (m) { m.classList.remove('bk-cont', 'bk-split-cont'); });
+    marked = new Set();
+    pages = [];
+    top.hidden = true;
+    bottom.hidden = true;
+  }
 
   /* ── 한 쪽 보이기 ── */
-  function off(el, yes) { if (!el) return; el.classList.toggle('bk-off', !!yes); if (yes) managed.push(el); }
-  function clearAll() { managed.forEach(function (el) { el.classList.remove('bk-off'); }); managed = []; }
   function show(i) {
     cur = Math.max(0, Math.min(i, pages.length - 1));
-    clearAll();
-    leafPage.forEach(function (pi, el) { off(el, pi !== cur); });
-    boxPages.forEach(function (s, el) { off(el, !s[cur]); });
-    heads.forEach(function (h) {
-      var on = !!h.pages[cur], cont = on && h.first < cur;
-      off(h.el, !on);
-      if (h.mark) { tag(h.mark); h.mark.classList.toggle('bk-cont', cont); }
-      h.contHide.forEach(function (el) { off(el, cont); });
-    });
-    (OPENER[kind] || []).forEach(function (s) { Array.prototype.forEach.call(document.querySelectorAll(s), function (el) { off(el, cur !== 0); }); });
-    (TAIL[kind] || []).forEach(function (s) { Array.prototype.forEach.call(document.querySelectorAll(s), function (el) { off(el, cur !== pages.length - 1); }); });
-    renderPagers();
+    apply(pages[cur].atoms, cur);
+    sheet.classList.toggle('bk-scroll', !!pages[cur].scroll);
+    sheet.scrollTop = 0;
+    renderPager(cur, pages.length);
     markChips();
   }
 
-  /* ── 쪽 넘김 막대 (위: 작게, 아래: 판권 자리) ── */
+  /* ── 쪽 넘김 막대: 종이 맨 아래(판권 자리). 위 막대는 긴 한 장일 때만 쓰던 것이라 화면 맞춤에서는 숨겨요 ── */
   var folioNav = sheet.querySelector('.bk-folio-nav');
   var firstLink = folioNav && folioNav.querySelector('a');
   var lastLink = folioNav && folioNav.querySelector('a:last-of-type');
@@ -256,38 +275,39 @@
   var bottom = document.createElement('nav');
   bottom.className = 'bk-pager';
   bottom.setAttribute('aria-label', '쪽 넘기기');
-  var afterRoot = root;
-  var nx = sheet.querySelector('.next');
-  if (nx && !root.contains(nx)) afterRoot = nx.closest('.wrap') || nx;   // 문제 은행·모의고사: 아래쪽 이동 묶음 다음
   root.parentNode.insertBefore(top, root);
-  afterRoot.parentNode.insertBefore(bottom, afterRoot.nextSibling);
+  sheet.appendChild(bottom);
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function link(a, cls) { return a ? '<a class="bk-pg-btn ' + cls + '" href="' + esc(a.getAttribute('href')) + '">' + esc(a.textContent) + '</a>' : '<span></span>'; }
-  function renderPagers() {
-    var n = pages.length, no = '<span class="bk-pg-no"><b>' + (cur + 1) + '</b> / ' + n + ' 쪽</span>';
+  function renderPager(c, n) {
+    top.hidden = false;
+    bottom.hidden = false;
+    var no = '<span class="bk-pg-no"><b>' + (c + 1) + '</b> / ' + n + ' 쪽</span>';
     top.innerHTML =
-      '<button class="bk-pg-btn bk-pg-mini" type="button" data-go="-1" aria-label="앞 쪽"' + (cur ? '' : ' disabled') + '>‹</button>' +
-      no.replace('<span class="bk-pg-no">', '<span class="bk-pg-no" aria-live="polite">') +
-      '<button class="bk-pg-btn bk-pg-mini" type="button" data-go="1" aria-label="다음 쪽"' + (cur < n - 1 ? '' : ' disabled') + '>›</button>';
+      '<button class="bk-pg-btn bk-pg-mini" type="button" data-go="-1" aria-label="앞 쪽"' + (c ? '' : ' disabled') + '>‹</button>' + no +
+      '<button class="bk-pg-btn bk-pg-mini" type="button" data-go="1" aria-label="다음 쪽"' + (c < n - 1 ? '' : ' disabled') + '>›</button>';
     bottom.innerHTML =
-      (cur ? '<button class="bk-pg-btn bk-pg-prev" type="button" data-go="-1">← 앞 쪽</button>' : link(firstLink, 'bk-pg-prev')) +
-      no +
-      (cur < n - 1 ? '<button class="bk-pg-btn bk-pg-next bk-pg-main" type="button" data-go="1">다음 쪽 →</button>' : link(lastLink, 'bk-pg-next bk-pg-main'));
+      (c ? '<button class="bk-pg-btn bk-pg-prev" type="button" data-go="-1">← 앞 쪽</button>' : link(firstLink, 'bk-pg-prev')) +
+      no.replace('<span class="bk-pg-no">', '<span class="bk-pg-no" aria-live="polite">') +
+      (c < n - 1 ? '<button class="bk-pg-btn bk-pg-next bk-pg-main" type="button" data-go="1">다음 쪽 →</button>' : link(lastLink, 'bk-pg-next bk-pg-main'));
   }
   function onPager(e) {
     var b = e.target.closest('[data-go]');
-    if (!b) return;
-    turn(cur + parseInt(b.getAttribute('data-go'), 10), null, true);
+    if (b) turn(cur + parseInt(b.getAttribute('data-go'), 10), null, true);
   }
   top.addEventListener('click', onPager);
   bottom.addEventListener('click', onPager);
 
   /* 색인 띠: 지금 쪽에 든 칸 표시 */
   var chips = Array.prototype.slice.call(sheet.querySelectorAll('.toc a[href^="#"], .filterbar a[href^="#"]'));
+  function onPage(el, pi) {
+    var p = pages[pi];
+    return !!p && p.atoms.some(function (a) { return a.els.some(function (e) { return e === el || e.contains(el) || el.contains(e); }); });
+  }
   function markChips() {
     chips.forEach(function (a) {
       var t = byHash(a.getAttribute('href'));
-      var on = !!t && !!pagesOf(t)[cur];
+      var on = !!t && onPage(t, cur);
       a.classList.toggle('bk-here', on);
       if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
     });
@@ -300,40 +320,38 @@
   }
   function pageOf(t) {
     if (!t) return -1;
-    var hit = -1;
-    leafPage.forEach(function (pi, leaf) { if (hit < 0 && (leaf === t || leaf.contains(t))) hit = pi; });
-    if (hit >= 0) return hit;
-    var f = firstPageOf(t);
-    if (f !== Infinity) return f;
-    for (var i = 0; i < heads.length; i++) if (heads[i].el === t || heads[i].el.contains(t)) return heads[i].first;
-    return sheet.contains(t) && !root.contains(t) ? 0 : -1;
+    for (var i = 0; i < pages.length; i++) if (onPage(t, i)) return i;
+    for (var j = 0; j < heads.length; j++) {
+      var h = heads[j];
+      if (h.el === t || h.el.contains(t)) {
+        for (var k = 0; k < pages.length; k++) if (pages[k].atoms.some(function (a) { return a.ch === h.ch && (!h.g || a.g === h.g); })) return k;
+      }
+    }
+    return sheet.contains(t) ? 0 : -1;
   }
-
-  /* ── 스크롤 ── */
-  var html = document.documentElement;
-  function instant(fn) { var b = html.style.scrollBehavior; html.style.scrollBehavior = 'auto'; fn(); html.style.scrollBehavior = b; }
-  function toSheetTop() {
-    var y = sheet.getBoundingClientRect().top + window.pageYOffset - 10;
-    if (window.pageYOffset > y) instant(function () { window.scrollTo(0, y); });
+  function firstEl(i) { var p = pages[i]; return p && p.atoms.length ? p.atoms[0].els[0] : null; }
+  function toTarget(t) {   // 한 쪽이 화면에 다 들어가므로 창은 맨 위 그대로. 종이 안 스크롤 쪽이면 그 자리로
+    if (t && sheet.classList.contains('bk-scroll')) sheet.scrollTop = Math.max(0, t.getBoundingClientRect().top - sheet.getBoundingClientRect().top - 12);
+    if (window.pageYOffset) window.scrollTo(0, 0);
   }
-  function toTarget(t) { if (t) instant(function () { t.scrollIntoView({ block: 'start' }); }); }
-  /* 앵커가 색인 띠에 가리지 않게: 띠가 두 줄로 접혀 높아지면(문제 은행 PC 83px) 스크롤 여백도 같이 늘려요 */
-  var band = sheet.querySelector('.toc, .filterbar');
-  var basePad = parseFloat(getComputedStyle(html).scrollPaddingTop) || 0;
-  function fitPadding() {
-    if (!band) return;
-    var need = Math.ceil(band.getBoundingClientRect().height) + 23;
-    html.style.scrollPaddingTop = need > basePad ? need + 'px' : '';
-  }
-  window.addEventListener('resize', fitPadding);
 
   /* ── 넘기기 ── */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   var busy = false;
-  function setHash(i, t) {
-    var a = t || pages[i].anchor;
-    var url = location.pathname + location.search + (i === 0 && !t ? '' : a && a.id ? '#' + a.id : location.hash);
-    try { history.replaceState({ bkPage: i }, '', url); } catch (e) { /* file:// 등 */ }   // 쪽을 넘겨 생긴 # 인지 표시
+  function firstWithId(p) {
+    for (var i = 0; p && i < p.atoms.length; i++) {
+      if (p.atoms[i].part) continue;
+      var e = p.atoms[i].els[0];
+      if (e.id) return e;
+      var d = e.querySelector('[id]');
+      if (d) return d;
+    }
+    return null;
+  }
+  function setHash(i) {
+    var a = firstWithId(pages[i]);
+    var url = location.pathname + location.search + (i === 0 ? '' : a ? '#' + a.id : location.hash);
+    try { history.replaceState({ bkPage: i }, '', url); } catch (e) { /* file:// 등 */ }
   }
   function turn(i, t, fromPager) {
     if (!pages.length) return;
@@ -341,10 +359,10 @@
     function land() {
       if (t) { var pi = pageOf(t); if (pi >= 0) i = pi; }
       show(i);
-      if (t) toTarget(t); else toSheetTop();
-      if (fromPager) { setHash(i, null); root.focus({ preventScroll: true }); }
+      toTarget(t);
+      if (fromPager) { setHash(i); root.focus({ preventScroll: true }); }
     }
-    if (i === cur) { if (t) toTarget(t); return; }
+    if (i === cur) { toTarget(t); return; }
     if (busy) return;
     if (reduce && reduce.matches) { land(); return; }
     busy = true;
@@ -363,21 +381,25 @@
     }, OUT_MS);
   }
 
-  /* 주소의 # 이 바뀌면(색인 띠·카드 링크·다른 쪽 앵커) 그 쪽을 펼치고 그 자리로. bank.js·mock.js 의 # 처리(필터 풀기·반짝임) 뒤에 이어서 돌아요 */
+  /* 주소의 # 이 바뀌면(색인 띠·카드 링크·다른 쪽 앵커) 그 쪽을 펼쳐요. bank.js·mock.js 의 # 처리(필터 풀기·반짝임) 뒤에 이어서 돌아요 */
+  var pending = null, booting = true;
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { document.addEventListener(t, function () { booting = false; }, { capture: true, passive: true }); });
   window.addEventListener('hashchange', function () {
-    var t = byHash(location.hash);
+    pending = byHash(location.hash);
+    var t = pending;
+    setTimeout(function () { if (pending === t) pending = null; }, 400);
     var p = pageOf(t);
     if (p >= 0) turn(p, t, false);
   });
 
   /* 키보드 ← →: 입력칸·편집 중이 아니고, 가로로 넘기는 칸(수식·표·칩 막대) 안이 아닐 때만 */
   document.addEventListener('keydown', function (e) {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !pages.length) return;
     if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
     var t = e.target;
     if (t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]')) return;
     for (var p = t; p && p !== document.body && p.nodeType === 1; p = p.parentElement) {
-      if (p.scrollWidth > p.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(p).overflowX)) return;
+      if (p !== sheet && p.scrollWidth > p.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(p).overflowX)) return;
     }
     var to = cur + (e.key === 'ArrowRight' ? 1 : -1);
     if (to < 0 || to >= pages.length) return;
@@ -385,57 +407,77 @@
     turn(to, null, true);
   });
 
-  /* 문제 은행: 필터로 보이는 카드가 바뀌면 다시 나눠요 (필터 칩·유형 해제는 1쪽부터, 표시 바꾸기는 지금 자리 유지) */
-  var fromFilter = false;
-  if (kind === 'bank') {
-    document.addEventListener('click', function (e) {
-      if (e.target.closest('.filterbar .chip, #type-pill button, #clear-filter')) fromFilter = true;
-    }, true);
-    var again = null;
-    new MutationObserver(function () {
-      if (again) return;
-      again = window.requestAnimationFrame(function () {
-        again = null;
-        var keep = pages[cur] && pages[cur].leaves.filter(function (el) { return !el.hidden; })[0];
-        paginate();
-        if (pages.length < 2) { unpage(); return; }
-        sheet.classList.add('bk-paged');
-        // 처음 열 때 다른 스크립트가 필터를 풀어 앵커 카드가 보이게 된 경우(예: ?type= 과 맞지 않는 #p2-05)도 그 쪽으로
-        if (!pending && !fromFilter && Date.now() - bootAt < 3000) pending = byHash(location.hash);
-        var want = pending ? pageOf(pending) : -1;
-        if (want >= 0) { show(want); toTarget(pending); }
-        else if (fromFilter) { show(0); toSheetTop(); setHash(0, null); }
-        else show(keep ? Math.max(0, pageOf(keep)) : cur);
-        pending = null; fromFilter = false;
-      });
-    }).observe(root, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+  /* ── 다시 담기: 힌트·정답·풀이 펼치기, 필터, 비교 모드·빠진 것만 보기, 창 크기 ──
+     필터 칩·유형 해제는 1쪽부터, 그 밖에는 바뀐 곳(펼친 칸)이나 보던 첫 덩어리가 있는 쪽으로 */
+  var fromFilter = false, working = false, again = null, focusEl = null;
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.filterbar .chip, #type-pill button, #clear-filter')) fromFilter = true;
+  }, true);
+  function relayout(keep) {
+    if (again) return;
+    var k0 = keep || firstEl(cur);
+    again = window.requestAnimationFrame(function () {
+      again = null;
+      working = true;
+      var k = focusEl || k0;
+      focusEl = null;
+      var was = pages.length;
+      if (!paginate()) { quiet(); return; }
+      var want = pending ? pageOf(pending) : -1;
+      if (!pending && !fromFilter && booting) { var h = byHash(location.hash); if (h) want = pageOf(h); }   // 처음 여는 중(글꼴·수식이 늦게 그려짐)에는 주소의 앵커 쪽 유지
+      if (want >= 0) show(want);
+      else if (fromFilter || !was) { show(0); if (fromFilter) setHash(0); }
+      else show(Math.max(0, k ? pageOf(k) : cur));
+      pending = null; fromFilter = false;
+      quiet();
+    });
   }
-  var pending = null, bootAt = Date.now();
-  window.addEventListener('hashchange', function () { pending = byHash(location.hash); setTimeout(function () { pending = null; }, 400); });
-
-  function unpage() {
-    clearAll();
-    sheet.classList.remove('bk-paged');
-    heads.forEach(function (h) { if (h.mark) h.mark.classList.remove('bk-cont'); });
+  function quiet() {   // 다시 담는 동안 이 스크립트가 만든 변화는 버려요
+    if (typeof mo1 !== 'undefined') { mo1.takeRecords(); mo2.takeRecords(); }
+    working = false;
   }
+  function ours(m) {   // 이 스크립트가 바꾼 클래스(bk-…)·반짝임·칩 표시만 바뀐 것은 무시
+    if (m.type !== 'attributes' || m.attributeName !== 'class') return false;
+    var a = (m.oldValue || '').split(/\s+/), b = (m.target.getAttribute('class') || '').split(/\s+/);
+    var diff = a.filter(function (x) { return b.indexOf(x) < 0; }).concat(b.filter(function (x) { return a.indexOf(x) < 0; }));
+    return diff.every(function (x) { return !x || /^bk-|^flash$|^on$|^armed$|^is-ok$|^is-retry$/.test(x); });
+  }
+  var mo1 = new MutationObserver(function (list) {
+    if (working) return;
+    var need = false;
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      if (top.contains(m.target) || bottom.contains(m.target) || ours(m)) continue;
+      if (m.type === 'characterData' || (m.type === 'childList' && !root.contains(m.target))) continue;
+      if (m.type === 'attributes' && m.attributeName === 'hidden' && !m.target.hidden && root.contains(m.target)) focusEl = m.target;   // 펼친 칸
+      need = true;
+    }
+    if (need) relayout(null);
+  });
+  mo1.observe(sheet, { attributes: true, attributeFilter: ['hidden', 'class'], attributeOldValue: true, subtree: true, childList: true });
+  var mo2 = new MutationObserver(function (list) {
+    if (!working && list.some(function (m) { return !ours(m); })) relayout(null);
+  });
+  mo2.observe(document.body, { attributes: true, attributeFilter: ['class'], attributeOldValue: true });
+  var rt = null;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { relayout(firstEl(cur)); }, 150); });
 
   /* ── 시작 ── */
   try {
-    paginate();
-    if (pages.length < 2) { unpage(); return; }
-    root.setAttribute('tabindex', '-1');
-    sheet.classList.add('bk-paged');
-    fitPadding();
-    var t0 = byHash(location.hash), p0 = pageOf(t0);
-    show(p0 >= 0 ? p0 : 0);
-    if (t0 && p0 >= 0) {
-      // 쪽을 넘기다 새로고침한 경우는 그 쪽 맨 위부터, 다른 곳에서 앵커로 들어온 경우는 그 앵커 자리로
-      var atStart = !!(history.state && history.state.bkPage === p0) && pages[p0].anchor === t0;
-      var settle = function () { if (atStart) toSheetTop(); else toTarget(t0); };
-      settle();
-      window.addEventListener('load', function () { window.requestAnimationFrame(settle); });
+    var t0 = byHash(location.hash);
+    working = true;
+    if (paginate()) {
+      root.setAttribute('tabindex', '-1');
+      var p0 = pageOf(t0);
+      show(p0 >= 0 ? p0 : 0);
+      toTarget(t0);
     }
+    quiet();
+    var settle = function () { if (pages.length) relayout(firstEl(cur)); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+    window.addEventListener('load', function () { setTimeout(settle, 0); });
   } catch (err) {
+    working = false;
     unpage();
     if (window.console) console.warn('쪽 넘김을 끄고 긴 한 장으로 보여요:', err);
   }
