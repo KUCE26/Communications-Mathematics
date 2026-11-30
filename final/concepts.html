@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기말 개념 정리 · 기초통신수학 II</title>
+  <meta name="description" content="기초통신수학 II 기말고사 범위 Ch.12, 15, 17~19 핵심 공식과 출제 유형 28가지, SKY·KAIST 수준 예상 문제 세트">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    /* 기존 site.css를 해치지 않는 기말 예상문제 토글 및 T/F 표 전용 보완 스타일 */
+    .ex-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--gold, #c49a5a);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+    .ex-box .ex-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--gold-hi, #f2dfb1);
+      margin-bottom: 4px;
+    }
+    .sol-toggle {
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    .sol-toggle summary {
+      cursor: pointer;
+      color: var(--teal, #73d2de);
+      font-weight: 600;
+      user-select: none;
+      padding: 4px 0;
+    }
+    .sol-toggle summary:hover {
+      text-decoration: underline;
+    }
+    .sol-body {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: rgba(11, 26, 32, 0.85);
+      border: 1px solid rgba(115, 210, 222, 0.22);
+      color: #d8d1c2;
+    }
+    .tf-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.93rem;
+    }
+    .tf-table th, .tf-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(239, 230, 210, 0.12);
+      text-align: left;
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .tf-table th {
+      color: var(--gold-hi, #f2dfb1);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .badge-t {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: rgba(63, 214, 138, 0.16);
+      color: #3fd68a;
+    }
+    .badge-f {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      background: rgba(255, 122, 107, 0.18);
+      color: #ff7a6b;
+    }
+  </style>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="index.html">
+      <img src="../assets/img/ku-emblem.webp" alt="" width="164" height="220">
+      <span><b>기초통신수학 II</b>기말고사 문제 은행</span>
+    </a>
+    <nav class="top-links" aria-label="페이지">
+      <a href="#mock-set">예상 문제 세트</a>
+      <a href="index.html">기말 대시보드</a>
+      <a href="../index.html">중간 대시보드</a>
+    </nav>
+  </header>
+
+  <section class="hero wrap">
+    <p class="eyebrow ko">기말 시험 범위 Ch.12 · 15 · 17 – 19 (Dennis G. Zill)</p>
+    <h1>기말 개념 정리와 출제 유형</h1>
+    <p class="lead">단원별 핵심 공식과, 강의 예제·복습문제·과제 및 주요 공대 기출에서 뽑은 출제 유형 28가지를 강의 순서대로 정리했어요. 각 유형 바로 아래에서 실전 예상 문제와 단계별 풀이를 확인할 수 있어요.</p>
+    <div class="facts">
+      <span><b>7</b>개 강의 단위</span>
+      <span><b>28</b>개 출제 유형</span>
+      <span><b>T/F 8선 + 실전 10제</b> 수록</span>
+    </div>
+    <p class="hero-link"><a href="#mock-set">SKY·KAIST 수준 기말 통합 예상 문제 세트로 바로 가기 →</a></p>
+  </section>
+
+  <nav class="toc" aria-label="단원 목차">
+    <div class="wrap">
+      <a href="#strategy">A+ 시험 전략</a>
+      <a href="#c12"><span class="n">12</span>푸리에 급수</a>
+      <a href="#c15"><span class="n">15</span>푸리에 변환</a>
+      <a href="#c17a"><span class="n">17.1–4</span>복소수·해석성</a>
+      <a href="#c17b"><span class="n">17.5–8</span>초월·조화함수</a>
+      <a href="#c18"><span class="n">18</span>복소 선적분</a>
+      <a href="#c19a"><span class="n">19.1–3</span>로랑급수·특이점</a>
+      <a href="#c19b"><span class="n">19.4–6</span>유수·이상적분</a>
+      <a href="#mock-set"><span class="n">★</span>예상 모의고사</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+
+    <!-- ───────────── A+ 시험 전략 ───────────── -->
+    <section class="sec" id="strategy" aria-labelledby="h-strategy">
+      <div class="sec-h">
+        <h2 id="h-strategy">A+ 시험 전략</h2>
+      </div>
+      <div class="purpose"><div class="purpose-in">
+        <blockquote>기말고사는 <b>① 개념 함정 T/F 문항</b>과 <b>② 유수정리 기반 이상적분·로랑급수·푸리에 급수 합 계산</b>에서 A+ 등급이 갈립니다.</blockquote>
+        <p>시험 범위: Zill 공학수학2 Ch.12(직교함수·푸리에 급수), Ch.15(푸리에 적분·변환), Ch.17(복소함수), Ch.18(복소적분), Ch.19(유수정리). 모든 계산은 계산기 없이 분수·근호·$\pi$·$e$·$\ln$의 정확한 값으로 답하세요.</p>
+      </div></div>
+      <div class="grid3">
+        <div class="card">
+          <h3>감점 1순위 개념 함정 체크</h3>
+          <ul>
+            <li><b>미분가능 vs 해석성:</b> 한 점이나 축 위에서만 미분가능하면 <i>nowhere analytic</i>!</li>
+            <li><b>주분지 로그($\text{Ln}$):</b> $\text{Arg}\,z \in (-\pi, \pi]$이므로 $\text{Ln}(z_1z_2) \ne \text{Ln}\,z_1 + \text{Ln}\,z_2$.</li>
+            <li><b>극점 차수 상쇄:</b> 분모만 보지 말고 분자의 영점 차수를 반드시 약분!</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>복소적분 3초 진입 알고리즘</h3>
+          <ul>
+            <li><b>열린 경로:</b> 단순연결영역에서 해석적이면 역도함수 $F(z_1)-F(z_0)$.</li>
+            <li><b>닫힌 경로(내부 특이점 없음):</b> 코시-구르사 정리에 의해 즉시 $0$.</li>
+            <li><b>닫힌 경로(특이점 포함):</b> 단순/다중극점이면 CIF 또는 유수정리, 본질적 특이점이면 로랑급수 $a_{-1}$.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>자주 쓰는 핵심 상수·적분</h3>
+          <ul>
+            <li>$\int_0^\infty \frac{\sin\alpha}{\alpha}\,d\alpha = \frac{\pi}{2}$, $\quad \int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi$</li>
+            <li>$\sum_{n=1}^\infty \frac{1}{n^2} = \frac{\pi^2}{6}$, $\quad \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^2} = \frac{\pi^2}{12}$</li>
+            <li>실축 위 단순극점 $c$ 우회 반원 기여분: $\pi i\,\text{Res}(f, c)$</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Ch.12 ───────────── -->
+    <section class="sec" id="c12" aria-labelledby="h-c12">
+      <div class="sec-h">
+        <p class="k">12.1 – 12.3</p>
+        <h2 id="h-c12">직교함수와 푸리에 급수</h2>
+        <p>주기함수를 삼각함수 직교기저로 전개하는 단원이에요. 대칭성(우함수/기함수)을 먼저 판별해 적분량을 절반 이하로 줄이고, 특정 점을 대입해 무한급수의 합을 구하는 유형이 단골입니다.</p>
+      </div>
+
+      <h3 class="sub">핵심 공식</h3>
+      <div class="fgrid">
+        <div class="fcard">
+          <h4>내적·직교·정규직교</h4>
+          <p>$$(f_1, f_2) = \int_a^b f_1(x)f_2(x)\,dx = 0,\qquad \|f_n\| = \sqrt{(f_n, f_n)}$$</p>
+          <p>정규직교집합(Orthonormal): $\phi_n(x) = \dfrac{f_n(x)}{\|f_n\|}$</p>
+        </div>
+        <div class="fcard">
+          <h4>푸리에 급수 ($[-p, p]$)</h4>
+          <p>$$f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi x}{p} + b_n\sin\frac{n\pi x}{p}\right)$$</p>
+          <p>$a_n = \frac{1}{p}\int_{-p}^p f(x)\cos\frac{n\pi x}{p}\,dx$, $\quad b_n = \frac{1}{p}\int_{-p}^p f(x)\sin\frac{n\pi x}{p}\,dx$</p>
+        </div>
+        <div class="fcard">
+          <h4>반구간 전개 ($0 &lt; x &lt; L$, $p = L$)</h4>
+          <p><b>FCS (우함수 확장):</b> $a_n = \frac{2}{L}\int_0^L f(x)\cos\frac{n\pi x}{L}\,dx,\ b_n=0$</p>
+          <p><b>FSS (기함수 확장):</b> $b_n = \frac{2}{L}\int_0^L f(x)\sin\frac{n\pi x}{L}\,dx,\ a_n=0$</p>
+        </div>
+        <div class="fcard">
+          <h4>디리클레 수렴 정리</h4>
+          <p>불연속점 $x_0$에서 푸리에 급수는 좌극한과 우극한의 평균으로 수렴해요.</p>
+          <p>$$\text{FS}(x_0) = \frac{f(x_0^+) + f(x_0^-)}{2}$$</p>
+        </div>
+      </div>
+
+      <h3 class="sub">출제 유형</h3>
+      <div class="types">
+        <article class="type" id="t-12-ortho">
+          <header><h4>직교성 판별 &amp; 일반화된 푸리에 계수</h4><span class="sec-tag">12.1</span></header>
+          <ol>
+            <li>두 함수의 곱을 $[a,b]$에서 적분하여 $0$인지 확인</li>
+            <li>정규직교화: 각 함수의 노름 $\|f_n\| = \sqrt{\int_a^b f_n^2\,dx}$로 나누기 ($f_n \ne 0$이면 항상 가능)</li>
+            <li>$g(x) = \sum c_i f_i(x)$의 계수는 양변에 $f_k$를 내적하여 $c_k = \dfrac{(g, f_k)}{\|f_k\|^2}$</li>
+          </ol>
+          <p class="from">근거: 강의 12.1 정리 · 복습 12장 기초2 · 기초3</p>
+        </article>
+
+        <article class="type" id="t-12-fs">
+          <header><h4>푸리에 급수 전개 (대칭성 활용)</h4><span class="sec-tag">12.2</span></header>
+          <ol>
+            <li>구간이 $[-p, p]$이면 $f(-x)$를 대입해 우함수/기함수 판별</li>
+            <li>우함수 $\Rightarrow b_n = 0$, $a_n = \frac{2}{p}\int_0^p f(x)\cos\frac{n\pi x}{p}\,dx$</li>
+            <li>기함수 $\Rightarrow a_0 = a_n = 0$, $b_n = \frac{2}{p}\int_0^p f(x)\sin\frac{n\pi x}{p}\,dx$</li>
+            <li>부분적분(도표적분법) 시 $(-1)^n = \cos(n\pi)$, $\sin(n\pi)=0$으로 단순화</li>
+          </ol>
+          <p class="from">근거: 강의 12.2 ex1 · ex2 · 과제 12.2</p>
+        </article>
+
+        <article class="type" id="t-12-half">
+          <header><h4>반구간 전개 (FCS / FSS) &amp; 무한급수 합</h4><span class="sec-tag">12.3</span></header>
+          <ol>
+            <li>$(0, L)$에서 정의된 함수를 우함수(FCS) 또는 기함수(FSS)로 확장 후 $p=L$ 대입</li>
+            <li>급수식에 경계점($x=0, L$) 또는 연속점을 대입</li>
+            <li>주기 확장에 의해 불연속이 된 경계점에서는 평균값 $\frac{f(x^+)+f(x^-)}{2}$ 사용</li>
+          </ol>
+          <p class="from">근거: 강의 12.3 ex3 · 복습 12장 기초1</p>
+          <div class="ex-box">
+            <span class="ex-label">예상 문제 12-1 (강의 복습문제 변형)</span>
+            <p>구간 $0 &lt; x &lt; L$에서 $f(x) = x^2$을 푸리에 코사인 급수(FCS)로 전개하고, 이를 이용하여 $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^2}$과 $\displaystyle\sum_{n=1}^{\infty} \frac{1}{n^2}$의 값을 구하시오.</p>
+            <details class="sol-toggle">
+              <summary>풀이 및 정답 보기</summary>
+              <div class="sol-body">
+                우함수 확장 후 $p=L$: $a_0 = \frac{2}{L}\int_0^L x^2\,dx = \frac{2}{3}L^2$, $a_n = \frac{2}{L}\int_0^L x^2\cos\frac{n\pi x}{L}\,dx = \frac{4L^2}{n^2\pi^2}(-1)^n$.<br>
+                따라서 $x^2 \sim \frac{1}{3}L^2 + \frac{4L^2}{\pi^2}\sum_{n=1}^\infty \frac{(-1)^n}{n^2}\cos\frac{n\pi x}{L}$.<br>
+                ① $x=0$ 대입: $0 = \frac{1}{3}L^2 - \frac{4L^2}{\pi^2}\sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^2} \implies \sum_{n=1}^\infty \frac{(-1)^{n-1}}{n^2} = \mathbf{\frac{\pi^2}{12}}$.<br>
+                ② $x=L$ 대입: $L^2 = \frac{1}{3}L^2 + \frac{4L^2}{\pi^2}\sum_{n=1}^\infty \frac{1}{n^2} \implies \sum_{n=1}^\infty \frac{1}{n^2} = \mathbf{\frac{\pi^2}{6}}$.
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <aside class="pitfall">
+        <h4>자주 하는 실수</h4>
+        <ul>
+          <li>푸리에 급수 상수항은 반드시 $\dfrac{a_0}{2}$입니다. $a_0$ 계산식에서 $\frac{1}{p}$ 또는 $\frac{2}{L}$을 썼다면 식에 넣을 때 $2$로 나누는 것을 잊지 마세요.</li>
+          <li>$(0, L)$에서 $f(x)=x$를 FSS(기함수 확장)로 전개하면 $x=L$에서 $-L$과 $+L$이 만나 불연속이므로 급수값은 $0$이 됩니다.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ───────────── Ch.15 ───────────── -->
+    <section class="sec" id="c15" aria-labelledby="h-c15">
+      <div class="sec-h">
+        <p class="k">15.3 – 15.4</p>
+        <h2 id="h-c15">푸리에 적분과 푸리에 변환</h2>
+        <p>주기 $p \to \infty$ 극한으로 얻어지는 비주기 함수의 주파수 표현입니다. Zill 교재 고유의 $\frac{1}{2\pi}, \frac{2}{\pi}$ 상수 위치를 정확히 외우는 것이 핵심입니다.</p>
+      </div>
+
+      <h3 class="sub">핵심 공식</h3>
+      <div class="fgrid">
+        <div class="fcard">
+          <h4>푸리에 적분 (Fourier Integral)</h4>
+          <p>$$f(x) \sim \frac{1}{\pi}\int_0^\infty \big[A(\alpha)\cos(\alpha x) + B(\alpha)\sin(\alpha x)\big]\,d\alpha$$</p>
+          <p>$A(\alpha) = \int_{-\infty}^\infty f(t)\cos(\alpha t)\,dt$, $\quad B(\alpha) = \int_{-\infty}^\infty f(t)\sin(\alpha t)\,dt$</p>
+        </div>
+        <div class="fcard">
+          <h4>푸리에 변환 쌍 (Zill 교재 표기)</h4>
+          <p>$$\mathcal{F}\{f(x)\} = F(\alpha) = \int_{-\infty}^{\infty} f(x)e^{i\alpha x}\,dx$$</p>
+          <p>$$\mathcal{F}^{-1}\{F(\alpha)\} = f(x) = \frac{1}{2\pi}\int_{-\infty}^{\infty} F(\alpha)e^{-i\alpha x}\,d\alpha$$</p>
+        </div>
+        <div class="fcard">
+          <h4>푸리에 사인 변환 ($\mathcal{F}_s$)</h4>
+          <p>$$\mathcal{F}_s\{f(x)\} = \int_0^\infty f(x)\sin(\alpha x)\,dx$$</p>
+          <p>$$f(x) = \frac{2}{\pi}\int_0^\infty \mathcal{F}_s\{f(x)\}\sin(\alpha x)\,d\alpha$$</p>
+        </div>
+        <div class="fcard">
+          <h4>푸리에 코사인 변환 ($\mathcal{F}_c$)</h4>
+          <p>$$\mathcal{F}_c\{f(x)\} = \int_0^\infty f(x)\cos(\alpha x)\,dx$$</p>
+          <p>$$f(x) = \frac{2}{\pi}\int_0^\infty \mathcal{F}_c\{f(x)\}\cos(\alpha x)\,d\alpha$$</p>
+        </div>
+      </div>
+
+      <h3 class="sub">출제 유형</h3>
+      <div class="types">
+        <article class="type" id="t-15-fint">
+          <header><h4>푸리에 적분 표현 &amp; 특이적분 계산</h4><span class="sec-tag">15.3</span></header>
+          <ol>
+            <li>우함수면 코사인 적분($B(\alpha)=0$), 기함수면 사인 적분($A(\alpha)=0$) 사용</li>
+            <li>$A(\alpha), B(\alpha)$를 적분해 대입한 뒤, 연속점 $x_0$를 넣어 이상적분 값을 도출</li>
+          </ol>
+          <p class="from">근거: 강의 15.3 ex1 · ex2</p>
+        </article>
+
+        <article class="type" id="t-15-ftrans">
+          <header><h4>푸리에 변환 &amp; 사인/코사인 변환 역산</h4><span class="sec-tag">15.4</span></header>
+          <ol>
+            <li>지수함수 $e^{-ax}$ ($a&gt;0$) 형태는 부분적분 공식 $\int_0^\infty e^{-ax}\cos(\alpha x)\,dx = \frac{a}{a^2+\alpha^2}$ 활용</li>
+            <li>구한 변환 결과를 역변환 공식($\frac{2}{\pi}$ 또는 $\frac{1}{2\pi}$)에 대입해 주어진 실수 정적분 값 계산</li>
+          </ol>
+          <p class="from">근거: 강의 15.4 · 복습 15장 기초1 · 과제 15.4</p>
+          <div class="ex-box">
+            <span class="ex-label">예상 문제 15-1</span>
+            <p>$f(x) = e^{-ax}$ ($a&gt;0, x&gt;0$)의 푸리에 코사인 변환 $\mathcal{F}_c\{f(x)\}$를 구하고, 역변환을 이용해 $\displaystyle\int_0^\infty \frac{\cos(\alpha x)}{a^2 + \alpha^2}\,d\alpha$ ($x&gt;0$)를 계산하시오.</p>
+            <details class="sol-toggle">
+              <summary>풀이 및 정답 보기</summary>
+              <div class="sol-body">
+                $\mathcal{F}_c\{e^{-ax}\} = \int_0^\infty e^{-ax}\cos(\alpha x)\,dx = \frac{a}{a^2+\alpha^2}$.<br>
+                코사인 역변환 공식에 대입하면 $e^{-ax} = \frac{2}{\pi}\int_0^\infty \frac{a}{a^2+\alpha^2}\cos(\alpha x)\,d\alpha$.<br>
+                양변을 정리하면 $\displaystyle\int_0^\infty \frac{\cos(\alpha x)}{a^2+\alpha^2}\,d\alpha = \mathbf{\frac{\pi}{2a}e^{-ax}}$.
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <aside class="pitfall">
+        <h4>자주 하는 실수</h4>
+        <ul>
+          <li>교재마다 푸리에 변환 지수의 부호($e^{i\alpha x}$ vs $e^{-i\alpha x}$)와 $\frac{1}{2\pi}$ 위치가 다릅니다. 본 수업(Zill) 기준 <b>정변환에 $e^{i\alpha x}$, 역변환 앞에 $\frac{1}{2\pi}$</b>가 붙습니다.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ───────────── Ch.17.1–17.4 ───────────── -->
+    <section class="sec" id="c17a" aria-labelledby="h-c17a">
+      <div class="sec-h">
+        <p class="k">17.1 – 17.4</p>
+        <h2 id="h-c17a">복소수·거듭제곱근·해석함수</h2>
+        <p>복소평면의 극형식 변환과 코시-리만(Cauchy-Riemann) 방정식을 통해 복소함수의 미분가능성과 해석성을 판별하는 단원입니다.</p>
+      </div>
+
+      <h3 class="sub">핵심 공식</h3>
+      <div class="fgrid">
+        <div class="fcard">
+          <h4>극형식과 드 무아브르 정리</h4>
+          <p>$$z = r(\cos\theta + i\sin\theta) = r e^{i\theta},\qquad z^n = r^n(\cos n\theta + i\sin n\theta)$$</p>
+          <p>주편각 $\text{Arg}\,z \in (-\pi, \pi]$</p>
+        </div>
+        <div class="fcard">
+          <h4>복소수의 $n$제곱근</h4>
+          <p>$$w_k = r^{1/n}\left[\cos\left(\frac{\theta + 2k\pi}{n}\right) + i\sin\left(\frac{\theta + 2k\pi}{n}\right)\right] \quad (k = 0, 1, \dots, n-1)$$</p>
+        </div>
+        <div class="fcard">
+          <h4>코시-리만 방정식 (C-R Eq.)</h4>
+          <p>$$f(z) = u(x,y) + iv(x,y) \implies \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \quad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x}$$</p>
+          <p>편도함수들이 연속이고 C-R 방정식 만족 $\iff$ 미분가능 ($f'(z) = u_x + i v_x$)</p>
+        </div>
+        <div class="fcard">
+          <h4>미분가능(Differentiable) vs 해석적(Analytic)</h4>
+          <p>$f$가 $z_0$에서 <b>해석적</b> $\iff$ $z_0$의 <b>어떤 열린 근방(open disk)</b> 전체에서 미분가능</p>
+        </div>
+      </div>
+
+      <h3 class="sub">출제 유형</h3>
+      <div class="types">
+        <article class="type" id="t-17-roots">
+          <header><h4>복소수 거듭제곱 및 $n$제곱근</h4><span class="sec-tag">17.1 – 17.2</span></header>
+          <ol>
+            <li>$z = x + iy$의 크기 $r = \sqrt{x^2+y^2}$와 사분면에 맞는 편각 $\theta$ 결정</li>
+            <li>$k = 0, 1, \dots, n-1$을 차례로 대입해 $n$개의 서로 다른 근을 도출</li>
+          </ol>
+          <p class="from">근거: 복습 17.1–4 기초2 · 복습 17.5–8 기초5</p>
+          <div class="ex-box">
+            <span class="ex-label">예상 문제 17-1 (복습문제)</span>
+            <p>$z = 1+i$의 4제곱근을 모두 구하시오.</p>
+            <details class="sol-toggle">
+              <summary>풀이 및 정답 보기</summary>
+              <div class="sol-body">
+                $1+i = \sqrt{2}\,e^{i\pi/4}$이므로 $r^{1/4} = (\sqrt{2})^{1/4} = 2^{1/8}$.<br>
+                $w_k = 2^{1/8}\left[\cos\left(\frac{\pi/4 + 2k\pi}{4}\right) + i\sin\left(\frac{\pi/4 + 2k\pi}{4}\right)\right]$ ($k=0,1,2,3$).
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="type" id="t-17-cr">
+          <header><h4>코시-리만 방정식 &amp; 해석성 판별</h4><span class="sec-tag">17.3 – 17.4</span></header>
+          <ol>
+            <li>$f(z) = u(x,y) + iv(x,y)$로 실수부·허수부 분리</li>
+            <li>$u_x = v_y$와 $u_y = -v_x$를 동시에 만족하는 점들의 집합 $S$ 구하기</li>
+            <li>집합 $S$가 <b>열린 영역(2차원 넓이)</b>을 포함하면 그 영역에서 해석적, 점이나 곡선(축)뿐이면 <b>nowhere analytic</b></li>
+          </ol>
+          <p class="from">근거: 복습 17.1–4 기초1 · 복습 17.5–8 기초8</p>
+          <div class="ex-box">
+            <span class="ex-label">예상 문제 17-2 (복습문제)</span>
+            <p>함수 $f(x,y) = 3x^2y^2 - i(6x^2y^2)$가 미분가능(differentiable)한 점과 해석적(analytic)인 점을 각각 구하시오.</p>
+            <details class="sol-toggle">
+              <summary>풀이 및 정답 보기</summary>
+              <div class="sol-body">
+                $u = 3x^2y^2$, $v = -6x^2y^2$. C-R 방정식: $u_x = 6xy^2 = v_y = -12x^2y \implies 6xy(y+2x)=0$, 그리고 $u_y = 6x^2y = -v_x = 12xy^2 \implies 6xy(x-2y)=0$.<br>
+                동시에 만족하는 해는 $x=0$ 또는 $y=0$뿐입니다.<br>
+                따라서 <b>$x$축과 $y$축 위의 모든 점에서 미분가능</b>하지만, 어떤 점도 열린 원판을 포함하지 않으므로 <b>어디에서도 해석적이지 않음(nowhere analytic)</b>.
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── Ch.17.5–17.8 ───────────── -->
+    <section class="sec" id="c17b" aria-labelledby="h-c17b">
+      <div class="sec-h">
+        <p class="k">17.5 – 17.8</p>
+        <h2 id="h-c17b">조화함수와 복소 초월함수</h2>
+        <p>조화켤레함수 구성과 다중값 함수인 복소 로그($\ln z$), 복소 삼각·쌍곡선 방정식의 해를 구하는 단원입니다.</p>
+      </div>
+
+      <h3 class="sub">핵심 공식</h3>
+      <div class="fgrid">
+        <div class="fcard">
+          <h4>조화함수 (Harmonic Function)</h4>
+          <p>$$\nabla^2 u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} = 0$$</p>
+          <p>$f=u+iv$가 해석적이면 $u, v$ 모두 조화함수 ($v$는 $u$의 조화켤레)</p>
+        </div>
+        <div class="fcard">
+          <h4>복소 로그와 거듭제곱</h4>
+          <p>$$\ln z = \ln|z| + i(\text{Arg}\,z + 2n\pi),\qquad \text{Ln}\,z = \ln|z| + i\,\text{Arg}\,z$$</p>
+          <p>$z^\alpha = e^{\alpha \ln z}$ (다중값), 주값은 $\text{Ln}\,z$ 사용</p>
+        </div>
+        <div class="fcard">
+          <h4>복소 삼각·쌍곡선 함수</h4>
+          <p>$$\cos z = \frac{e^{iz}+e^{-iz}}{2},\qquad \sin z = \frac{e^{iz}-e^{-iz}}{2i}$$</p>
+          <p>$\cos(iz) = \cosh z$, $\quad \sin(iz) = i\sinh z$ (실수부와 달리 유계 아님!)</p>
+        </div>
+      </div>
+
+      <h3 class="sub">출제 유형</h3>
+      <div class="types">
+        <article class="type" id="t-17-harmonic">
+          <header><h4>조화함수 확인 &amp; 조화켤레함수 구하기</h4><span class="sec-tag">17.5</span></header>
+          <ol>
+            <li>$u_{xx} + u_{yy} = 0$ 계산으로 조화함수임을 입증</li>
+            <li>$v_y = u_x$를 $y$에 대해 적분하여 $v(x,y) = \int u_x\,dy + h(x)$ 설정</li>
+            <li>양변을 $x$로 미분해 $v_x = -u_y$와 비교하여 $h'(x)$ 결정 후 적분</li>
+          </ol>
+          <p class="from">근거: 강의 17.5 · 복습 17.5–8 기초4</p>
+        </article>
+
+        <article class="type" id="t-17-trans">
+          <header><h4>복소 지수·삼각방정식 풀이</h4><span class="sec-tag">17.6 – 17.8</span></header>
+          <ol>
+            <li>$e^z = w \implies z = \ln w = \ln|w| + i(\text{Arg}\,w + 2n\pi)$</li>
+            <li>$\cos z = c \implies \frac{e^{iz}+e^{-iz}}{2} = c$에서 $t = e^{iz}$로 치환 후 이차방정식 풀이</li>
+            <li>구한 두 근 $t_1, t_2$에 대해 $iz = \ln t_k$를 적용해 $z$ 도출</li>
+          </ol>
+          <p class="from">근거: 복습 17.5–8 기초6 · 기초7</p>
+          <div class="ex-box">
+            <span class="ex-label">예상 문제 17-3 (복습문제)</span>
+            <p>복소 방정식 $\cos z = 10$의 모든 해 $z$를 구하시오.</p>
+            <details class="sol-toggle">
+              <summary>풀이 및 정답 보기</summary>
+              <div class="sol-body">
+                $\frac{e^{iz}+e^{-iz}}{2} = 10 \implies (e^{iz})^2 - 20e^{iz} + 1 = 0$.<br>
+                근의 공식에 의해 $e^{iz} = 10 \pm \sqrt{99} = 10 \pm 3\sqrt{11} &gt; 0$ (양의 실수이므로 편각은 $0$).<br>
+                $iz = \ln(10 \pm 3\sqrt{11}) + 2n\pi i$. 양변에 $-i$를 곱하고 $(10-3\sqrt{11})^{-1} = 10+3\sqrt{11}$임을 이용하면:<br>
+                $\mathbf{z = 2n\pi \pm i\ln(10 + 3\sqrt{11})}$ ($n \in \mathbb{Z}$).
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── Ch.18 ───────────── -->
+    <section class="sec" id="c18" aria-labelledby="h-c18">
+      <div class="sec-h">
+        <p class="k">18.1 – 18.4</p>
+        <h2 id="h-c18">복소 선적분과 코시 적분 공식</h2>
+        <p>경로 무관성, 코시-구르사 정리, 코시 적분 공식(CIF)을 적분 경로와 특이점 위치에 따라 정확히 선택해 적용하는 단원입니다.</p>
+      </div>
+
+      <h3 class="sub">핵심 공식</h3>
+      <div class="fgrid">
+        <div class="fcard">
+          <h4>복소 선적분 정의 &amp; ML 부등식</h4>
+          <p>$$\int_C f(z)\,dz = \int_a^b f(z(t))z'(t)\,dt,\qquad \left|\int_C f(z)\,dz\right| \le M L$$</p>
+        </div>
+        <div class="fcard">
+          <h4>경로 무관성 &amp; 기본정리</h4>
+          <p>단순연결영역 $D$에서 $f$가 해석적 $\Rightarrow$ 역도함수 $F$ 존재 &amp; 경로 무관</p>
+          <p>$$\int_{z_0}^{z_1} f(z)\,dz = F(z_1) - F(z_0)$$</p>
+        </div>
+        <div class="fcard">
+          <h4>코시-구르사 정리 (Cauchy-Goursat)</h4>
+          <p>단순연결영역 $D$에서 $f$가 해석적이면, $D$ 안의 모든 단순닫힌경로 $C$에 대해</p>
+          <p>$$\oint_C f(z)\,dz = 0$$</p>
+        </div>
+        <div class="fcard">
+          <h4>코시 적분 공식 (CIF &amp; 고계 도함수)</h4>
+          <p>$$\oint_C \frac{f(z)}{z - z_0}\,dz = 2\pi i\,f(z_0),\qquad \oint_C \frac{f(z)}{(z - z_0)^{n+1}}\,dz = \frac{2\pi i}{n!}f^{(n)}(z_0)$$</p>
+          <p>(단, $z_0$는 반시계 방향 닫힌 경로 $C$의 <b>내부</b>점이고 $f$는 $C$와 내부에서 해석적)</p>
+        </div>
+      </div>
+
+      <h3 class="sub">출제 유형</h3>
+      <div class="types">
+        <article class="type" id="t-18-path">
+          <header><h4>경로 무관성 &amp; 역도함수 적분</h4><span class="sec-tag">18.3</span></header>
+          <ol>
+            <li>피적분함수가 경로를 포함하는 단순연결영역에서 해석적인지 확인</li>
+            <li>해석적이면 역도함수 $F(z)$를 찾아 $F(\text{종점}) - F(\text{시점})$ 대입</li>
+            <li>해석적이지 않은 함수(예: $\bar{z}, \text{Re}\,z$)는 매개변수화 $z(t)$로 직접 적분</li>
+          </ol>
+          <p class="from">근거: 강의 18.3 정리 1–4 · 복소 부분적분</p>
+        </article>
+
+        <article class="type" id="t-18-cif">
+          <header><h4>코시 적분 공식 (CIF) 적용</h4><span class="sec-tag">18.4</span></header>
+          <ol>
+            <li>분모를 $0$으로 만드는 특이점들을 모두 찾고, 경로 $C$ <b>내부/외부</b> 판별</li>
+            <li>경로 외부 특이점은 분자 $f(z)$ 쪽으로 올려 해석함수로 묶기</li>
+            <li>내부 특이점이 1개면 $(z-z_0)^{n+1}$ 차수를 확인해 CIF 적용, 2개 이상이면 부분분수 분해 또는 영역 변형 정리로 분리</li>
+          </ol>
+          <p class="from">근거: 강의 18.4 ex1 · ex2 · 과제 18.4</p>
+          <div class="ex-box">
+            <span class="ex-label">예상 문제 18-1 (강의 예제 변형)</span>
+            <p>양의 방향 원 $C: |z - 2i| = 4$에 대하여 다음 복소 선적분을 계산하시오.<br>
+            $$\text{(a) } \oint_C \frac{z}{z^2 + 9}\,dz, \qquad \text{(b) } \oint_{|z|=2} \frac{e^{2z}}{(z-1)^3(z-5)}\,dz$$</p>
+            <details class="sol-toggle">
+              <summary>풀이 및 정답 보기</summary>
+              <div class="sol-body">
+                <b>(a)</b> 특이점 $z = \pm 3i$ 중 중심 $2i$, 반지름 $4$ 원 내부에 있는 점은 $z = 3i$뿐입니다 ($|-3i - 2i| = 5 &gt; 4$는 외부).<br>
+                $f(z) = \frac{z}{z+3i}$로 두면 $\oint_C \frac{f(z)}{z-3i}\,dz = 2\pi i\,f(3i) = 2\pi i \cdot \frac{3i}{6i} = \mathbf{\pi i}$.<br><br>
+                <b>(b)</b> 원 $|z|=2$ 내부 특이점은 $z=1$뿐($z=5$는 외부). $f(z) = \frac{e^{2z}}{z-5}$, $n=2$이므로:<br>
+                $f'(z) = \frac{e^{2z}(2z-11)}{(z-5)^2}$, $f''(z) = \frac{e^{2z}(4z^2 - 44z + 123)}{(z-5)^3}$.<br>
+                $f''(1) = \frac{e^2(83)}{-64}$? 계산 검산: $(2(2z-11)+(2))(z-5) - 2(2z-11) = (4z-20)(z-5) - 4z+22 = 4z^2-44z+122 \implies f''(1) = \frac{82e^2}{-64} = -\frac{41}{32}e^2$.<br>
+                따라서 $\frac{2\pi i}{2!}f''(1) = \mathbf{-\frac{41}{32}\pi i e^2}$.
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── Ch.19.1–19.3 ───────────── -->
+    <section class="sec" id="c19a" aria-labelledby="h-c19a">
+      <div class="sec-h">
+        <p class="k">19.1 – 19.3</p>
+        <h2 id="h-c19a">테일러·로랑 급수와 특이점 분류</h2>
+        <p>주어진 환형 영역에 맞춰 유리함수를 기하급수로 전개하는 기술과, 특이점의 종류 및 극점의 차수를 정확히 판별하는 단원입니다.</p>
+      </div>
+
+      <h3 class="sub">핵심 공식</h3>
+      <div class="fgrid">
+        <div class="fcard">
+          <h4>기하급수 기본 변형 공식</h4>
+          <p>$$\frac{1}{1 - w} = \sum_{k=0}^\infty w^k \quad (|w| &lt; 1)$$</p>
+          <p>$|z| &gt; R$ 영역에서는 반드시 $\frac{1}{z - a} = \frac{1}{z}\cdot\frac{1}{1 - a/z}$ 형태로 묶어 $|a/z| &lt; 1$을 만드세요.</p>
+        </div>
+        <div class="fcard">
+          <h4>로랑 급수 (Laurent Series)</h4>
+          <p>$$f(z) = \underbrace{\sum_{k=0}^\infty a_k(z-z_0)^k}_{\text{해석부 (Analytic part)}} + \underbrace{\sum_{k=1}^\infty \frac{a_{-k}}{(z-z_0)^k}}_{\text{주부 (Principal part)}}$$</p>
+        </div>
+        <div class="fcard">
+          <h4>고립 특이점 3가지 분류</h4>
+          <p><b>제거가능 특이점:</b> 주부 항이 $0$개 ($\lim_{z\to z_0} f(z)$ 유한)</p>
+          <p><b>$m$차 극점 (Pole):</b> 주부가 $a_{-m}$까지 유한 개 ($a_{-m} \ne 0$)</p>
+          <p><b>본질적 특이점:</b> 주부가 무한 개 (예: $e^{1/z}, \sin(1/z)$)</p>
+        </div>
+      </div>
+
+      <h3 class="sub">출제 유형</h3>
+      <div class="types">
+        <article class="type" id="t-19-laurent">
+          <header><h4>환형 영역별 로랑 급수 전개</h4><span class="sec-tag">19.2 – 19.3</span></header>
+          <ol>
+            <li>중심 $z_0$가 $0$이 아니면 $w = z - z_0$로 치환하여 중심을 원점으로 이동</li>
+            <li>유리함수를 부분분수로 분해</li>
+            <li>주어진 부등식($r &lt; |w| &lt; R$)에서 <b>분자 &lt; 분모</b>가 되도록 큰 항을 밖으로 묶어내 기하급수 전개</li>
+          </ol>
+          <p class="from">근거: 강의 19.2 ex2 · 복습 19장 기초2</p>
+          <div class="ex-box">
+            <span class="ex-label">예상 문제 19-1 (복습문제 확장)</span>
+            <p>함수 $f(z) = \frac{8z+1}{z(1-z)}$의 로랑 급수를 (a) $0 &lt; |z| &lt; 1$ 및 (b) $|z| &gt; 1$에서 각각 구하시오.</p>
+            <details class="sol-toggle">
+              <summary>풀이 및 정답 보기</summary>
+              <div class="sol-body">
+                부분분수 분해: $\frac{8z+1}{z(1-z)} = \frac{1}{z} + \frac{9}{1-z}$.<br>
+                <b>(a) $0 &lt; |z| &lt; 1$:</b> $|z| &lt; 1$이므로 그대로 전개 $\implies \mathbf{\frac{1}{z} + 9\sum_{k=0}^\infty z^k}$.<br>
+                <b>(b) $|z| &gt; 1$:</b> $|1/z| &lt; 1$이 되도록 변형하면 $\frac{9}{1-z} = -\frac{9}{z}\cdot\frac{1}{1 - 1/z} = -\sum_{k=0}^\infty \frac{9}{z^{k+1}}$.<br>
+                $\frac{1}{z}$와 합치면 $\mathbf{-\frac{8}{z} - 9\sum_{k=2}^\infty \frac{1}{z^k}}$.
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────── Ch.19.4–19.6 ───────────── -->
+    <section class="sec" id="c19b" aria-labelledby="h-c19b">
+      <div class="sec-h">
+        <p class="k">19.4 – 19.6</p>
+        <h2 id="h-c19b">코시 유수정리와 실수 이상적분</h2>
+        <p>기말고사의 최종 보스 단원입니다. 유수 계산 공식과 함께 실축 위 극점을 우회하는 Indented Contour 적분까지 완벽히 숙지하세요.</p>
+      </div>
+
+      <h3 class="sub">핵심 공식</h3>
+      <div class="fgrid">
+        <div class="fcard">
+          <h4>유수(Residue) 계산 공식</h4>
+          <p><b>단순극점 ($m=1$):</b> $\text{Res}(f, z_0) = \lim_{z\to z_0}(z-z_0)f(z) = \dfrac{p(z_0)}{q'(z_0)}$</p>
+          <p><b>$m$차 극점:</b> $\text{Res}(f, z_0) = \dfrac{1}{(m-1)!}\lim_{z\to z_0}\dfrac{d^{m-1}}{dz^{m-1}}\big[(z-z_0)^m f(z)\big]$</p>
+        </div>
+        <div class="fcard">
+          <h4>코시 유수정리 (Residue Theorem)</h4>
+          <p>$$\oint_C f(z)\,dz = 2\pi i \sum_{k=1}^n \text{Res}\big(f(z), z_k\big)$$</p>
+          <p>(단, $z_1, \dots, z_n$은 양의 방향 닫힌 경로 $C$ <b>내부</b>의 특이점)</p>
+        </div>
+        <div class="fcard">
+          <h4>삼각함수 정적분 치환 ($\int_0^{2\pi} F(\cos\theta,\sin\theta)\,d\theta$)</h4>
+          <p>$$\cos\theta = \frac{z+z^{-1}}{2},\quad \sin\theta = \frac{z-z^{-1}}{2i},\quad d\theta = \frac{dz}{iz}\quad (C: |z|=1)$$</p>
+        </div>
+        <div class="fcard">
+          <h4>우회 경로 정리 (Indented Contour)</h4>
+          <p>실축 위 단순극점 $c$를 작은 반원 $C_r: z = c + re^{i\theta}$ ($0 \le \theta \le \pi$)로 우회 시:</p>
+          <p>$$\lim_{r\to 0^+}\int_{C_r} f(z)\,dz = \pi i\,\text{Res}(f, c)$$</p>
+        </div>
+      </div>
+
+      <h3 class="sub">출제 유형</h3>
+      <div class="types">
+        <article class="type" id="t-19-res">
+          <header><h4>유수 계산 &amp; 본질적 특이점 적분</h4><span class="sec-tag">19.4 – 19.5</span></header>
+          <ol>
+            <li>경로 $C$ 내부에 속한 특이점만 골라 차수 $m$ 판별</li>
+            <li>극점이면 공식 사용, $e^{a/z}$ 같은 본질적 특이점이면 테일러 급수 전개로 $\frac{1}{z}$ 계수($a_{-1}$) 추출</li>
+          </ol>
+          <p class="from">근거: 강의 19.5 ex8</p>
+        </article>
+
+        <article class="type" id="t-19-indent">
+          <header><h4>실수 이상적분 &amp; Indented Contour (A+ 킬러)</h4><span class="sec-tag">19.6</span></header>
+          <ol>
+            <li>$\cos(\alpha x), \sin(\alpha x)$가 포함된 이상적분은 반드시 <b>$e^{i\alpha z}$</b>로 치환 후 실수부($\text{Re}$) 또는 허수부($\text{Im}$) 추출</li>
+            <li>상반평면($\text{Im}\,z &gt; 0$) 내부 극점은 $2\pi i \sum \text{Res}$ 적용</li>
+            <li>실축 위 단순극점 $c$가 있으면 반원 우회 기여분 <b>$\pi i \sum \text{Res}$</b>를 더해 코시 주값(P.V.) 도출</li>
+          </ol>
+          <p class="from">근거: 강의 19.6 Indented contours 예제</p>
+          <div class="ex-box">
+            <span class="ex-label">예상 문제 19-2 (강의 19.6 킬러 문항)</span>
+            <p>우회 경로(Indented contour)를 이용하여 다음 코시 주값(Cauchy Principal Value)을 구하시오.<br>
+            $$\text{P.V.} \int_{-\infty}^{\infty} \frac{\sin x}{x(x^2 - 2x + 2)}\,dx$$</p>
+            <details class="sol-toggle">
+              <summary>풀이 및 정답 보기</summary>
+              <div class="sol-body">
+                복소함수 $g(z) = \frac{e^{iz}}{z(z^2 - 2z + 2)} = \frac{e^{iz}}{z(z - (1+i))(z - (1-i))}$로 둡니다.<br>
+                ① 상반평면($\text{Im}\,z &gt; 0$) 내부 극점: $z = 1+i$.<br>
+                $\text{Res}(g, 1+i) = \frac{e^{i(1+i)}}{(1+i)(2i)} = \frac{e^{-1+i}}{-2+2i} = -\frac{e^{-1+i}(1+i)}{4}$.<br>
+                ② 실축 위 단순극점: $z = 0$.<br>
+                $\text{Res}(g, 0) = \frac{e^0}{2} = \frac{1}{2}$.<br>
+                ③ 주값 공식 적용: $\text{P.V.}\int_{-\infty}^\infty g(x)\,dx = 2\pi i\,\text{Res}(g, 1+i) + \pi i\,\text{Res}(g, 0)$<br>
+                $= -\frac{\pi i}{2}(1+i)e^{-1}(\cos 1 + i\sin 1) + \frac{\pi i}{2}$.<br>
+                양변의 허수부($\text{Im}$)를 취하면: $\mathbf{\frac{\pi}{2}\big\{1 + e^{-1}(\sin 1 - \cos 1)\big\}}$.
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <aside class="pitfall">
+        <h4>자주 하는 실수</h4>
+        <ul>
+          <li>$\int_{-\infty}^\infty \frac{\sin x}{x}\,dx$ 꼴에서 처음부터 $\sin z$로 치환하면 상반평면에서 지수적으로 발산합니다! 반드시 $e^{iz}$로 치환한 뒤 마지막에 $\text{Im}$을 취하세요.</li>
+          <li>실축 위 극점 우회 시 반시계 큰 반원 경로를 따라가면 작은 반원 $C_r$은 시계 방향이므로 부호가 $+\pi i\,\text{Res}$가 됩니다 (강의료 정리 공식 그대로 적용).</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ───────────── SKY·KAIST 수준 통합 예상 모의고사 세트 ───────────── -->
+    <section class="sec" id="mock-set" aria-labelledby="h-mock">
+      <div class="sec-h">
+        <p class="k">FINAL MOCK EXAM · SKY &amp; KAIST LEVEL</p>
+        <h2 id="h-mock">기말고사 실전 통합 예상 문제 세트</h2>
+        <p>강의안 복습문제·과제와 주요 공대(서울대·카이스트·포항공대·고려대·연세대) 기출 스타일을 결합한 실전 세트입니다. 먼저 종이에 직접 푼 뒤 풀이를 열어 검산하세요.</p>
+      </div>
+
+      <h3 class="sub">Part A. 개념 함정 True / False (8문항)</h3>
+      <div class="card" style="overflow-x:auto;">
+        <table class="tf-table">
+          <thead>
+            <tr>
+              <th style="width:52px;">번호</th>
+              <th>명제 (True / False 판별)</th>
+              <th style="width:70px;">정답</th>
+              <th>핵심 근거 및 함정 포인트</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>TF-1</b></td>
+              <td>함수 $f$가 영역(domain) $D$의 모든 점에서 미분가능(differentiable)하면 $D$에서 해석적(analytic)이다.</td>
+              <td><span class="badge-t">T</span></td>
+              <td>Domain은 열린 연결집합이므로 모든 점의 근방에서도 미분가능함. (한 점이나 직선 위에서만 미분가능하면 F)</td>
+            </tr>
+            <tr>
+              <td><b>TF-2</b></td>
+              <td>$0$이 아닌 임의의 복소수 $z_1, z_2$에 대해 $\text{Ln}(z_1 z_2) = \text{Ln}(z_1) + \text{Ln}(z_2)$가 항상 성립한다.</td>
+              <td><span class="badge-f">F</span></td>
+              <td>주분지 편각 $\text{Arg} \in (-\pi, \pi]$ 제한 때문에 $2\pi i$만큼 차이가 날 수 있음. (예: $z_1 = z_2 = -1$)</td>
+            </tr>
+            <tr>
+              <td><b>TF-3</b></td>
+              <td>실함수 $u(x,y) = \tan^{-1}(y/x)$ ($x&gt;0$)는 조화함수(harmonic function)이다.</td>
+              <td><span class="badge-t">T</span></td>
+              <td>$x&gt;0$에서 해석적인 $\text{Ln}\,z = \ln r + i\theta$의 허수부 $\theta = \tan^{-1}(y/x)$이므로 $u_{xx}+u_{yy}=0$ 성립.</td>
+            </tr>
+            <tr>
+              <td><b>TF-4</b></td>
+              <td>영역 $D$에서 연속인 함수 $f$가 역도함수 $F$를 가지면, $D$가 단순연결영역이 아니더라도 $\int_C f(z)\,dz$는 경로에 무관하다.</td>
+              <td><span class="badge-t">T</span></td>
+              <td>복소 선적분의 기본정리는 일반 영역 + 연속 + 역도함수 존재만으로 성립함.</td>
+            </tr>
+            <tr>
+              <td><b>TF-5</b></td>
+              <td>함수 $f(z) = \dfrac{\cos^2 z}{(z - \pi/2)^3}$에 대하여 $z = \dfrac{\pi}{2}$는 차수(order)가 $3$인 극점(pole)이다.</td>
+              <td><span class="badge-f">F</span></td>
+              <td>분자 $\cos^2 z$가 $z=\pi/2$에서 2차 영점(zero)을 가지므로 약분되어 <b>1차 극점(simple pole)</b>이 됨.</td>
+            </tr>
+            <tr>
+              <td><b>TF-6</b></td>
+              <td>함수 $f(z) = \dfrac{e^z}{(z-1)(z+i)^2}$를 $0 &lt; |z-1| &lt; 1$에서 로랑 급수 전개하면 해석부와 주부가 모두 존재한다.</td>
+              <td><span class="badge-t">T</span></td>
+              <td>$z=1$이 단순극점이므로 주부 $\frac{a_{-1}}{z-1}$가 있고, 나머지 해석함수의 테일러 항들이 해석부를 구성함.</td>
+            </tr>
+            <tr>
+              <td><b>TF-7</b></td>
+              <td>이상적분 $\displaystyle\int_{-\infty}^{\infty} \frac{x^2 \cos 3x}{(x-1)(x-2)(x-3)}\,dx$는 복소적분(유수정리)을 이용해 계산할 수 있다.</td>
+              <td><span class="badge-t">T</span></td>
+              <td>분모 차수(3) $-$ 분자 차수(2) $\ge 1$이므로 Jordan's Lemma가 성립하며, 실축 극점은 Indented contour로 계산 가능.</td>
+            </tr>
+            <tr>
+              <td><b>TF-8</b></td>
+              <td>$\{f_1, f_2, \dots, f_n\}$ ($f_i \ne 0$)이 구간 $[a,b]$에서 직교집합(orthogonal set)이면 정규직교집합(orthonormal set)을 항상 만들 수 있다.</td>
+              <td><span class="badge-t">T</span></td>
+              <td>$f_i \ne 0$이고 연속이면 노름 $\|f_i\| &gt; 0$이므로 $\phi_i = f_i / \|f_i\|$로 정규화 가능함.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="sub">Part B. SKY·KAIST 수준 고난도 주관식 실전 6제</h3>
+      <div class="types">
+        <article class="type">
+          <header><h4>실전 1번 · 푸리에 사인 급수와 파세발 항등식 응용</h4><span class="sec-tag">Ch.12 · KAIST 스타일</span></header>
+          <p>구간 $0 &lt; x &lt; \pi$에서 $f(x) = x(\pi - x)$를 푸리에 사인 급수(FSS)로 전개하고, 이를 이용하여 $\displaystyle\sum_{k=0}^\infty \frac{(-1)^k}{(2k+1)^3}$의 값을 구하시오.</p>
+          <details class="sol-toggle">
+            <summary>정답 및 핵심 풀이</summary>
+            <div class="sol-body">
+              $b_n = \frac{2}{\pi}\int_0^\pi (x\pi - x^2)\sin(nx)\,dx = \frac{4}{\pi n^3}\big(1 - (-1)^n\big)$.<br>
+              홀수항($n=2k+1$)만 남으므로 $x(\pi-x) = \frac{8}{\pi}\sum_{k=0}^\infty \frac{\sin((2k+1)x)}{(2k+1)^3}$.<br>
+              $x = \frac{\pi}{2}$를 대입하면 $\frac{\pi^2}{4} = \frac{8}{\pi}\sum_{k=0}^\infty \frac{(-1)^k}{(2k+1)^3} \implies \mathbf{\frac{\pi^3}{32}}$.
+            </div>
+          </details>
+        </article>
+
+        <article class="type">
+          <header><h4>실전 2번 · 푸리에 변환과 가우스 함수 자기상사성</h4><span class="sec-tag">Ch.15 · 서울대 스타일</span></header>
+          <p>$\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi$임을 이용하여 $f(x) = e^{-ax^2}$ ($a&gt;0$)의 푸리에 변환 $\mathcal{F}\{f(x)\} = \int_{-\infty}^\infty e^{-ax^2}e^{i\alpha x}\,dx$를 구하시오.</p>
+          <details class="sol-toggle">
+            <summary>정답 및 핵심 풀이</summary>
+            <div class="sol-body">
+              지수를 완전제곱식으로 묶으면 $-ax^2 + i\alpha x = -a\left(x - \frac{i\alpha}{2a}\right)^2 - \frac{\alpha^2}{4a}$.<br>
+              코시 정리에 의해 평행이동 적분값이 보존되므로 $\int_{-\infty}^\infty e^{-au^2}\,du = \sqrt{\frac{\pi}{a}}$.<br>
+              따라서 $\mathcal{F}\{e^{-ax^2}\} = \mathbf{\sqrt{\frac{\pi}{a}}\,e^{-\alpha^2/(4a)}}$.
+            </div>
+          </details>
+        </article>
+
+        <article class="type">
+          <header><h4>실전 3번 · 해석함수의 복원 (밀른-톰슨 방법)</h4><span class="sec-tag">Ch.17 · 연세대 스타일</span></header>
+          <p>조화함수 $u(x,y) = e^x(x\cos y - y\sin y)$와 $f(0) = 0$을 만족하는 전해석함수 $f(z) = u(x,y) + iv(x,y)$를 $z$에 관한 식으로 나타내시오.</p>
+          <details class="sol-toggle">
+            <summary>정답 및 핵심 풀이</summary>
+            <div class="sol-body">
+              $u_x = e^x((x+1)\cos y - y\sin y)$, $u_y = e^x(-x\sin y - \sin y - y\cos y)$.<br>
+              $f'(z) = u_x - i u_y$에 $x=z, y=0$을 대입(Milne-Thomson)하면 $f'(z) = e^z(z+1)$.<br>
+              적분하면 $f(z) = z e^z + C$, $f(0)=0 \implies C=0$. 따라서 $\mathbf{f(z) = z e^z}$.
+            </div>
+          </details>
+        </article>
+
+        <article class="type">
+          <header><h4>실전 4번 · 다중연결영역과 고계 코시 적분 공식</h4><span class="sec-tag">Ch.18 · 고려대 스타일</span></header>
+          <p>반시계 방향 원 $C: |z| = 3$에 대하여 $\displaystyle\oint_C \frac{\sin(\pi z)}{(z-1)^2(z-2)}\,dz$의 값을 구하시오.</p>
+          <details class="sol-toggle">
+            <summary>정답 및 핵심 풀이</summary>
+            <div class="sol-body">
+              $z=1$(2차 극점)과 $z=2$(단순극점) 모두 $|z|=3$ 내부에 위치.<br>
+              ① $z=1$ 유수: $\lim_{z\to 1}\frac{d}{dz}\left[\frac{\sin(\pi z)}{z-2}\right] = \left.\frac{\pi\cos(\pi z)(z-2) - \sin(\pi z)}{(z-2)^2}\right|_{z=1} = \frac{(-\pi)(-1) - 0}{1} = \pi$.<br>
+              ② $z=2$ 유수: $\frac{\sin(2\pi)}{(2-1)^2} = 0$.<br>
+              따라서 $2\pi i(\pi + 0) = \mathbf{2\pi^2 i}$.
+            </div>
+          </details>
+        </article>
+
+        <article class="type">
+          <header><h4>실전 5번 · 본질적 특이점과 로랑 급수 곱의 유수</h4><span class="sec-tag">Ch.19 · POSTECH 스타일</span></header>
+          <p>원점 중심 단위원 $C: |z| = 1$ (반시계 방향)에 대하여 $\displaystyle\oint_C z^2 \sin\left(\frac{1}{z}\right)\,dz$의 값을 구하시오.</p>
+          <details class="sol-toggle">
+            <summary>정답 및 핵심 풀이</summary>
+            <div class="sol-body">
+              $\sin(1/z) = \frac{1}{z} - \frac{1}{3!z^3} + \frac{1}{5!z^5} - \cdots$ 이므로,<br>
+              $z^2\sin(1/z) = z - \frac{1}{6z} + \frac{1}{120z^3} - \cdots$.<br>
+              $z=0$에서의 유수($1/z$의 계수 $a_{-1}$)는 $-\frac{1}{6}$이므로 적분값은 $2\pi i\left(-\frac{1}{6}\right) = \mathbf{-\frac{\pi i}{3}}$.
+            </div>
+          </details>
+        </article>
+
+        <article class="type">
+          <header><h4>실전 6번 · 삼각함수 유리식 정적분</h4><span class="sec-tag">Ch.19.6 · 공학수학2 표준 킬러</span></header>
+          <p>정적분 $\displaystyle\int_0^{2\pi} \frac{d\theta}{5 + 3\cos\theta}$의 값을 복소적분을 이용하여 구하시오.</p>
+          <details class="sol-toggle">
+            <summary>정답 및 핵심 풀이</summary>
+            <div class="sol-body">
+              $\cos\theta = \frac{z+z^{-1}}{2}$, $d\theta = \frac{dz}{iz}$ 대입 시 $\oint_{|z|=1} \frac{2}{i(3z^2 + 10z + 3)}\,dz = \frac{2}{i}\oint_{|z|=1} \frac{dz}{(3z+1)(z+3)}$.<br>
+              단위원 내부 극점은 $z = -\frac{1}{3}$뿐이므로 $\text{Res} = \frac{1}{3(-1/3 + 3)} = \frac{1}{8}$.<br>
+              따라서 $\frac{2}{i} \cdot 2\pi i \cdot \frac{1}{8} = \mathbf{\frac{\pi}{2}}$.
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <div class="next">
+      <a class="ghost" href="index.html">기말 대시보드로</a>
+      <a href="../index.html">중간고사 문제 은행으로</a>
+    </div>
+  </main>
+
+  <footer class="foot">
+    강의 자료(Dennis G. Zill, Advanced Engineering Mathematics Ch.12, 15, 17–19)의 예제·복습문제·과제를 바탕으로 정리한 개인 학습용 자료예요.<br>
+    <a href="index.html">기말 대시보드</a> · <a href="../index.html">중간 대시보드</a>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>
