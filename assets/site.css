@@ -470,3 +470,28 @@ noscript p { padding: 20px; text-align: center; color: var(--amber); }
   .pb-page a { color: #111; text-decoration: none; }
   .pb-page.pb-compare.pb-missing .have, .pb-page.pb-compare.pb-missing .pb-g.all, .pb-page.pb-compare.pb-missing .pb-col.all, .pb-page.pb-compare.pb-missing .pb-sit.all { display: none !important; }
 }
+
+/* ═══ 책 양식: 풀이 행동강령을 종이 위에서 (book.css v1.0.0 기준 · 색은 book.css 토큰으로만) ═══ */
+.bk-paper .pb-panel-in { border: 1px solid var(--paper-rule); border-left: 4px solid var(--paper-gold); border-radius: 3px; background: var(--paper-box); }
+.bk-paper .pb-panel-tx h2 { font-family: var(--serif); font-weight: 700; color: var(--paper-ink); }
+.bk-paper #pb-mode[aria-pressed="true"] { color: var(--paper); background: var(--ok); border-color: var(--ok); }
+.bk-paper .pb-mini a { border-color: var(--paper-rule-strong); border-radius: 999px; background: var(--clear); color: var(--paper-ink); }
+.bk-paper .pb-mini a:hover { border-color: var(--paper-ink); background: var(--paper-hover); color: var(--paper-ink); }
+.bk-paper .pb-card { border: 1px solid var(--paper-rule); border-left: 4px solid var(--paper-mark); border-radius: 3px; background: var(--paper-box); box-shadow: 0 1px 0 var(--paper-edge-a); }
+.bk-paper .pb-card:target { border-color: var(--paper-gold); box-shadow: 0 0 0 1px var(--paper-gold); }
+.bk-paper .pb-common { border-left-color: var(--paper-gold); }
+.bk-paper .pb-h h3 { font-family: var(--serif); font-weight: 700; color: var(--paper-ink); }
+.bk-paper .pb-when { color: var(--paper-desc); }
+.bk-paper .pb-table th, .bk-paper .pb-signal th { border-bottom-color: var(--paper-rule-strong); }
+.bk-paper .pb-signal { border-color: var(--paper-rule); border-radius: 3px; background: var(--paper-box); }
+.bk-paper .pb-sit { border-top-color: var(--paper-rule); }
+.bk-paper .pb-cases li { border-bottom-color: var(--paper-rule); }
+.bk-paper .pb-cases .refs a { color: var(--paper-desc); background: var(--clear); box-shadow: inset 0 0 0 1px var(--paper-rule-strong); }
+.bk-paper .pb-cases .refs a:hover { color: var(--paper-ink); box-shadow: inset 0 0 0 1px var(--paper-ink); }
+.bk-paper .pb-cases .refs a.mk { color: var(--paper-mark); background: var(--paper-hover); }
+.bk-paper .pb-memo textarea { border-color: var(--paper-rule-strong); background: var(--paper); color: var(--paper-ink); }
+.bk-paper .pb-memo textarea:focus { border-color: var(--link); }
+.bk-paper.pb-compare .pb-ck, .pb-compare .bk-paper .pb-ck { border-color: var(--paper-rule-strong); }
+.bk-paper .pb-ck[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); }
+.bk-paper .pb-ck[aria-pressed="true"]::after { border-color: var(--paper); }
+.bk-paper .pb-float { border: 1px solid var(--paper-ink); background: var(--paper); box-shadow: var(--shadow-book); }
