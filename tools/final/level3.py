@@ -191,3 +191,238 @@ P(id="F3-14", old="TF-7", ch=19, sec="19.6", type="19-indent",
   ans=r"참 (T)",
   sol=[r"분모 차수(3) $-$ 분자 차수(2) $\ge 1$이므로 Jordan's Lemma가 성립하며, 실축 극점은 Indented contour로 계산 가능."],
   check=SKIP("계산 방법을 쓸 수 있는지 묻는 판별 문제라 기호 계산으로 확인할 것이 없어요"))
+
+
+# ════════════════════════════════════════════════════════════════════
+# 3단계 추가 문제 (F3-15 ~ F3-30) — 교재(Zill) 연습문제 수준의 여러 단계 문제
+# ════════════════════════════════════════════════════════════════════
+
+def _c():
+    c = symbols('c')
+    assert solve(integrate(x + c, (x, 0, 2)), c) == [-1]
+    assert EQ(sqrt(integrate((x - 1)**2, (x, 0, 2))), sqrt(6)/3)
+P(id="F3-15", ch=12, sec="12.1", type="12-ortho",
+  src=r"Zill 12.1 연습문제 유형 · 새 문제",
+  q=r"구간 $[0,2]$ 에서 $f_1(x)=1$ 과 $f_2(x)=x+c$ 가 직교하도록 상수 $c$ 를 정하고, 그때 $\|f_2\|$ 를 구하시오.",
+  hint=r"$(f_1,f_2)=\int_0^2(x+c)\,dx=0$ 을 풀어요. 노름은 $\sqrt{\int_0^2f_2^2\,dx}$.",
+  ans=r"$c=-1$, $\ \|f_2\|=\dfrac{\sqrt6}{3}$",
+  sol=[r"$\int_0^2(x+c)\,dx=2+2c=0$ → $c=-1$",
+       r"$\|x-1\|^2=\int_0^2(x-1)^2dx=\left[\frac{(x-1)^3}3\right]_0^2=\frac23$ → $\|f_2\|=\sqrt{\frac23}=\frac{\sqrt6}3$"],
+  check=_c)
+
+
+def _c():
+    assert EQ(integrate(x + pi, (x, -pi, pi))/pi, 2*pi)
+    assert integrate((x + pi)*cos(nn*x), (x, -pi, pi)) == 0
+    assert EQ(integrate((x + pi)*sin(nn*x), (x, -pi, pi))/pi, 2*(-1)**(nn + 1)/nn)
+    assert EQ(Sum((-1)**k/(2*k + 1), (k, 0, oo)).doit(), pi/4)
+P(id="F3-16", ch=12, sec="12.2", type="12-fs",
+  src=r"Zill 12.2 연습문제 유형 · 새 문제",
+  q=r"$f(x)=x+\pi\ (-\pi<x<\pi)$ 의 푸리에 급수를 구하시오. 또 (a) 급수가 $x=\pi$ 에서 수렴하는 값과 (b) $x=\frac\pi2$ 를 대입해 얻는 $\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}$ 의 값을 구하시오.",
+  hint=r"$x+\pi$ 에서 $\pi$ 는 상수항, $x$ 는 기함수 부분이에요. $x=\pi$ 는 주기 확장의 불연속점이에요.",
+  ans=r"$x+\pi\sim\pi+2\sum_{n=1}^\infty\dfrac{(-1)^{n+1}}{n}\sin nx$, $\ $ (a) $\pi$ $\ $ (b) $\dfrac\pi4$",
+  sol=[r"$a_0=\frac1\pi\int_{-\pi}^\pi(x+\pi)dx=2\pi$ → 상수항 $\pi$, $\ a_n=0$, $\ b_n=\frac1\pi\int_{-\pi}^\pi x\sin nx\,dx=\frac{2(-1)^{n+1}}{n}$",
+       r"(a) $x=\pi$: $\frac{f(\pi^-)+f(-\pi^+)}{2}=\frac{2\pi+0}{2}=\pi$",
+       r"(b) $x=\frac\pi2$: $\frac{3\pi}2=\pi+2\left(1-\frac13+\frac15-\cdots\right)$ → $\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}=\frac\pi4$"],
+  check=_c)
+
+
+def _c():
+    assert EQ(2/pi*integrate(x*(pi - x), (x, 0, pi)), pi**2/3)
+    assert EQ(2/pi*integrate(x*(pi - x)*cos(nn*x), (x, 0, pi)), -2*(1 + (-1)**nn)/nn**2)
+    assert EQ(Sum(1/k**2, (k, 1, oo)).doit(), pi**2/6)
+P(id="F3-17", ch=12, sec="12.3", type="12-half",
+  src=r"Zill 12.3 연습문제 유형 · 새 문제",
+  q=r"$f(x)=x(\pi-x)\ (0<x<\pi)$ 를 푸리에 코사인 급수로 전개하고, $x=0$ 을 대입해 $\displaystyle\sum_{k=1}^\infty\frac{1}{k^2}$ 을 구하시오.",
+  hint=r"$a_n=\frac2\pi\int_0^\pi x(\pi-x)\cos nx\,dx$ 는 홀수 $n$ 에서 $0$ 이에요. 우함수 확장은 $x=0$ 에서 연속이에요.",
+  ans=r"$x(\pi-x)\sim\dfrac{\pi^2}6-\sum_{k=1}^\infty\dfrac{\cos2kx}{k^2}$, $\ \sum\dfrac1{k^2}=\dfrac{\pi^2}6$",
+  sol=[r"$a_0=\frac2\pi\int_0^\pi x(\pi-x)dx=\frac{\pi^2}3$ → 상수항 $\frac{\pi^2}6$",
+       r"$a_n=-\frac{2(1+(-1)^n)}{n^2}$: 홀수 $n$ 은 $0$, $n=2k$ 이면 $-\frac{4}{4k^2}=-\frac1{k^2}$",
+       r"$x=0$: $0=\frac{\pi^2}6-\sum\frac1{k^2}$ → $\sum_{k=1}^\infty\frac1{k^2}=\frac{\pi^2}6$"],
+  check=_c)
+
+
+def _c():
+    assert integrate(cos(x)*sin(x), (x, 0, pi)) == 0
+    for m in range(2, 8):
+        assert EQ(2/pi*integrate(cos(x)*sin(m*x), (x, 0, pi)), 2*m*(1 + (-1)**m)/(pi*(m**2 - 1)))
+P(id="F3-18", ch=12, sec="12.3", type="12-half",
+  src=r"Zill 12.3 연습문제 유형 · 새 문제",
+  q=r"$f(x)=\cos x\ (0<x<\pi)$ 를 푸리에 사인 급수로 전개하시오.",
+  hint=r"$b_n=\frac2\pi\int_0^\pi\cos x\sin nx\,dx$, 곱을 합으로: $\cos x\sin nx=\frac12[\sin(n+1)x+\sin(n-1)x]$. $n=1$ 은 따로 계산해요.",
+  ans=r"$\cos x\sim\dfrac8\pi\sum_{k=1}^\infty\dfrac{k\sin2kx}{4k^2-1}$",
+  sol=[r"$n=1$: $b_1=\frac2\pi\int_0^\pi\cos x\sin x\,dx=0$",
+       r"$n\ge2$: $b_n=\frac1\pi\left[\frac{1-\cos(n+1)\pi}{n+1}+\frac{1-\cos(n-1)\pi}{n-1}\right]=\frac{2n(1+(-1)^n)}{\pi(n^2-1)}$",
+       r"홀수 $n$ 은 $0$, $n=2k$ 이면 $b_{2k}=\frac{8k}{\pi(4k^2-1)}$"],
+  check=_c)
+
+
+def _c():
+    assert EQ(2*integrate(sin(A*x), (x, 0, 1)), 2*(1 - cos(A))/A)
+    v = mp.quadosc(lambda a: (1 - mp.cos(a))*mp.sin(a)/a, [0, mp.inf], period=2*mp.pi)
+    assert abs(v - mp.pi/4) < 1e-9
+P(id="F3-19", ch=15, sec="15.3", type="15-fint",
+  src=r"Zill 15.3 연습문제 유형 · 새 문제",
+  q=r"$f(x)=\begin{cases}-1,&-1<x<0\\1,&0<x<1\\0,&|x|>1\end{cases}$ 의 푸리에 적분 표현을 구하고, $x=1$ 에서의 수렴값을 이용해 $\displaystyle\int_0^\infty\frac{(1-\cos\alpha)\sin\alpha}{\alpha}\,d\alpha$ 를 구하시오.",
+  hint=r"기함수라 $A(\alpha)=0$, $B(\alpha)=2\int_0^1\sin\alpha x\,dx$. $x=1$ 은 불연속점이라 평균 $\frac{1+0}{2}$ 으로 수렴해요.",
+  ans=r"$f(x)=\dfrac2\pi\displaystyle\int_0^\infty\frac{1-\cos\alpha}{\alpha}\sin\alpha x\,d\alpha$, $\ $ 적분값 $\dfrac\pi4$",
+  sol=[r"$B(\alpha)=2\int_0^1\sin\alpha x\,dx=\frac{2(1-\cos\alpha)}{\alpha}$ → $f(x)=\frac1\pi\int_0^\infty B(\alpha)\sin\alpha x\,d\alpha$",
+       r"$x=1$: $\frac12=\frac2\pi\int_0^\infty\frac{(1-\cos\alpha)\sin\alpha}{\alpha}d\alpha$ → $\frac\pi4$"],
+  check=_c)
+
+
+def _c():
+    assert EQ(integrate((1 - x**2)*cos(A*x), (x, -1, 1)), 4*(sin(A) - A*cos(A))/A**3)
+    g = lambda a: mp.mpf(1)/3 - a*a/30 if a < mp.mpf('1e-3') else (mp.sin(a) - a*mp.cos(a))/a**3
+    v = mp.quad(g, [0, 1, 4]) + mp.quadosc(g, [4, mp.inf], period=2*mp.pi)
+    assert abs(v - mp.pi/4) < 1e-8
+P(id="F3-20", ch=15, sec="15.3", type="15-fint",
+  src=r"Zill 15.3 연습문제 유형 · 새 문제",
+  q=r"$f(x)=\begin{cases}1-x^2,&|x|<1\\0,&|x|>1\end{cases}$ 의 푸리에 적분 표현을 구하고, 이를 이용해 $\displaystyle\int_0^\infty\frac{\sin\alpha-\alpha\cos\alpha}{\alpha^3}\,d\alpha$ 를 구하시오.",
+  hint=r"우함수라 $A(\alpha)=\int_{-1}^1(1-x^2)\cos\alpha x\,dx$ (부분적분 두 번). $f$ 는 $x=0$ 에서 연속이고 $f(0)=1$ 이에요.",
+  ans=r"$f(x)=\dfrac4\pi\displaystyle\int_0^\infty\frac{\sin\alpha-\alpha\cos\alpha}{\alpha^3}\cos\alpha x\,d\alpha$, $\ $ 적분값 $\dfrac\pi4$",
+  sol=[r"$A(\alpha)=2\int_0^1(1-x^2)\cos\alpha x\,dx=\frac{4(\sin\alpha-\alpha\cos\alpha)}{\alpha^3}$, $\ B(\alpha)=0$",
+       r"$f(x)=\frac1\pi\int_0^\infty A(\alpha)\cos\alpha x\,d\alpha$",
+       r"$x=0$: $1=\frac4\pi\int_0^\infty\frac{\sin\alpha-\alpha\cos\alpha}{\alpha^3}d\alpha$ → $\frac\pi4$"],
+  check=_c)
+
+
+def _c():
+    assert EQ(integrate(cos(A*x)/(1 + x**2), (x, 0, oo)), pi*exp(-A)/2)
+    assert EQ(integrate(exp(-x)*cos(A*x), (x, 0, oo), conds='none'), 1/(1 + A**2))
+P(id="F3-21", ch=15, sec="15.4", type="15-ftrans",
+  src=r"Zill 15.4 연습문제 유형 · 새 문제",
+  q=r"$\mathcal F_c\{e^{-x}\}=\dfrac{1}{1+\alpha^2}$ 과 코사인 역변환 식을 이용해 $\mathcal F_c\left\{\dfrac{1}{1+x^2}\right\}$ 를 구하시오. ($\alpha>0$)",
+  hint=r"역변환 $e^{-x}=\frac2\pi\int_0^\infty\frac{\cos\alpha x}{1+\alpha^2}d\alpha$ 에서 문자 $x$ 와 $\alpha$ 의 역할을 바꿔 읽어요.",
+  ans=r"$\mathcal F_c\left\{\dfrac1{1+x^2}\right\}=\dfrac\pi2e^{-\alpha}$",
+  sol=[r"$e^{-x}=\frac2\pi\int_0^\infty\frac{\cos\alpha x}{1+\alpha^2}d\alpha$ → $\int_0^\infty\frac{\cos\alpha x}{1+\alpha^2}d\alpha=\frac\pi2e^{-x}\ (x>0)$",
+       r"적분 변수와 매개변수의 이름을 바꾸면 $\int_0^\infty\frac{\cos\alpha x}{1+x^2}dx=\frac\pi2e^{-\alpha}$, 즉 $\mathcal F_c\left\{\frac1{1+x^2}\right\}=\frac\pi2e^{-\alpha}$"],
+  check=_c)
+
+
+def _c():
+    a = symbols('a', positive=True)
+    Fv = symbols('Fv')
+    sol = solve(a**2*Fv - (-A**2*Fv - (-a)), Fv)       # Fc{f''} = a²F,  f'(0) = -a
+    assert len(sol) == 1 and EQ(sol[0], a/(a**2 + A**2))
+    assert EQ(integrate(exp(-a*x)*cos(A*x), (x, 0, oo), conds='none'), a/(a**2 + A**2))
+P(id="F3-22", ch=15, sec="15.4", type="15-ftrans",
+  src=r"Zill 15.4 연습문제 유형 · 새 문제",
+  q=r"성질 $\mathcal F_c\{f''(x)\}=-\alpha^2F(\alpha)-f'(0)$ ($F=\mathcal F_c\{f\}$) 를 이용해 $f(x)=e^{-ax}\ (a>0)$ 의 푸리에 코사인 변환을 구하시오.",
+  hint=r"$f''=a^2f$ 이므로 왼쪽은 $a^2F(\alpha)$, $f'(0)=-a$ 예요. $F$ 에 관한 일차방정식을 풀어요.",
+  ans=r"$\mathcal F_c\{e^{-ax}\}=\dfrac{a}{a^2+\alpha^2}$",
+  sol=[r"$f''(x)=a^2e^{-ax}$ → $\mathcal F_c\{f''\}=a^2F(\alpha)$, $\ f'(0)=-a$",
+       r"$a^2F=-\alpha^2F+a$ → $F(\alpha)=\frac{a}{a^2+\alpha^2}$ (직접 적분한 값과 같아요)"],
+  check=_c)
+
+
+def _c():
+    roots = [sqrt(3) + I, 2*I, -sqrt(3) + I, -sqrt(3) - I, -2*I, sqrt(3) - I]
+    assert all(EQ(expand(w**6), -64) for w in roots) and len(set(roots)) == 6
+P(id="F3-23", ch=17, sec="17.2", type="17-roots",
+  src=r"Zill 17.2 연습문제 유형 · 새 문제",
+  q=r"방정식 $z^6+64=0$ 의 근을 모두 직교형식으로 구하시오.",
+  hint=r"$-64=64(\cos\pi+i\sin\pi)$, 근은 $2\left[\cos\frac{\pi+2k\pi}6+i\sin\frac{\pi+2k\pi}6\right]\ (k=0,\dots,5)$.",
+  ans=r"$\pm\sqrt3\pm i$ (네 개), $\ \pm2i$",
+  sol=[r"$|z|=64^{1/6}=2$, 편각 $\frac\pi6,\ \frac\pi2,\ \frac{5\pi}6,\ \frac{7\pi}6,\ \frac{3\pi}2,\ \frac{11\pi}6$",
+       r"$\sqrt3+i,\ 2i,\ -\sqrt3+i,\ -\sqrt3-i,\ -2i,\ \sqrt3-i$"],
+  check=_c)
+
+
+def _c():
+    f = exp(z)/(z*(z - 2))
+    assert EQ(2*pi*I*(residue(f, z, 0) + residue(f, z, 2)), pi*I*(E**2 - 1))
+    assert NEAR(contour(lambda w: mp.exp(w)/(w*(w - 2)), 0, 3), complex(N(pi*I*(E**2 - 1), 30)))
+P(id="F3-24", ch=18, sec="18.4", type="18-cif",
+  src=r"Zill 18.4 연습문제 유형 · 새 문제",
+  q=r"양의 방향 원 $|z|=3$ 에 대하여 $\displaystyle\oint\frac{e^z}{z(z-2)}\,dz$ 를 구하시오.",
+  hint=r"두 특이점 $0,\ 2$ 가 모두 원 안이에요. $\frac1{z(z-2)}=\frac12\left(\frac1{z-2}-\frac1z\right)$ 로 나눠 코시 적분 공식을 두 번 써요.",
+  ans=r"$\pi i(e^2-1)$",
+  sol=[r"$\oint\frac{e^z}{z(z-2)}dz=\frac12\oint\frac{e^z}{z-2}dz-\frac12\oint\frac{e^z}{z}dz$",
+       r"$=\frac12\cdot2\pi ie^2-\frac12\cdot2\pi i=\pi i(e^2-1)$"],
+  check=_c)
+
+
+def _c():
+    assert EQ(2*pi*I*diff((z + I)**-2, z).subs(z, I), pi/2)
+    assert NEAR(contour(lambda w: 1/(w*w + 1)**2, 1j, 1), complex(pi/2))
+P(id="F3-25", ch=18, sec="18.4", type="18-cif",
+  src=r"Zill 18.4 연습문제 유형 · 새 문제",
+  q=r"양의 방향 원 $|z-i|=1$ 에 대하여 $\displaystyle\oint\frac{dz}{(z^2+1)^2}$ 을 구하시오.",
+  hint=r"원 안의 특이점은 $z=i$ 뿐이에요. $\frac{1}{(z^2+1)^2}=\frac{(z+i)^{-2}}{(z-i)^2}$ 로 보고 $n=1$ 인 도함수 공식을 써요.",
+  ans=r"$\dfrac\pi2$",
+  sol=[r"$f(z)=(z+i)^{-2}$ 는 원 안에서 해석적, $\oint\frac{f(z)}{(z-i)^2}dz=2\pi if'(i)$",
+       r"$f'(z)=-2(z+i)^{-3}$, $\ f'(i)=-\frac{2}{(2i)^3}=\frac{1}{4i}$ → $2\pi i\cdot\frac1{4i}=\frac\pi2$"],
+  check=_c)
+
+
+def _c():
+    tt = symbols('tt', real=True)
+    assert EQ(integrate(sin(tt)*I*exp(I*tt), (tt, 0, 2*pi)), -pi)
+    assert NEAR(contour(lambda w: w.imag, 0, 1), -float(pi))
+P(id="F3-26", ch=18, sec="18.1", type="18-path",
+  src=r"Zill 18.1 연습문제 유형 · 새 문제",
+  q=r"양의 방향 단위원 $C:\ |z|=1$ 에 대하여 $\displaystyle\oint_C\operatorname{Im}(z)\,dz$ 를 구하시오.",
+  hint=r"$z=e^{it}$, $\operatorname{Im}z=\sin t$, $dz=ie^{it}dt=i(\cos t+i\sin t)dt$.",
+  ans=r"$-\pi$",
+  sol=[r"$\oint\operatorname{Im}z\,dz=\int_0^{2\pi}\sin t\cdot i(\cos t+i\sin t)\,dt=i\int_0^{2\pi}\sin t\cos t\,dt-\int_0^{2\pi}\sin^2t\,dt$",
+       r"$=0-\pi=-\pi$ ($\operatorname{Im}z$ 는 해석적이 아니라 닫힌 경로 적분이 $0$ 이 아니에요)"],
+  check=_c)
+
+
+def _c():
+    Fz = sin(z) - z*cos(z)
+    assert EQ(diff(Fz, z) - z*sin(z), 0)
+    val = Fz.subs(z, pi*I)
+    assert EQ(val, I*(sinh(pi) - pi*cosh(pi)))
+    assert NEAR(seg(lambda w: w*mp.sin(w), 0, mp.pi*1j), complex(N(val, 30)))
+P(id="F3-27", ch=18, sec="18.3", type="18-path",
+  src=r"Zill 18.3 연습문제 유형 · 새 문제",
+  q=r"$0$ 에서 $\pi i$ 까지 가는 임의의 곡선 $C$ 에 대하여 $\displaystyle\int_C z\sin z\,dz$ 를 구하시오.",
+  hint=r"전해석함수라 경로에 무관해요. 부분적분으로 역도함수 $\sin z-z\cos z$ 를 구하고, $\sin(iy)=i\sinh y$, $\cos(iy)=\cosh y$.",
+  ans=r"$i(\sinh\pi-\pi\cosh\pi)$",
+  sol=[r"$\int z\sin z\,dz=-z\cos z+\int\cos z\,dz=\sin z-z\cos z$",
+       r"$[\sin z-z\cos z]_0^{\pi i}=\sin(\pi i)-\pi i\cos(\pi i)=i\sinh\pi-\pi i\cosh\pi$"],
+  check=_c)
+
+
+def _c():
+    z0 = mp.mpf('1.5')
+    ser = -mp.nsum(lambda kk: (z0 - 1)**kk, [-1, mp.inf])
+    assert abs(ser - 1/((z0 - 1)*(z0 - 2))) < 1e-12
+P(id="F3-28", ch=19, sec="19.3", type="19-laurent",
+  src=r"Zill 19.3 연습문제 유형 · 새 문제",
+  q=r"$f(z)=\dfrac{1}{(z-1)(z-2)}$ 을 $0<|z-1|<1$ 에서 로랑 급수로 전개하시오.",
+  hint=r"$w=z-1$ 로 두면 $f=\frac{1}{w(w-1)}=-\frac1w\cdot\frac1{1-w}$, $|w|<1$.",
+  ans=r"$-\sum_{k=-1}^\infty(z-1)^k=-\dfrac{1}{z-1}-1-(z-1)-(z-1)^2-\cdots$",
+  sol=[r"$w=z-1$: $\frac{1}{w(w-1)}=-\frac1w\sum_{k=0}^\infty w^k=-\sum_{k=0}^\infty w^{k-1}$",
+       r"$=-\frac{1}{z-1}-1-(z-1)-(z-1)^2-\cdots$"],
+  check=_c)
+
+
+def _c():
+    assert residue(tan(z), z, pi/2) == -1 and residue(tan(z), z, -pi/2) == -1
+    assert NEAR(contour(lambda w: mp.tan(w), 0, 2), complex(-4*pi*I))
+P(id="F3-29", ch=19, sec="19.5", type="19-res",
+  src=r"Zill 19.5 연습문제 유형 · 새 문제",
+  q=r"양의 방향 원 $|z|=2$ 에 대하여 $\displaystyle\oint\tan z\,dz$ 를 구하시오.",
+  hint=r"$\tan z=\frac{\sin z}{\cos z}$ 의 극점은 $\cos z=0$ 인 $\frac\pi2+n\pi$. 원 안에는 $\pm\frac\pi2$ 만 있어요. 단순극점 유수는 $\frac{g(z_0)}{h'(z_0)}$.",
+  ans=r"$-4\pi i$",
+  sol=[r"원 안의 극점 $\pm\frac\pi2$ ($\frac{3\pi}2>2$), 모두 단순극점",
+       r"$\operatorname{Res}=\frac{\sin z_0}{-\sin z_0}=-1$ (두 점 모두)",
+       r"$\oint\tan z\,dz=2\pi i(-1-1)=-4\pi i$"],
+  check=_c)
+
+
+def _c():
+    assert EQ(integrate(cos(x)/(x**2 + 1), (x, -oo, oo)), pi/E)
+    assert EQ(re(expand(2*pi*I*residue(exp(I*z)/(z**2 + 1), z, I), complex=True)), pi/E)
+P(id="F3-30", ch=19, sec="19.6", type="19-indent",
+  src=r"Zill 19.6 연습문제 유형 · 새 문제",
+  q=r"유수 정리를 이용해 $\displaystyle\int_{-\infty}^{\infty}\frac{\cos x}{x^2+1}\,dx$ 를 구하시오.",
+  hint=r"$\cos x$ 대신 $e^{iz}$ 를 써서 $\oint\frac{e^{iz}}{z^2+1}dz$ 를 계산하고 실수부를 취해요. 상반평면 극점은 $z=i$.",
+  ans=r"$\dfrac\pi e$",
+  sol=[r"$\operatorname{Res}\left(\frac{e^{iz}}{z^2+1},i\right)=\frac{e^{-1}}{2i}$",
+       r"$\int_{-\infty}^\infty\frac{e^{ix}}{x^2+1}dx=2\pi i\cdot\frac{e^{-1}}{2i}=\frac\pi e$ (조르당 보조정리로 반원 위 적분은 $0$)",
+       r"실수부: $\int_{-\infty}^\infty\frac{\cos x}{x^2+1}dx=\frac\pi e$"],
+  check=_c)
