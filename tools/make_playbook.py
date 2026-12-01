@@ -4,6 +4,8 @@
 사용법 (저장소 루트에서, tools/build.py 로 assets/problems.js · mock-problems.js 를 만든 뒤):
     python3 tools/make_playbook.py              # playbook.html, assets/playbook-map.js 생성
     python3 tools/make_playbook.py --md 파일.md  # 같은 내용을 마크다운으로도 저장 (인쇄·공유용)
+    python3 tools/make_playbook.py --final      # 기말고사: tools/final/playbook_content.py → final/playbook.html,
+                                                # assets/final-playbook-map.js (tools/final/build_final.py 다음에)
 
 확인하는 것: 카드 id 중복, 문제 은행 유형 키·문제 번호(예: 3-97)·모의고사 문항(예: C4(b))이 실제로 있는지,
 수식 구분자 $ 짝, 카드에 적은 모의고사 문항이 그 유형을 다루는 문항과 맞는지(빠진 것은 경고로 알려 줌).
@@ -19,7 +21,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 
-import playbook_content as C  # noqa: E402
+FINAL = "--final" in sys.argv   # 기말고사 행동강령 (중간고사 결과물은 그대로)
+if FINAL:
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location("final_playbook_content", os.path.join(HERE, "final", "playbook_content.py"))
+    C = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(C)
+else:
+    import playbook_content as C  # noqa: E402
 
 SETS = "ABCDE"
 KEEP = ("<b>", "</b>", "<i>", "</i>", "<br>")
@@ -31,8 +40,9 @@ def load_js(name):
     return json.loads(s[s.index("{"): s.rindex("}") + 1])
 
 
-BANK = load_js("problems.js")
-MOCK = load_js("mock-problems.js")
+BANK = load_js("final-problems.js" if FINAL else "problems.js")
+MOCK = load_js("final-mock-problems.js" if FINAL else "mock-problems.js")
+SIG = "fsig" if FINAL else "sig"   # 신호 표 체크 항목 id (기말은 중간고사와 겹치지 않게 f 로 시작)
 PROBS = {p["id"]: p for p in BANK["problems"]}
 TYPES = BANK["types"]
 MOCK_TYPES = {}          # 'A5' -> {'15-cyl', ...}
@@ -95,7 +105,7 @@ def ref_links(refs, where):
     """['3-97', 'C4(b)', ...] → <a> 목록 HTML"""
     out = []
     for r in refs:
-        if re.match(r"^\d-\d{2,3}$", r):
+        if re.match(r"^F?\d-\d{2,3}$", r):   # 기말 문제 번호는 F3-10 처럼 F 가 붙어요
             href = bank_ref(r, where)
             if href:
                 p = PROBS[r]
@@ -265,7 +275,7 @@ def signals_html():
     rows = []
     for i, r in enumerate(t["rows"], 1):
         sig, act, target = r
-        rows.append(f'<tr{ck_item(f"sig.{i}")}><td><span class="tx">{tx(sig, "sig")}</span></td>'
+        rows.append(f'<tr{ck_item(f"{SIG}.{i}")}><td><span class="tx">{tx(sig, "sig")}</span></td>'
                     f'<td>{tx(act, "sig")}</td><td class="c"><a href="#{target}">카드 →</a></td></tr>')
     head = "".join(f"<th>{h}</th>" for h in t["head"])
     return (f'<div class="pb-signal"><div class="tw"><table><thead><tr>{head}</tr></thead>'
@@ -296,10 +306,12 @@ def unit_html(u, seen):
 
 TOC_N = {"u12": "12", "u13": "13", "u14a": "14.1–3", "u14b": "14.4–6", "u14c": "14.7–8",
          "u15a": "15.1–3", "u15b": "15.6–8", "u15c": "15.9", "u16": "16"}
-TOC = [("p-start", None, "공통·신호")] + [(u["id"], TOC_N.get(u["id"], u["k"]), u.get("toc") or u["title"]) for u in C.UNITS]
+TOC = [("p-start", None, "첫 행동" if FINAL else "공통·신호")] + [(u["id"], TOC_N.get(u["id"], u.get("n", u["k"])), u.get("toc") or u["title"]) for u in C.UNITS]
 
 
 def page_html():
+    if FINAL:
+        return page_html_final()
     seen = set()
     common = common_html()
     signals = signals_html()
@@ -416,6 +428,128 @@ def page_html():
 '''
 
 
+FINAL_V = "1796090924"   # 기말 페이지에서 바뀐·새 CSS·JS 주소의 ?v= (캐시 끊기)
+
+
+def page_html_final():
+    """기말고사 행동강령 페이지 (final/playbook.html) — 중간고사 page_html 과 같은 틀, 경로는 ../assets"""
+    seen = set()
+    common = common_html() if hasattr(C, "COMMON") else ""
+    signals = signals_html()
+    units = "".join(unit_html(u, seen) for u in C.UNITS)
+    toc = "".join(
+        f'<a href="#{i}">{f"<span class=n>{n}</span>" if n else ""}{tx(t, "toc")}</a>' for i, n, t in TOC)
+    v = FINAL_V
+    return f'''<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>풀이 행동강령 · 기초통신수학 II 기말고사</title>
+  <meta name="description" content="기초통신수학 II 기말고사 범위(교재 Zill Ch.12 · 15 · 17–19) 유형별 풀이 행동강령 {CNT.cards}가지 — 순서대로 할 행동, 세부 체크, 신호 → 첫 행동 표, 모의고사 문항 연결. 내 강령과 비교 체크">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/site.css?v=1796060644">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="../assets/book.css?v=1796060644">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../assets/common.js"></script>
+  <script defer src="../assets/final-migrate.js?v={v}"></script>
+  <script defer src="../assets/playbook.js?v={v}"></script>
+  <script defer src="../assets/pages.js?v=1796060644"></script>
+</head>
+<!-- 자동 생성 파일 — tools/final/playbook_content.py 를 고친 뒤 python3 tools/make_playbook.py --final 로 다시 만드세요. -->
+<body class="pb-page bk-desk" data-pb-scope="f">
+  <header class="top bk-bar">
+    <nav class="bk-crumbs" aria-label="위치">
+      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
+      <span class="bk-sep" aria-hidden="true">›</span>
+      <a class="brand" href="../index.html#final"><span><b>기초통신수학 II</b>기말 풀이 행동강령</span></a>
+    </nav>
+    <nav class="top-links" aria-label="페이지">
+      <a href="concepts.html">개념 정리</a>
+      <a href="../index.html#final">대시보드</a>
+    </nav>
+  </header>
+
+  <div class="bk-sheet bk-paper">
+  <div class="bk-runhead" data-book="cm" aria-hidden="true"><span><b>02</b>기초통신수학 II</span><span>기말고사 · 04 풀이 행동강령</span></div>
+
+  <section class="hero wrap">
+    <p class="eyebrow ko">기말 시험 범위 Ch.12 · 15 · 17 – 19 · 유형별</p>
+    <h1>풀이 행동강령</h1>
+    <p class="lead">문제를 보고 <b>무엇부터, 어떤 순서로</b> 할지 유형마다 정리했어요. 대칭성으로 계수 줄이기, 변환 계수 확인, 경로 안 특이점 고르기처럼 놓치기 쉬운 세부 체크와, 그 유형이 나온 모의고사 문항까지 담았어요.</p>
+    <div class="facts">
+      <span><b>{CNT.cards}</b>개 유형 카드</span>
+      <span><b>{CNT.steps}</b>개 행동</span>
+      <span><b>{CNT.checks}</b>개 세부 체크</span>
+      <span><b>{len(C.SIGNALS["rows"])}</b>개 신호 → 첫 행동</span>
+    </div>
+  </section>
+
+  <section class="wrap pb-panel" aria-labelledby="h-compare">
+    <div class="pb-panel-in">
+      <div class="pb-panel-tx">
+        <h2 id="h-compare">내 행동강령과 비교하기</h2>
+        <p><b>비교 모드</b>를 켜면 항목마다 체크 칸이 생겨요. 내 강령에도 있는 항목을 체크하고 <b>빠진 것만 보기</b>를 누르면 내 강령에 없는 항목만 남아요. 카드 아래 <b>내 메모</b>에는 내 강령에만 있는 것을 적어 두세요. 체크와 메모는 이 브라우저에만 저장돼요.</p>
+      </div>
+      <div class="pb-panel-act">
+        <button class="btn" type="button" id="pb-mode" aria-pressed="false">비교 모드 켜기</button>
+        <button class="chip" type="button" data-act="missing" aria-pressed="false" disabled>빠진 것만 보기</button>
+        <span class="pb-total" aria-live="polite"><b data-total-have>0</b> / <span data-total-all>{CNT.items}</span> 체크</span>
+        <span class="tools">
+          <button class="tool" type="button" id="pb-reset" disabled>체크·메모 지우기</button>
+          <button class="tool" type="button" id="pb-print">인쇄</button>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="단원 목차">
+    <div class="wrap">{toc}</div>
+  </nav>
+
+  <main class="wrap" data-bk-pages="playbook">
+    <section class="sec pb-unit" id="p-start" aria-labelledby="h-start">
+      <div class="sec-h">
+        <p class="k">시험장</p>
+        <h2 id="h-start">신호 → 첫 행동</h2>
+        <p>문제에서 아래 신호가 보이면 첫 행동이 정해져요 — 오른쪽 링크로 그 유형 카드로 가요.</p>
+      </div>
+      {common}
+      {signals}
+    </section>
+    {units}
+    <nav class="next" aria-label="다음으로">
+      <a href="concepts.html" class="ghost">← 개념 정리</a>
+      <a href="mock.html">모의고사로 확인하기 →</a>
+    </nav>
+  </main>
+
+  <div class="pb-float" hidden>
+    <span class="pb-total"><b data-total-have>0</b> / {CNT.items}</span>
+    <button class="chip" type="button" data-act="missing" aria-pressed="false">빠진 것만</button>
+    <button class="chip" type="button" data-act="off">비교 끄기</button>
+  </div>
+
+  <div class="bk-folio">
+  <footer class="foot">교재(Zill)와 이 사이트의 기말 문제 은행 {len(BANK["problems"])}문제 · 모의고사 {sum(len(s["problems"]) for s in MOCK["sets"])}문항을 보고 정리한 개인 학습용 자료예요.<br>
+    <a href="../index.html#final">대시보드</a> · <a href="concepts.html">개념 정리</a> · <a href="bank.html?level=1">문제 은행</a> · <a href="mock.html">모의고사</a></footer>
+    <nav class="bk-folio-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><span class="bk-folio-no">04</span><a href="/">서가로 돌아가기 →</a></nav>
+  </div>
+  </div>
+  <noscript><p>체크·메모 기능과 수식 표시는 JavaScript가 필요해요.</p></noscript>
+</body>
+</html>
+'''
+
+
 # ───────────────────────────── 마크다운 ─────────────────────────────
 def md_table(t):
     lines = ["| " + " | ".join(md(h) for h in t["head"]) + " |", "|" + "---|" * len(t["head"])]
@@ -479,17 +613,35 @@ def page_md():
     return "\n".join(out)
 
 
+def check_final_ids():
+    """기말 카드·항목 id 는 f 로 시작(중간고사와 cm2.playbook.v1 을 같이 써서), 옛 카드 번호 표는 assets/final-migrate.js 의 PB 와 같아야 해요"""
+    want = {}
+    for u in C.UNITS:
+        for c in u["cards"]:
+            if not c["id"].startswith("f-"):
+                ERRORS.append(f"기말 카드 id 는 f- 로 시작해야 해요: {c['id']}")
+            if c.get("old"):
+                want[c["old"]] = c["id"]
+    with open(os.path.join(ROOT, "assets", "final-migrate.js"), encoding="utf-8") as f:
+        js = f.read()
+    got = dict(re.findall(r"(pb\d+): '([\w-]+)'", js[js.index("var PB"):js.index("var NOTE")]))
+    if got != want:
+        ERRORS.append(f"assets/final-migrate.js 의 PB 표를 고쳐 주세요: {want}")
+
+
 def main():
     page = page_html()
     # 신호 표의 카드 링크 확인
-    ids = {c["id"] for u in C.UNITS for c in u["cards"]} | {C.COMMON["id"]}
+    ids = {c["id"] for u in C.UNITS for c in u["cards"]} | ({C.COMMON["id"]} if hasattr(C, "COMMON") else set())
+    if FINAL:
+        check_final_ids()
     for r in C.SIGNALS["rows"]:
         if r[2] not in ids:
             ERRORS.append(f"신호 표: 카드 '{r[2]}' 이(가) 없어요")
     if ERRORS:
         print("오류:\n  " + "\n  ".join(ERRORS))
         sys.exit(1)
-    with open(os.path.join(ROOT, "playbook.html"), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "final", "playbook.html") if FINAL else os.path.join(ROOT, "playbook.html"), "w", encoding="utf-8") as f:
         f.write(page)
     # 개념 정리 페이지에서 유형 → 행동강령 카드로 가는 링크용
     tmap = OrderedDict()
@@ -500,11 +652,20 @@ def main():
     missing_types = [k for k in TYPES if k not in tmap]
     if missing_types:
         WARN.append(f"행동강령 카드가 없는 유형: {missing_types}")
-    with open(os.path.join(ROOT, "assets", "playbook-map.js"), "w", encoding="utf-8") as f:
-        f.write("/* 자동 생성 파일 — tools/make_playbook.py.\n"
-                "   types: 문제 은행 유형 키 → 행동강령 카드 id (개념 정리의 '행동강령' 링크), total: 비교 체크 항목 수 (대시보드) */\n")
-        data = OrderedDict([("total", CNT.items), ("cards", CNT.cards), ("types", tmap)])
-        f.write("window.CM_PLAYBOOK = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+    if FINAL:
+        # 기말: 대시보드는 중간고사 지도와 함께 읽으므로 CM_PLAYBOOK_FINAL 로 두고, 기말 페이지(중간고사 지도 없음)에서는 CM_PLAYBOOK 도 가리켜요
+        with open(os.path.join(ROOT, "assets", "final-playbook-map.js"), "w", encoding="utf-8") as f:
+            f.write("/* 자동 생성 파일 — tools/make_playbook.py --final.\n"
+                    "   types: 기말 문제 은행 유형 키 → 행동강령 카드 id (기말 개념 정리의 '행동강령' 링크), total: 비교 체크 항목 수 (대시보드) */\n")
+            data = OrderedDict([("total", CNT.items), ("cards", CNT.cards), ("types", tmap)])
+            f.write("window.CM_PLAYBOOK_FINAL = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
+            f.write("if (!window.CM_PLAYBOOK) window.CM_PLAYBOOK = window.CM_PLAYBOOK_FINAL;\n")
+    else:
+        with open(os.path.join(ROOT, "assets", "playbook-map.js"), "w", encoding="utf-8") as f:
+            f.write("/* 자동 생성 파일 — tools/make_playbook.py.\n"
+                    "   types: 문제 은행 유형 키 → 행동강령 카드 id (개념 정리의 '행동강령' 링크), total: 비교 체크 항목 수 (대시보드) */\n")
+            data = OrderedDict([("total", CNT.items), ("cards", CNT.cards), ("types", tmap)])
+            f.write("window.CM_PLAYBOOK = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
     if "--md" in sys.argv:
         path = sys.argv[sys.argv.index("--md") + 1]
         with open(path, "w", encoding="utf-8") as f:
