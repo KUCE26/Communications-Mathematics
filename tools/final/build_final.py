@@ -2,12 +2,14 @@
 assets/final-problems.js 와 assets/final-mock-problems.js 를 만든다.
 
 중간고사 tools/build.py 와 같은 규칙(문자열 처리·검사)이고, 중간고사 생성물은 건드리지 않아요.
-단계마다 30문제(PER_LEVEL)인지, 번호 누락 · id 중복 · 유형 키 · 단원/소단원을 확인해요.
+단계마다 120문제(PER_LEVEL)이고 단원별 문항 수(PER_CH)가 맞는지, 번호 누락 · id 중복 · 유형 키 · 단원/소단원을 확인해요.
+문제 원본은 level1~4.py(1~30번)와 단원별 추가분 levelN_c12 · _c15 · _c17 · _c18 · _c19.py(31~120번)예요.
 
 사용법 (저장소 루트에서):
     pip install sympy mpmath
     python3 tools/final/build_final.py      # 문제 은행 + 모의고사 검산 → assets/final-problems.js, assets/final-mock-problems.js
-    python3 tools/final/build_final.py --partial   # 작업 중: 문제 수가 아직 30이 아닌 단계는 개수 확인을 건너뜀
+    python3 tools/final/build_final.py --partial   # 작업 중: 문제 수가 아직 120이 아닌 단계는 개수 확인을 건너뜀
+    python3 tools/final/devcheck.py level3_c17     # 파일 하나만 빠르게 검산
     python3 tools/make_playbook.py --final  # 그다음 → final/playbook.html, assets/final-playbook-map.js
 """
 import json
@@ -21,8 +23,10 @@ ROOT = os.path.normpath(os.path.join(HERE, "..", ".."))
 
 import lib  # noqa: E402
 from lib import PROBLEMS, CHAPTERS, SECTIONS, TYPES, LEVELS, SKIP  # noqa: E402
-for _m in ("level1", "level2", "level3", "level4"):
-    __import__(_m)
+for _lv in (1, 2, 3, 4):
+    __import__(f"level{_lv}")                       # 1~30번
+    for _ch in (12, 15, 17, 18, 19):
+        __import__(f"level{_lv}_c{_ch}")            # 단원별 추가분 31~120번
 import mock_sets  # noqa: E402  (tools/final/mock_sets.py)
 
 OUT = os.path.join(ROOT, "assets", "final-problems.js")
@@ -30,7 +34,8 @@ MOCK_OUT = os.path.join(ROOT, "assets", "final-mock-problems.js")
 MIGRATE = os.path.join(ROOT, "assets", "final-migrate.js")
 BOOK_TITLE = "기초통신수학 II 기말고사 문제 은행"
 PARTIAL = "--partial" in sys.argv
-PER_LEVEL = 30   # 단계마다 문제 수
+PER_LEVEL = 120  # 단계마다 문제 수
+PER_CH = {12: 24, 15: 20, 17: 24, 18: 24, 19: 28}   # 단계마다 단원별 문항 수 (합 120)
 
 
 # ── 문자열 처리: tools/build.py 의 fix_html · space_text · glue_math 와 같은 규칙 ──
@@ -122,6 +127,10 @@ def main():
             if not PARTIAL:
                 raise SystemExit(f"{lv}단계 문제 수 {len(nums)} (기대 {PER_LEVEL}) — 작업 중이면 --partial")
             print(f"  (작업 중) {lv}단계 {len(nums)}문제 — 개수 확인 건너뜀")
+            continue
+        per_ch = {c: sum(1 for p in PROBLEMS if p["lv"] == lv and p["ch"] == c) for c in CHAPTERS}
+        if per_ch != PER_CH:
+            raise SystemExit(f"{lv}단계 단원별 문항 수 {per_ch} (기대 {PER_CH})")
     unused = [k for k in TYPES if not any(p["type"] == k for p in PROBLEMS)]
     if os.path.exists(MIGRATE):
         check_migrate_table()
