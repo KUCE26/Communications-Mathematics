@@ -400,12 +400,14 @@ def _c():
     assert EQ(integrate(exp(x)*cos(mm*x), (x, -pi, pi))/pi - 2*sinh(pi)*(-1)**mm/(pi*(mm**2 + 1)), 0)
 Q(SC, id="q1", no="1", type=r"지수함수의 푸리에 급수 · 급수 합", ref="12.2", mins=8, topics=[1, 2],
   types=['12-fs', '12-half'],
-  stem=r"구간 $-\pi < x < \pi$에서 $f(x) = e^x$의 푸리에 급수를 구하고, 이를 이용하여 $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2 + 1}$의 값을 구하시오.",
-  parts=[],
-  answer=[("", r"$e^x = \frac{\sinh\pi}{\pi} + \frac{2\sinh\pi}{\pi}\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2+1}(\cos nx - n\sin nx)$, $\quad$ 합 $= \frac{\pi}{2\sinh\pi} - \frac{1}{2}$")],
-  solution=[("", [r"$a_0 = \frac{1}{\pi}\int_{-\pi}^\pi e^x\,dx = \frac{e^\pi - e^{-\pi}}{\pi} = \frac{2\sinh\pi}{\pi}$.",
-                   r"$a_n = \frac{1}{\pi}\int_{-\pi}^\pi e^x\cos(nx)\,dx = \frac{2(-1)^n\sinh\pi}{\pi(n^2+1)}$, $b_n = -\frac{2n(-1)^n\sinh\pi}{\pi(n^2+1)}$.",
-                   r"$x = 0$을 대입하면 $1 = \frac{\sinh\pi}{\pi} + \frac{2\sinh\pi}{\pi}\sum_{n=1}^\infty \frac{(-1)^n}{n^2+1} \implies \frac{\pi}{2\sinh\pi} - \frac{1}{2}$."])],
+  stem=r"구간 $-\pi < x < \pi$에서 $f(x) = e^x$에 대하여",
+  parts=[("a", r"$f$의 푸리에 급수를 구하시오. [6점]"),
+         ("b", r"(a)를 이용하여 $\displaystyle\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2 + 1}$의 값을 구하시오. [4점]")],
+  answer=[("a", r"$e^x = \frac{\sinh\pi}{\pi} + \frac{2\sinh\pi}{\pi}\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2+1}(\cos nx - n\sin nx)$"),
+          ("b", r"합 $= \frac{\pi}{2\sinh\pi} - \frac{1}{2}$")],
+  solution=[("a", [r"$a_0 = \frac{1}{\pi}\int_{-\pi}^\pi e^x\,dx = \frac{e^\pi - e^{-\pi}}{\pi} = \frac{2\sinh\pi}{\pi}$.",
+                   r"$a_n = \frac{1}{\pi}\int_{-\pi}^\pi e^x\cos(nx)\,dx = \frac{2(-1)^n\sinh\pi}{\pi(n^2+1)}$, $b_n = -\frac{2n(-1)^n\sinh\pi}{\pi(n^2+1)}$."]),
+            ("b", [r"$x = 0$을 대입하면 $1 = \frac{\sinh\pi}{\pi} + \frac{2\sinh\pi}{\pi}\sum_{n=1}^\infty \frac{(-1)^n}{n^2+1} \implies \frac{\pi}{2\sinh\pi} - \frac{1}{2}$."])],
   check=_c)
 
 
@@ -416,11 +418,13 @@ def _c():
     assert abs(v - mp.pi/2*mp.e**(-2*mp.mpf('0.8'))) < 1e-9
 Q(SC, id="q2", no="2", type=r"양측 지수함수 푸리에 변환", ref="15.4", mins=8, topics=[3, 4],
   types=['15-fint', '15-ftrans'],
-  stem=r"양수 $a > 0$에 대하여 $f(x) = e^{-a|x|}$ ($-\infty < x < \infty$)의 푸리에 변환 $\mathcal{F}\{f(x)\}$를 구하고, 역변환을 이용하여 $\displaystyle\int_{-\infty}^{\infty} \frac{\cos(\alpha x)}{a^2 + \alpha^2}\,d\alpha$를 구하시오.",
-  parts=[],
-  answer=[("", r"$F(\alpha) = \frac{2a}{a^2 + \alpha^2}$, $\quad$ 적분값 $= \frac{\pi}{a}e^{-a|x|}$")],
-  solution=[("", [r"$F(\alpha) = \int_{-\infty}^0 e^{(a+i\alpha)x}\,dx + \int_0^\infty e^{-(a-i\alpha)x}\,dx = \frac{1}{a+i\alpha} + \frac{1}{a-i\alpha} = \frac{2a}{a^2+\alpha^2}$.",
-                   r"역변환 공식 $e^{-a|x|} = \frac{1}{2\pi}\int_{-\infty}^\infty \frac{2a}{a^2+\alpha^2}e^{-i\alpha x}\,d\alpha$에서 양변의 실수부를 취하면 $\int_{-\infty}^\infty \frac{\cos(\alpha x)}{a^2+\alpha^2}\,d\alpha = \frac{\pi}{a}e^{-a|x|}$."])],
+  stem=r"양수 $a > 0$에 대하여 $f(x) = e^{-a|x|}$ ($-\infty < x < \infty$)일 때",
+  parts=[("a", r"푸리에 변환 $\mathcal{F}\{f(x)\}$를 구하시오. [5점]"),
+         ("b", r"역변환을 이용하여 $\displaystyle\int_{-\infty}^{\infty} \frac{\cos(\alpha x)}{a^2 + \alpha^2}\,d\alpha$를 구하시오. [5점]")],
+  answer=[("a", r"$F(\alpha) = \frac{2a}{a^2 + \alpha^2}$"),
+          ("b", r"적분값 $= \frac{\pi}{a}e^{-a|x|}$")],
+  solution=[("a", [r"$F(\alpha) = \int_{-\infty}^0 e^{(a+i\alpha)x}\,dx + \int_0^\infty e^{-(a-i\alpha)x}\,dx = \frac{1}{a+i\alpha} + \frac{1}{a-i\alpha} = \frac{2a}{a^2+\alpha^2}$."]),
+            ("b", [r"역변환 공식 $e^{-a|x|} = \frac{1}{2\pi}\int_{-\infty}^\infty \frac{2a}{a^2+\alpha^2}e^{-i\alpha x}\,d\alpha$에서 양변의 실수부를 취하면 $\int_{-\infty}^\infty \frac{\cos(\alpha x)}{a^2+\alpha^2}\,d\alpha = \frac{\pi}{a}e^{-a|x|}$."])],
   check=_c)
 
 
@@ -432,11 +436,13 @@ def _c():
     assert EQ(integrate(x*f*exp(I*A*x), (x, -oo, oo)) + I*diff(F, A), 0)
 Q(SC, id="q3", no="3", type=r"푸리에 변환 미분 성질 (Zill 규약)", ref="15.4", mins=7, topics=[4],
   types=['15-ftrans'],
-  stem=r"Zill 교재의 푸리에 변환 정의 $F(\alpha) = \int_{-\infty}^{\infty} f(x)e^{i\alpha x}\,dx$를 따를 때 ($\lim_{|x|\to\infty} f(x) = 0$ 가정), 다음을 $F(\alpha)$와 $F'(\alpha)$로 나타내시오.<br>$$\text{(a) } \mathcal{F}\{f'(x)\}, \qquad \text{(b) } \mathcal{F}\{x f(x)\}$$",
-  parts=[],
-  answer=[("", r"(a) $-i\alpha F(\alpha)$, $\quad$ (b) $-i F'(\alpha)$")],
-  solution=[("", [r"(a) 부분적분: $\int_{-\infty}^\infty f'(x)e^{i\alpha x}\,dx = \big[f(x)e^{i\alpha x}\big]_{-\infty}^\infty - i\alpha\int_{-\infty}^\infty f(x)e^{i\alpha x}\,dx = -i\alpha F(\alpha)$.",
-                   r"(b) $F'(\alpha) = \frac{d}{d\alpha}\int_{-\infty}^\infty f(x)e^{i\alpha x}\,dx = i\int_{-\infty}^\infty x f(x)e^{i\alpha x}\,dx = i\mathcal{F}\{x f(x)\} \implies \mathcal{F}\{x f(x)\} = -i F'(\alpha)$."])],
+  stem=r"Zill 교재의 푸리에 변환 정의 $F(\alpha) = \int_{-\infty}^{\infty} f(x)e^{i\alpha x}\,dx$를 따를 때 ($\lim_{|x|\to\infty} f(x) = 0$ 가정), 다음을 $F(\alpha)$와 $F'(\alpha)$로 나타내시오.",
+  parts=[("a", r"$\mathcal{F}\{f'(x)\}$ [5점]"),
+         ("b", r"$\mathcal{F}\{x f(x)\}$ [5점]")],
+  answer=[("a", r"$-i\alpha F(\alpha)$"),
+          ("b", r"$-i F'(\alpha)$")],
+  solution=[("a", [r"부분적분: $\int_{-\infty}^\infty f'(x)e^{i\alpha x}\,dx = \big[f(x)e^{i\alpha x}\big]_{-\infty}^\infty - i\alpha\int_{-\infty}^\infty f(x)e^{i\alpha x}\,dx = -i\alpha F(\alpha)$."]),
+            ("b", [r"$F'(\alpha) = \frac{d}{d\alpha}\int_{-\infty}^\infty f(x)e^{i\alpha x}\,dx = i\int_{-\infty}^\infty x f(x)e^{i\alpha x}\,dx = i\mathcal{F}\{x f(x)\} \implies \mathcal{F}\{x f(x)\} = -i F'(\alpha)$."])],
   check=_c)
 
 
@@ -445,14 +451,20 @@ def _c():
     assert EQ(diff(u, xr) - diff(v, yr), 0) and EQ(diff(u, yr) + diff(v, xr), 0)
     w = complex(1.3, -0.7)
     assert NEAR(2*mp.log(w), complex(N(u.subs({xr: 1.3, yr: -0.7})), N(v.subs({xr: 1.3, yr: -0.7}))))
-Q(SC, id="q4", no="4", type=r"조화켤레 · 복소 함수 복원", ref="17.5", mins=8, topics=[5, 7],
-  types=['17-roots', '17-harmonic'],
-  stem=r"우반평면 $x > 0$에서 정의된 조화함수 $u(x,y) = \ln(x^2 + y^2)$의 조화켤레함수 $v(x,y)$를 구하고, $f(z) = u + iv$를 주분지 로그 $\text{Ln}\,z$를 써서 나타내시오.",
-  parts=[],
-  answer=[("", r"$v(x,y) = 2\tan^{-1}\!\left(\frac{y}{x}\right) + C$, $\quad f(z) = 2\,\text{Ln}\,z + iC$")],
-  solution=[("", [r"$v_y = u_x = \frac{2x}{x^2+y^2}$을 $y$로 적분하면 $v = 2\tan^{-1}(y/x) + h(x)$.",
-                   r"$v_x = \frac{-2y}{x^2+y^2} + h'(x) = -u_y = \frac{-2y}{x^2+y^2} \implies h'(x) = 0 \implies h(x) = C$.",
-                   r"$x>0$에서 $\text{Ln}\,z = \frac{1}{2}\ln(x^2+y^2) + i\tan^{-1}(y/x)$이므로 $f(z) = 2\,\text{Ln}\,z + iC$."])],
+Q(SC, id="q4", no="4", type=r"조화켤레 · 복소 함수 복원", ref="17.5", mins=8, topics=[5, 6, 7],
+  types=['17-roots', '17-cr', '17-harmonic'],
+  stem=r"우반평면 $x > 0$에서 정의된 조화함수 $u(x,y) = \ln(x^2 + y^2)$에 대하여",
+  parts=[("a", r"조화켤레함수 $v(x,y)$를 구하시오. [4점]"),
+         ("b", r"$f(z) = u + iv$를 주분지 로그 $\text{Ln}\,z$를 써서 나타내시오. [3점]"),
+         ("c", r"코시-리만 방정식으로 $f$가 우반평면 $x > 0$에서 해석적임을 확인하시오. [3점]")],
+  answer=[("a", r"$v(x,y) = 2\tan^{-1}\!\left(\frac{y}{x}\right) + C$"),
+          ("b", r"$f(z) = 2\,\text{Ln}\,z + iC$"),
+          ("c", r"$u_x = v_y = \frac{2x}{x^2+y^2}$, $\ u_y = -v_x = \frac{2y}{x^2+y^2}$가 $x > 0$ 전체에서 성립하고 편도함수가 연속 → 해석적")],
+  solution=[("a", [r"$v_y = u_x = \frac{2x}{x^2+y^2}$을 $y$로 적분하면 $v = 2\tan^{-1}(y/x) + h(x)$.",
+                   r"$v_x = \frac{-2y}{x^2+y^2} + h'(x) = -u_y = \frac{-2y}{x^2+y^2} \implies h'(x) = 0 \implies h(x) = C$."]),
+            ("b", [r"$x>0$에서 $\text{Ln}\,z = \frac{1}{2}\ln(x^2+y^2) + i\tan^{-1}(y/x)$이므로 $f(z) = 2\,\text{Ln}\,z + iC$."]),
+            ("c", [r"(a)의 $v$로 $u_x = \frac{2x}{x^2+y^2} = v_y$, $\ u_y = \frac{2y}{x^2+y^2} = -v_x$입니다.",
+                   r"네 편도함수가 열린 영역 $x > 0$에서 연속이고 코시-리만 방정식이 그 영역 전체에서 성립하므로, $f$는 우반평면에서 해석적입니다."])],
   check=_c)
 
 
@@ -473,8 +485,8 @@ Q(SC, id="q5", no="5", type=r"복소 쌍곡선 방정식", ref="17.7", mins=7, t
 def _c():
     assert EQ(pi*I*diff(z**3 + 2*z, z, 2).subs(z, I), -6*pi)
     assert NEAR(contour(lambda w: (w**3 + 2*w)/(w - 1j)**3, 0, 2), complex(-6*pi))
-Q(SC, id="q6", no="6", type=r"고계 코시 적분 공식", ref="18.4", mins=8, topics=[6, 10],
-  types=['17-cr', '18-cif'],
+Q(SC, id="q6", no="6", type=r"고계 코시 적분 공식", ref="18.4", mins=8, topics=[10],
+  types=['18-cif'],
   stem=r"반시계 방향 원 $C: |z| = 2$에 대하여 $\displaystyle\oint_C \frac{z^3 + 2z}{(z - i)^3}\,dz$의 값을 구하시오.",
   parts=[],
   answer=[("", r"$-6\pi$")],
@@ -487,13 +499,17 @@ Q(SC, id="q6", no="6", type=r"고계 코시 적분 공식", ref="18.4", mins=8, 
 def _c():
     tt = symbols('tt', real=True)
     assert EQ(integrate(2*exp(-I*tt)*2*I*exp(I*tt), (tt, 0, pi)), 4*pi*I)
+    uu, vv = xr, -yr                        # z̄ = x - iy
+    assert diff(uu, xr) - diff(vv, yr) == 2      # u_x ≠ v_y → 어디서도 미분가능하지 않음 (b)
 Q(SC, id="q7", no="7", type=r"비해석 함수의 매개변수 선적분", ref="18.1–3", mins=8, topics=[9],
   types=['18-path'],
-  stem=r"반원 경로 $C: z(t) = 2e^{it}$ ($0 \le t \le \pi$)에 대하여 $\displaystyle\int_C \bar{z}\,dz$를 계산하고, 왜 복소 선적분의 기본정리(역도함수 대입)를 사용할 수 없는지 서술하시오.",
-  parts=[],
-  answer=[("", r"$4\pi i$ (이유: $\bar{z}$는 코시-리만 방정식을 만족하지 않아 nowhere analytic하므로 역도함수가 존재하지 않음)")],
-  solution=[("", [r"$\bar{z} = x - iy$는 $u_x = 1 \ne v_y = -1$이므로 어디에서도 미분가능하지 않아 역도함수가 존재하지 않습니다.",
-                   r"매개변수화로 직접 계산하면 $\int_0^\pi (2e^{-it})(2ie^{it})\,dt = \int_0^\pi 4i\,dt = 4\pi i$."])],
+  stem=r"반원 경로 $C: z(t) = 2e^{it}$ ($0 \le t \le \pi$)에 대하여",
+  parts=[("a", r"$\displaystyle\int_C \bar{z}\,dz$를 계산하시오. [6점]"),
+         ("b", r"왜 복소 선적분의 기본정리(역도함수 대입)를 사용할 수 없는지 서술하시오. [4점]")],
+  answer=[("a", r"$4\pi i$"),
+          ("b", r"$\bar{z}$는 코시-리만 방정식을 만족하지 않아 nowhere analytic하므로 역도함수가 존재하지 않음")],
+  solution=[("a", [r"매개변수화로 직접 계산하면 $\int_0^\pi (2e^{-it})(2ie^{it})\,dt = \int_0^\pi 4i\,dt = 4\pi i$."]),
+            ("b", [r"$\bar{z} = x - iy$는 $u_x = 1 \ne v_y = -1$이므로 어디에서도 미분가능하지 않아 역도함수가 존재하지 않습니다."])],
   check=_c)
 
 

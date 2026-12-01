@@ -1149,20 +1149,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 <span class=\"nw\">$f(x) = e^x$의</span> 푸리에 급수를 구하고, 이를 이용하여 $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2 + 1}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 <span class=\"nw\">$f(x) = e^x$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$의</span> 푸리에 급수를 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "(a)를 이용하여 $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2 + 1}$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$e^x = \\frac{\\sinh\\pi}{\\pi} + \\frac{2\\sinh\\pi}{\\pi}\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2+1}(\\cos nx - n\\sin nx)\\text{,}$ $\\quad$ 합 $= \\frac{\\pi}{2\\sinh\\pi} - \\frac{1}{2}$"
+       "a",
+       "$e^x = \\frac{\\sinh\\pi}{\\pi} + \\frac{2\\sinh\\pi}{\\pi}\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2+1}(\\cos nx - n\\sin nx)$"
+      ],
+      [
+       "b",
+       "합 $= \\frac{\\pi}{2\\sinh\\pi} - \\frac{1}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$a_0 = \\frac{1}{\\pi}\\int_{-\\pi}^\\pi e^x\\,dx = \\frac{e^\\pi - e^{-\\pi}}{\\pi} = \\frac{2\\sinh\\pi}{\\pi}\\text{.}$",
-        "$a_n = \\frac{1}{\\pi}\\int_{-\\pi}^\\pi e^x\\cos(nx)\\,dx = \\frac{2(-1)^n\\sinh\\pi}{\\pi(n^2+1)}\\text{,}$ $b_n = -\\frac{2n(-1)^n\\sinh\\pi}{\\pi(n^2+1)}\\text{.}$",
+        "$a_n = \\frac{1}{\\pi}\\int_{-\\pi}^\\pi e^x\\cos(nx)\\,dx = \\frac{2(-1)^n\\sinh\\pi}{\\pi(n^2+1)}\\text{,}$ $b_n = -\\frac{2n(-1)^n\\sinh\\pi}{\\pi(n^2+1)}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x = 0$을</span> 대입하면 $1 = \\frac{\\sinh\\pi}{\\pi} + \\frac{2\\sinh\\pi}{\\pi}\\sum_{n=1}^\\infty \\frac{(-1)^n}{n^2+1} \\implies \\frac{\\pi}{2\\sinh\\pi} - \\frac{1}{2}\\text{.}$"
        ]
       ]
@@ -1196,19 +1214,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "양수 <span class=\"nw\">$a > 0$에</span> 대하여 $f(x) = e^{-a|x|}$ ($-\\infty \\lt  x \\lt  \\infty\\text{)}$의 푸리에 변환 $\\mathcal{F}\\{f(x)\\}$를 구하고, 역변환을 이용하여 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{\\cos(\\alpha x)}{a^2 + \\alpha^2}\\,d\\alpha$를 구하시오.",
-     "parts": [],
+     "stem": "양수 <span class=\"nw\">$a > 0$에</span> 대하여 $f(x) = e^{-a|x|}$ ($-\\infty \\lt  x \\lt  \\infty\\text{)}$일 때",
+     "parts": [
+      [
+       "a",
+       "푸리에 변환 $\\mathcal{F}\\{f(x)\\}$를 구하시오. [5점]"
+      ],
+      [
+       "b",
+       "역변환을 이용하여 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{\\cos(\\alpha x)}{a^2 + \\alpha^2}\\,d\\alpha$를 구하시오. [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$F(\\alpha) = \\frac{2a}{a^2 + \\alpha^2}\\text{,}$ $\\quad$ 적분값 $= \\frac{\\pi}{a}e^{-a|x|}$"
+       "a",
+       "$F(\\alpha) = \\frac{2a}{a^2 + \\alpha^2}$"
+      ],
+      [
+       "b",
+       "적분값 $= \\frac{\\pi}{a}e^{-a|x|}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "$F(\\alpha) = \\int_{-\\infty}^0 e^{(a+i\\alpha)x}\\,dx + \\int_0^\\infty e^{-(a-i\\alpha)x}\\,dx = \\frac{1}{a+i\\alpha} + \\frac{1}{a-i\\alpha} = \\frac{2a}{a^2+\\alpha^2}\\text{.}$",
+        "$F(\\alpha) = \\int_{-\\infty}^0 e^{(a+i\\alpha)x}\\,dx + \\int_0^\\infty e^{-(a-i\\alpha)x}\\,dx = \\frac{1}{a+i\\alpha} + \\frac{1}{a-i\\alpha} = \\frac{2a}{a^2+\\alpha^2}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "역변환 공식 $e^{-a|x|} = \\frac{1}{2\\pi}\\int_{-\\infty}^\\infty \\frac{2a}{a^2+\\alpha^2}e^{-i\\alpha x}\\,d\\alpha$에서 양변의 실수부를 취하면 $\\int_{-\\infty}^\\infty \\frac{\\cos(\\alpha x)}{a^2+\\alpha^2}\\,d\\alpha = \\frac{\\pi}{a}e^{-a|x|}\\text{.}$"
        ]
       ]
@@ -1233,20 +1269,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "Zill 교재의 푸리에 변환 정의 $F(\\alpha) = \\int_{-\\infty}^{\\infty} f(x)e^{i\\alpha x}\\,dx$를 따를 때 ($\\lim_{|x|\\to\\infty} f(x) = 0$ 가정), 다음을 <span class=\"nw\">$F(\\alpha)$와</span> <span class=\"nw\">$F'(\\alpha)$로</span> 나타내시오.<br>$$\\text{(a) } \\mathcal{F}\\{f'(x)\\}, \\qquad \\text{(b) } \\mathcal{F}\\{x f(x)\\}$$",
-     "parts": [],
+     "stem": "Zill 교재의 푸리에 변환 정의 $F(\\alpha) = \\int_{-\\infty}^{\\infty} f(x)e^{i\\alpha x}\\,dx$를 따를 때 ($\\lim_{|x|\\to\\infty} f(x) = 0$ 가정), 다음을 <span class=\"nw\">$F(\\alpha)$와</span> <span class=\"nw\">$F'(\\alpha)$로</span> 나타내시오.",
+     "parts": [
+      [
+       "a",
+       "$\\mathcal{F}\\{f'(x)\\}$ [5점]"
+      ],
+      [
+       "b",
+       "$\\mathcal{F}\\{x f(x)\\}$ [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "(a) <span class=\"nw\">$-i\\alpha F(\\alpha)$,</span> $\\quad$ (b) $-i F'(\\alpha)$"
+       "a",
+       "$-i\\alpha F(\\alpha)$"
+      ],
+      [
+       "b",
+       "$-i F'(\\alpha)$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "(a) 부분적분: $\\int_{-\\infty}^\\infty f'(x)e^{i\\alpha x}\\,dx = \\big[f(x)e^{i\\alpha x}\\big]_{-\\infty}^\\infty - i\\alpha\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = -i\\alpha F(\\alpha)\\text{.}$",
-        "(b) $F'(\\alpha) = \\frac{d}{d\\alpha}\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = i\\int_{-\\infty}^\\infty x f(x)e^{i\\alpha x}\\,dx = i\\mathcal{F}\\{x f(x)\\} \\implies \\mathcal{F}\\{x f(x)\\} = -i F'(\\alpha)\\text{.}$"
+        "부분적분: $\\int_{-\\infty}^\\infty f'(x)e^{i\\alpha x}\\,dx = \\big[f(x)e^{i\\alpha x}\\big]_{-\\infty}^\\infty - i\\alpha\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = -i\\alpha F(\\alpha)\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
+        "$F'(\\alpha) = \\frac{d}{d\\alpha}\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = i\\int_{-\\infty}^\\infty x f(x)e^{i\\alpha x}\\,dx = i\\mathcal{F}\\{x f(x)\\} \\implies \\mathcal{F}\\{x f(x)\\} = -i F'(\\alpha)\\text{.}$"
        ]
       ]
      ]
@@ -1263,6 +1317,10 @@ window.CM_MOCK = {
        "복소수 극형식·n제곱근"
       ],
       [
+       6,
+       "코시-리만 방정식·해석성 판별"
+      ],
+      [
        7,
        "조화함수·조화켤레함수 복원"
       ]
@@ -1274,26 +1332,64 @@ window.CM_MOCK = {
        4
       ],
       [
+       "17-cr",
+       "코시-리만 방정식·해석성 판별",
+       4
+      ],
+      [
        "17-harmonic",
        "조화함수·조화켤레함수",
        4
       ]
      ],
-     "stem": "우반평면 <span class=\"nw\">$x > 0$에서</span> 정의된 조화함수 $u(x,y) = \\ln(x^2 + y^2)$의 조화켤레함수 <span class=\"nw\">$v(x,y)$를</span> 구하고, <span class=\"nw\">$f(z) = u + iv$를</span> 주분지 로그 <span class=\"nw\">$\\text{Ln}\\,z$를</span> 써서 나타내시오.",
-     "parts": [],
+     "stem": "우반평면 <span class=\"nw\">$x > 0$에서</span> 정의된 조화함수 $u(x,y) = \\ln(x^2 + y^2)$에 대하여",
+     "parts": [
+      [
+       "a",
+       "조화켤레함수 <span class=\"nw\">$v(x,y)$를</span> 구하시오. [4점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$f(z) = u + iv$를</span> 주분지 로그 <span class=\"nw\">$\\text{Ln}\\,z$를</span> 써서 나타내시오. [3점]"
+      ],
+      [
+       "c",
+       "코시-리만 방정식으로 <span class=\"nw\">$f$가</span> 우반평면 <span class=\"nw\">$x > 0$에서</span> 해석적임을 확인하시오. [3점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$v(x,y) = 2\\tan^{-1}\\!\\left(\\frac{y}{x}\\right) + C\\text{,}$ $\\quad f(z) = 2\\,\\text{Ln}\\,z + iC$"
+       "a",
+       "$v(x,y) = 2\\tan^{-1}\\!\\left(\\frac{y}{x}\\right) + C$"
+      ],
+      [
+       "b",
+       "$f(z) = 2\\,\\text{Ln}\\,z + iC$"
+      ],
+      [
+       "c",
+       "$u_x = v_y = \\frac{2x}{x^2+y^2}\\text{,}$ $\\ u_y = -v_x = \\frac{2y}{x^2+y^2}$가 $x > 0$ 전체에서 성립하고 편도함수가 연속 → 해석적"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$v_y = u_x = \\frac{2x}{x^2+y^2}$을 <span class=\"nw\">$y$로</span> 적분하면 $v = 2\\tan^{-1}(y/x) + h(x)\\text{.}$",
-        "$v_x = \\frac{-2y}{x^2+y^2} + h'(x) = -u_y = \\frac{-2y}{x^2+y^2} \\implies h'(x) = 0 \\implies h(x) = C\\text{.}$",
+        "$v_x = \\frac{-2y}{x^2+y^2} + h'(x) = -u_y = \\frac{-2y}{x^2+y^2} \\implies h'(x) = 0 \\implies h(x) = C\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x>0$에서</span> $\\text{Ln}\\,z = \\frac{1}{2}\\ln(x^2+y^2) + i\\tan^{-1}(y/x)$이므로 $f(z) = 2\\,\\text{Ln}\\,z + iC\\text{.}$"
+       ]
+      ],
+      [
+       "c",
+       [
+        "(a)의 <span class=\"nw\">$v$로</span> $u_x = \\frac{2x}{x^2+y^2} = v_y\\text{,}$ $\\ u_y = \\frac{2y}{x^2+y^2} = -v_x$입니다.",
+        "네 편도함수가 열린 영역 <span class=\"nw\">$x > 0$에서</span> 연속이고 코시-리만 방정식이 그 영역 전체에서 성립하므로, <span class=\"nw\">$f$는</span> 우반평면에서 해석적입니다."
        ]
       ]
      ]
@@ -1343,20 +1439,11 @@ window.CM_MOCK = {
      "mins": 8,
      "topics": [
       [
-       6,
-       "코시-리만 방정식·해석성 판별"
-      ],
-      [
        10,
        "코시 적분 공식(고계 도함수 포함)"
       ]
      ],
      "types": [
-      [
-       "17-cr",
-       "코시-리만 방정식·해석성 판별",
-       4
-      ],
       [
        "18-cif",
        "코시 적분 공식 적용",
@@ -1401,20 +1488,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "반원 경로 $C: z(t) = 2e^{it}$ (<span class=\"nw\">$0 \\le t \\le \\pi$)에</span> 대하여 $\\displaystyle\\int_C \\bar{z}\\,dz$를 계산하고, 왜 복소 선적분의 기본정리(역도함수 대입)를 사용할 수 없는지 서술하시오.",
-     "parts": [],
+     "stem": "반원 경로 $C: z(t) = 2e^{it}$ (<span class=\"nw\">$0 \\le t \\le \\pi$)에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "$\\displaystyle\\int_C \\bar{z}\\,dz$를 계산하시오. [6점]"
+      ],
+      [
+       "b",
+       "왜 복소 선적분의 기본정리(역도함수 대입)를 사용할 수 없는지 서술하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$4\\pi i$ (이유: <span class=\"nw\">$\\bar{z}$는</span> 코시-리만 방정식을 만족하지 않아 nowhere analytic하므로 역도함수가 존재하지 않음)"
+       "a",
+       "$4\\pi i$"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$\\bar{z}$는</span> 코시-리만 방정식을 만족하지 않아 nowhere analytic하므로 역도함수가 존재하지 않음"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "<span class=\"nw\">$\\bar{z} = x - iy$는</span> $u_x = 1 \\ne v_y = -1$이므로 어디에서도 미분가능하지 않아 역도함수가 존재하지 않습니다.",
         "매개변수화로 직접 계산하면 $\\int_0^\\pi (2e^{-it})(2ie^{it})\\,dt = \\int_0^\\pi 4i\\,dt = 4\\pi i\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
+        "<span class=\"nw\">$\\bar{z} = x - iy$는</span> $u_x = 1 \\ne v_y = -1$이므로 어디에서도 미분가능하지 않아 역도함수가 존재하지 않습니다."
        ]
       ]
      ]
