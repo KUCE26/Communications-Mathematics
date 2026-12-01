@@ -113,7 +113,7 @@
 
   /* ── 출제 구성: 문항별 표 + 15개 주제 → 문항 ── */
   document.getElementById('plan-lead').textContent = D.planNote != null
-    ? '시험에 꼭 나올 ' + TOPIC_N + '개 주제를 10문항에 모두 담았어요. 문항마다 10점이고, 권장 시간 합은 ' + S.mins + '분이에요. ' + D.planNote
+    ? '시험에 꼭 나올 ' + TOPIC_N + '개 주제를 10문항에 모두 담았어요. 소문항마다 배점을 적어 두었고(소문항이 없는 문항은 10점), 권장 시간 합은 ' + S.mins + '분이에요. ' + D.planNote
     : '시험에 꼭 나올 15개 주제를 10문항에 모두 담았어요. 소문항마다 배점을 적어 두었고, 권장 시간 합은 ' + S.mins +
       '분이에요. 단원 순서는 일부러 섞었어요.';
   document.getElementById('plan-cap').textContent = S.title + ' 문항별 구성';
