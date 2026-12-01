@@ -146,6 +146,414 @@ window.CM_DATA = {
    ]
   },
   {
+   "id": "F1-04",
+   "lv": 1,
+   "ch": 12,
+   "sec": "12.1",
+   "type": "12-ortho",
+   "src": "Zill 12.1 기본 공식 · 새 문제",
+   "q": "구간 $[-2,2]$ 에서 $f_1(x)=x$ 와 $f_2(x)=x^2$ 이 직교함을 보이고, 노름 $\\|f_1\\|$ 을 구하시오.",
+   "hint": "내적 $(f_1,f_2)=\\int_{-2}^{2}x\\cdot x^2\\,dx$ 는 기함수의 적분이에요. $\\|f_1\\|=\\sqrt{\\int_{-2}^2 x^2\\,dx}$.",
+   "ans": "$(f_1,f_2)=0$, $\\ \\|f_1\\|=\\dfrac{4\\sqrt3}{3}$",
+   "sol": [
+    "$(f_1,f_2)=\\int_{-2}^{2}x^3\\,dx=0$ (기함수의 대칭 구간 적분)이므로 직교해요.",
+    "$\\|f_1\\|^2=\\int_{-2}^{2}x^2\\,dx=\\frac{16}{3}$ → $\\|f_1\\|=\\frac{4}{\\sqrt3}=\\frac{4\\sqrt3}{3}$"
+   ]
+  },
+  {
+   "id": "F1-05",
+   "lv": 1,
+   "ch": 12,
+   "sec": "12.1",
+   "type": "12-ortho",
+   "src": "Zill 12.1 기본 공식 · 새 문제",
+   "q": "집합 $\\{1,\\ \\cos x,\\ \\cos 2x,\\ \\dots\\}$ 은 구간 $[0,\\pi]$ 에서 직교집합이다. 노름 $\\|1\\|$ 과 $\\|\\cos nx\\|\\ (n\\ge1)$ 을 구하시오.",
+   "hint": "$\\|f\\|^2=\\int_0^\\pi f(x)^2\\,dx$, $\\ \\cos^2nx=\\frac{1+\\cos2nx}{2}$ 예요.",
+   "ans": "$\\|1\\|=\\sqrt\\pi$, $\\ \\|\\cos nx\\|=\\sqrt{\\dfrac\\pi2}$",
+   "sol": [
+    "$\\|1\\|^2=\\int_0^\\pi1\\,dx=\\pi$ → $\\|1\\|=\\sqrt\\pi$",
+    "$\\|\\cos nx\\|^2=\\int_0^\\pi\\frac{1+\\cos2nx}{2}\\,dx=\\frac\\pi2$ → $\\|\\cos nx\\|=\\sqrt{\\frac\\pi2}$"
+   ]
+  },
+  {
+   "id": "F1-06",
+   "lv": 1,
+   "ch": 12,
+   "sec": "12.2",
+   "type": "12-fs",
+   "src": "Zill 12.2 기본 공식 · 새 문제",
+   "q": "$f(x)=x\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수를 구하시오.",
+   "hint": "기함수라 $a_0=a_n=0$ 이에요. $b_n=\\frac{2}{\\pi}\\int_0^\\pi x\\sin nx\\,dx$ 를 부분적분으로 구해요.",
+   "ans": "$x\\sim2\\sum_{n=1}^\\infty\\dfrac{(-1)^{n+1}}{n}\\sin nx$",
+   "sol": [
+    "$f$ 는 기함수 → $a_0=a_n=0$",
+    "$b_n=\\frac2\\pi\\int_0^\\pi x\\sin nx\\,dx=\\frac2\\pi\\left[-\\frac{x\\cos nx}{n}\\right]_0^\\pi+\\frac{2}{n\\pi}\\int_0^\\pi\\cos nx\\,dx=\\frac{2(-1)^{n+1}}{n}$"
+   ]
+  },
+  {
+   "id": "F1-07",
+   "lv": 1,
+   "ch": 12,
+   "sec": "12.2",
+   "type": "12-fs",
+   "src": "Zill 12.2 기본 공식 · 새 문제",
+   "q": "$f(x)=\\begin{cases}0,&amp;-1\\lt x\\lt 0\\\\1,&amp;0\\le x\\lt 1\\end{cases}$ 의 푸리에 급수를 구하시오. ($p=1$)",
+   "hint": "$p=1$ 이라 $a_0=\\int_{-1}^1f\\,dx$, $a_n=\\int_0^1\\cos n\\pi x\\,dx$, $b_n=\\int_0^1\\sin n\\pi x\\,dx$ 예요.",
+   "ans": "$f(x)\\sim\\dfrac12+\\dfrac1\\pi\\sum_{n=1}^\\infty\\dfrac{1-(-1)^n}{n}\\sin n\\pi x$",
+   "sol": [
+    "$a_0=\\int_0^1dx=1$ → 상수항 $\\frac{a_0}{2}=\\frac12$",
+    "$a_n=\\int_0^1\\cos n\\pi x\\,dx=\\frac{\\sin n\\pi}{n\\pi}=0$",
+    "$b_n=\\int_0^1\\sin n\\pi x\\,dx=\\frac{1-\\cos n\\pi}{n\\pi}=\\frac{1-(-1)^n}{n\\pi}$"
+   ]
+  },
+  {
+   "id": "F1-08",
+   "lv": 1,
+   "ch": 12,
+   "sec": "12.3",
+   "type": "12-half",
+   "src": "Zill 12.3 기본 공식 · 새 문제",
+   "q": "$f(x)=x\\ (0\\lt x\\lt 2)$ 를 푸리에 코사인 급수로 전개하시오.",
+   "hint": "우함수로 확장하고 $p=2$: $a_0=\\frac22\\int_0^2x\\,dx$, $a_n=\\frac22\\int_0^2x\\cos\\frac{n\\pi x}{2}\\,dx$ 예요.",
+   "ans": "$x\\sim1+\\dfrac{4}{\\pi^2}\\sum_{n=1}^\\infty\\dfrac{(-1)^n-1}{n^2}\\cos\\dfrac{n\\pi x}{2}$",
+   "sol": [
+    "$a_0=\\int_0^2x\\,dx=2$ → 상수항 $\\frac{a_0}2=1$",
+    "$a_n=\\int_0^2x\\cos\\frac{n\\pi x}2\\,dx=\\left[\\frac{2x}{n\\pi}\\sin\\frac{n\\pi x}{2}\\right]_0^2+\\left[\\frac{4}{n^2\\pi^2}\\cos\\frac{n\\pi x}{2}\\right]_0^2=\\frac{4((-1)^n-1)}{n^2\\pi^2}$"
+   ]
+  },
+  {
+   "id": "F1-09",
+   "lv": 1,
+   "ch": 15,
+   "sec": "15.3",
+   "type": "15-fint",
+   "src": "Zill 15.3 기본 공식 · 새 문제",
+   "q": "$f(x)=e^{-|x|}$ 의 푸리에 적분 표현을 구하시오.",
+   "hint": "우함수라 $B(\\alpha)=0$ 이고 $A(\\alpha)=\\int_{-\\infty}^\\infty e^{-|x|}\\cos\\alpha x\\,dx=2\\int_0^\\infty e^{-x}\\cos\\alpha x\\,dx$ 예요.",
+   "ans": "$e^{-|x|}=\\dfrac2\\pi\\displaystyle\\int_0^\\infty\\frac{\\cos\\alpha x}{1+\\alpha^2}\\,d\\alpha$",
+   "sol": [
+    "$f$ 는 우함수 → $B(\\alpha)=0$",
+    "$A(\\alpha)=2\\int_0^\\infty e^{-x}\\cos\\alpha x\\,dx=\\frac{2}{1+\\alpha^2}$",
+    "$f(x)=\\frac1\\pi\\int_0^\\infty A(\\alpha)\\cos\\alpha x\\,d\\alpha=\\frac2\\pi\\int_0^\\infty\\frac{\\cos\\alpha x}{1+\\alpha^2}\\,d\\alpha$ ($f$ 가 연속이라 모든 $x$ 에서 등호)"
+   ]
+  },
+  {
+   "id": "F1-10",
+   "lv": 1,
+   "ch": 15,
+   "sec": "15.3",
+   "type": "15-fint",
+   "src": "Zill 15.3 기본 공식 · 새 문제",
+   "q": "$f(x)=\\begin{cases}0,&amp;x\\lt 0\\\\e^{-x},&amp;x>0\\end{cases}$ 의 푸리에 적분 표현을 구하시오.",
+   "hint": "$A(\\alpha)=\\int_0^\\infty e^{-x}\\cos\\alpha x\\,dx$, $\\ B(\\alpha)=\\int_0^\\infty e^{-x}\\sin\\alpha x\\,dx$ 를 구해 $f(x)=\\frac1\\pi\\int_0^\\infty(A\\cos\\alpha x+B\\sin\\alpha x)\\,d\\alpha$ 에 넣어요.",
+   "ans": "$f(x)=\\dfrac1\\pi\\displaystyle\\int_0^\\infty\\frac{\\cos\\alpha x+\\alpha\\sin\\alpha x}{1+\\alpha^2}\\,d\\alpha\\ \\ (x\\ne0)$",
+   "sol": [
+    "$A(\\alpha)=\\int_0^\\infty e^{-x}\\cos\\alpha x\\,dx=\\frac{1}{1+\\alpha^2}$, $\\ B(\\alpha)=\\int_0^\\infty e^{-x}\\sin\\alpha x\\,dx=\\frac{\\alpha}{1+\\alpha^2}$",
+    "$f(x)=\\frac1\\pi\\int_0^\\infty\\frac{\\cos\\alpha x+\\alpha\\sin\\alpha x}{1+\\alpha^2}\\,d\\alpha$ (불연속점 $x=0$ 에서는 평균 $\\frac12$)"
+   ]
+  },
+  {
+   "id": "F1-11",
+   "lv": 1,
+   "ch": 15,
+   "sec": "15.3",
+   "type": "15-fint",
+   "src": "Zill 15.3 기본 공식 · 새 문제",
+   "q": "$f(x)=\\begin{cases}1,&amp;0\\lt x\\lt 2\\\\0,&amp;x>2\\end{cases}$ 의 푸리에 코사인 적분 표현을 구하시오.",
+   "hint": "코사인 적분: $f(x)=\\frac2\\pi\\int_0^\\infty A(\\alpha)\\cos\\alpha x\\,d\\alpha$, $\\ A(\\alpha)=\\int_0^\\infty f(x)\\cos\\alpha x\\,dx$.",
+   "ans": "$f(x)=\\dfrac2\\pi\\displaystyle\\int_0^\\infty\\frac{\\sin2\\alpha}{\\alpha}\\cos\\alpha x\\,d\\alpha$",
+   "sol": [
+    "$A(\\alpha)=\\int_0^2\\cos\\alpha x\\,dx=\\frac{\\sin2\\alpha}{\\alpha}$",
+    "$f(x)=\\frac2\\pi\\int_0^\\infty\\frac{\\sin2\\alpha}{\\alpha}\\cos\\alpha x\\,d\\alpha$ ($x=2$ 에서는 평균 $\\frac12$)"
+   ]
+  },
+  {
+   "id": "F1-12",
+   "lv": 1,
+   "ch": 15,
+   "sec": "15.4",
+   "type": "15-ftrans",
+   "src": "Zill 15.4 기본 공식 · 새 문제",
+   "q": "$f(x)=e^{-3x}\\ (x>0)$ 의 푸리에 사인 변환 $\\mathcal F_s\\{f(x)\\}$ 를 구하시오.",
+   "hint": "$\\mathcal F_s\\{f\\}=\\int_0^\\infty f(x)\\sin\\alpha x\\,dx$, $\\ \\int_0^\\infty e^{-ax}\\sin\\alpha x\\,dx=\\frac{\\alpha}{a^2+\\alpha^2}$ 예요.",
+   "ans": "$\\mathcal F_s\\{e^{-3x}\\}=\\dfrac{\\alpha}{\\alpha^2+9}$",
+   "sol": [
+    "$\\mathcal F_s\\{e^{-3x}\\}=\\int_0^\\infty e^{-3x}\\sin\\alpha x\\,dx$",
+    "부분적분 두 번(또는 공식)으로 $\\frac{\\alpha}{3^2+\\alpha^2}=\\frac{\\alpha}{\\alpha^2+9}$"
+   ]
+  },
+  {
+   "id": "F1-13",
+   "lv": 1,
+   "ch": 15,
+   "sec": "15.4",
+   "type": "15-ftrans",
+   "src": "Zill 15.4 기본 공식 · 새 문제",
+   "q": "교재 정의 $\\mathcal F\\{f(x)\\}=\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx$ 로 $f(x)=e^{-2|x|}$ 의 푸리에 변환을 구하시오.",
+   "hint": "우함수라 $e^{i\\alpha x}=\\cos\\alpha x+i\\sin\\alpha x$ 중 사인 부분은 적분하면 $0$ 이에요. $2\\int_0^\\infty e^{-2x}\\cos\\alpha x\\,dx$.",
+   "ans": "$\\mathcal F\\{e^{-2|x|}\\}=\\dfrac{4}{4+\\alpha^2}$",
+   "sol": [
+    "$\\int_{-\\infty}^\\infty e^{-2|x|}\\sin\\alpha x\\,dx=0$ (기함수)",
+    "$\\mathcal F=2\\int_0^\\infty e^{-2x}\\cos\\alpha x\\,dx=2\\cdot\\frac{2}{4+\\alpha^2}=\\frac{4}{4+\\alpha^2}$"
+   ]
+  },
+  {
+   "id": "F1-14",
+   "lv": 1,
+   "ch": 17,
+   "sec": "17.1",
+   "type": "17-roots",
+   "src": "Zill 17.1–17.2 기본 공식 · 새 문제",
+   "q": "$(1+\\sqrt3\\,i)^6$ 을 극형식을 이용해 계산하시오.",
+   "hint": "$1+\\sqrt3 i=2\\left(\\cos\\frac\\pi3+i\\sin\\frac\\pi3\\right)$ 로 바꾸고 드 무아브르 정리를 써요.",
+   "ans": "$64$",
+   "sol": [
+    "$|1+\\sqrt3i|=2$, $\\ \\operatorname{Arg}(1+\\sqrt3i)=\\frac\\pi3$",
+    "$(1+\\sqrt3i)^6=2^6\\left(\\cos2\\pi+i\\sin2\\pi\\right)=64$"
+   ]
+  },
+  {
+   "id": "F1-15",
+   "lv": 1,
+   "ch": 17,
+   "sec": "17.2",
+   "type": "17-roots",
+   "src": "Zill 17.2 기본 공식 · 새 문제",
+   "q": "$z^2=2i$ 를 만족하는 복소수 $z$ 를 모두 직교형식으로 구하시오.",
+   "hint": "$2i=2\\left(\\cos\\frac\\pi2+i\\sin\\frac\\pi2\\right)$, 제곱근은 $\\sqrt2\\left[\\cos\\frac{\\pi/2+2k\\pi}{2}+i\\sin\\frac{\\pi/2+2k\\pi}{2}\\right]\\ (k=0,1)$.",
+   "ans": "$z=1+i,\\ \\ -1-i$",
+   "sol": [
+    "$k=0$: $\\sqrt2\\left(\\cos\\frac\\pi4+i\\sin\\frac\\pi4\\right)=1+i$",
+    "$k=1$: $\\sqrt2\\left(\\cos\\frac{5\\pi}4+i\\sin\\frac{5\\pi}4\\right)=-1-i$"
+   ]
+  },
+  {
+   "id": "F1-16",
+   "lv": 1,
+   "ch": 17,
+   "sec": "17.5",
+   "type": "17-cr",
+   "src": "Zill 17.5 기본 공식 · 새 문제",
+   "q": "$f(z)=(x^3-3xy^2)+i(3x^2y-y^3)$ 가 모든 점에서 코시-리만 방정식을 만족함을 보이고 $f'(z)$ 를 구하시오.",
+   "hint": "$u_x=v_y,\\ u_y=-v_x$ 를 확인하고 $f'(z)=u_x+iv_x$ 를 $z$ 에 관한 식으로 정리해요.",
+   "ans": "$f'(z)=3z^2$",
+   "sol": [
+    "$u_x=3x^2-3y^2=v_y$, $\\ u_y=-6xy=-v_x$ → 모든 점에서 C-R 방정식이 성립하고 편도함수가 연속이라 모든 점에서 해석적이에요.",
+    "$f'(z)=u_x+iv_x=3x^2-3y^2+6ixy=3(x+iy)^2=3z^2$"
+   ]
+  },
+  {
+   "id": "F1-17",
+   "lv": 1,
+   "ch": 17,
+   "sec": "17.5",
+   "type": "17-harmonic",
+   "src": "Zill 17.5 기본 공식 · 새 문제",
+   "q": "$u(x,y)=2x-x^3+3xy^2$ 이 조화함수임을 보이고, $v(0,0)=0$ 인 조화켤레함수 $v(x,y)$ 를 구하시오.",
+   "hint": "$u_{xx}+u_{yy}=0$ 을 확인한 뒤 $v_y=u_x$ 를 $y$ 로 적분하고, $v_x=-u_y$ 로 $h(x)$ 를 정해요.",
+   "ans": "$v(x,y)=2y-3x^2y+y^3$ $\\ \\big(f(z)=2z-z^3\\big)$",
+   "sol": [
+    "$u_{xx}=-6x$, $\\ u_{yy}=6x$ → $u_{xx}+u_{yy}=0$",
+    "$v=\\int(2-3x^2+3y^2)\\,dy=2y-3x^2y+y^3+h(x)$",
+    "$v_x=-6xy+h'(x)=-u_y=-6xy$ → $h'(x)=0$, $\\ v(0,0)=0$ → $h=0$"
+   ]
+  },
+  {
+   "id": "F1-18",
+   "lv": 1,
+   "ch": 17,
+   "sec": "17.6",
+   "type": "17-trans",
+   "src": "Zill 17.6 기본 공식 · 새 문제",
+   "q": "$e^z=1+i$ 를 만족하는 복소수 $z$ 를 모두 구하시오.",
+   "hint": "$e^z=w$ 의 해는 $z=\\ln|w|+i(\\operatorname{Arg}w+2n\\pi)$ 예요.",
+   "ans": "$z=\\dfrac12\\ln2+i\\left(\\dfrac\\pi4+2n\\pi\\right)\\ (n\\in\\mathbb Z)$",
+   "sol": [
+    "$|1+i|=\\sqrt2$, $\\ \\operatorname{Arg}(1+i)=\\frac\\pi4$",
+    "$z=\\ln\\sqrt2+i\\left(\\frac\\pi4+2n\\pi\\right)=\\frac12\\ln2+i\\left(\\frac\\pi4+2n\\pi\\right)$"
+   ]
+  },
+  {
+   "id": "F1-19",
+   "lv": 1,
+   "ch": 18,
+   "sec": "18.3",
+   "type": "18-path",
+   "src": "Zill 18.3 기본 공식 · 새 문제",
+   "q": "$C$ 가 $0$ 에서 $1+i$ 까지 가는 임의의 매끄러운 곡선일 때 $\\displaystyle\\int_C z^2\\,dz$ 를 구하시오.",
+   "hint": "$z^2$ 은 모든 점에서 해석적이라 역도함수 $\\frac{z^3}{3}$ 의 끝점 값 차로 구해요.",
+   "ans": "$\\dfrac{-2+2i}{3}$",
+   "sol": [
+    "$z^2$ 은 전해석함수 → 적분은 경로에 무관하고 $\\int_C z^2dz=\\left[\\frac{z^3}{3}\\right]_0^{1+i}$",
+    "$(1+i)^2=2i$, $(1+i)^3=2i(1+i)=-2+2i$ → $\\frac{-2+2i}{3}$"
+   ]
+  },
+  {
+   "id": "F1-20",
+   "lv": 1,
+   "ch": 18,
+   "sec": "18.3",
+   "type": "18-path",
+   "src": "Zill 18.3 기본 공식 · 새 문제",
+   "q": "$0$ 에서 $\\pi i$ 까지 가는 임의의 곡선 $C$ 에 대하여 $\\displaystyle\\int_C e^z\\,dz$ 를 구하시오.",
+   "hint": "$e^z$ 의 역도함수는 $e^z$ 예요.",
+   "ans": "$-2$",
+   "sol": [
+    "$e^z$ 는 전해석함수 → $\\int_C e^zdz=e^{\\pi i}-e^0$",
+    "$e^{\\pi i}=\\cos\\pi+i\\sin\\pi=-1$ → $-1-1=-2$"
+   ]
+  },
+  {
+   "id": "F1-21",
+   "lv": 1,
+   "ch": 18,
+   "sec": "18.1",
+   "type": "18-path",
+   "src": "Zill 18.1 기본 공식 · 새 문제",
+   "q": "$C$ 가 $0$ 에서 $1+i$ 까지의 선분일 때 $\\displaystyle\\int_C\\operatorname{Re}(z)\\,dz$ 를 구하시오.",
+   "hint": "$\\operatorname{Re}z$ 는 해석적이 아니라 역도함수를 쓸 수 없어요. $z(t)=(1+i)t\\ (0\\le t\\le1)$ 로 매개화해요.",
+   "ans": "$\\dfrac{1+i}{2}$",
+   "sol": [
+    "$z(t)=(1+i)t$, $\\ \\operatorname{Re}z=t$, $\\ dz=(1+i)\\,dt$",
+    "$\\int_C\\operatorname{Re}z\\,dz=\\int_0^1t(1+i)\\,dt=\\frac{1+i}{2}$"
+   ]
+  },
+  {
+   "id": "F1-22",
+   "lv": 1,
+   "ch": 18,
+   "sec": "18.4",
+   "type": "18-cif",
+   "src": "Zill 18.4 기본 공식 · 새 문제",
+   "q": "양의 방향 원 $|z|=1$ 에 대하여 $\\displaystyle\\oint_{|z|=1}\\frac{e^z}{z}\\,dz$ 를 구하시오.",
+   "hint": "$f(z)=e^z$, $z_0=0$ 인 코시 적분 공식 $\\oint\\frac{f(z)}{z-z_0}dz=2\\pi if(z_0)$.",
+   "ans": "$2\\pi i$",
+   "sol": [
+    "$z_0=0$ 은 원 안, $f(z)=e^z$ 는 해석적",
+    "$\\oint\\frac{e^z}{z}dz=2\\pi i\\,e^0=2\\pi i$"
+   ]
+  },
+  {
+   "id": "F1-23",
+   "lv": 1,
+   "ch": 18,
+   "sec": "18.4",
+   "type": "18-cif",
+   "src": "Zill 18.4 기본 공식 · 새 문제",
+   "q": "양의 방향 원 $|z|=3$ 에 대하여 $\\displaystyle\\oint_{|z|=3}\\frac{z+1}{z-2}\\,dz$ 를 구하시오.",
+   "hint": "$z_0=2$ 가 원 안에 있어요. $f(z)=z+1$ 로 두고 코시 적분 공식을 써요.",
+   "ans": "$6\\pi i$",
+   "sol": [
+    "$|2|\\lt 3$ 이므로 $z_0=2$ 는 원 안, $f(z)=z+1$",
+    "$\\oint\\frac{z+1}{z-2}dz=2\\pi if(2)=2\\pi i\\cdot3=6\\pi i$"
+   ]
+  },
+  {
+   "id": "F1-24",
+   "lv": 1,
+   "ch": 19,
+   "sec": "19.2",
+   "type": "19-laurent",
+   "src": "Zill 19.2 기본 공식 · 새 문제",
+   "q": "$f(z)=\\dfrac{1}{1-2z}$ 의 매클로린 급수와 수렴 반지름을 구하시오.",
+   "hint": "기하급수 $\\frac1{1-w}=\\sum_{k=0}^\\infty w^k\\ (|w|\\lt 1)$ 에 $w=2z$ 를 넣어요.",
+   "ans": "$\\sum_{k=0}^\\infty2^kz^k$, 수렴 반지름 $\\dfrac12$",
+   "sol": [
+    "$\\frac{1}{1-2z}=\\sum_{k=0}^\\infty(2z)^k=\\sum_{k=0}^\\infty2^kz^k$",
+    "$|2z|\\lt 1$ 일 때 수렴 → $|z|\\lt \\frac12$ (가장 가까운 특이점 $z=\\frac12$ 까지의 거리)"
+   ]
+  },
+  {
+   "id": "F1-25",
+   "lv": 1,
+   "ch": 19,
+   "sec": "19.3",
+   "type": "19-laurent",
+   "src": "Zill 19.3 기본 공식 · 새 문제",
+   "q": "$f(z)=\\dfrac{\\sin z}{z^3}$ 의 $0\\lt |z|$ 에서의 로랑 급수의 처음 세 항을 쓰고, $z=0$ 이 어떤 특이점인지 쓰시오.",
+   "hint": "$\\sin z=z-\\frac{z^3}{3!}+\\frac{z^5}{5!}-\\cdots$ 를 $z^3$ 으로 나눠요.",
+   "ans": "$\\dfrac{1}{z^2}-\\dfrac16+\\dfrac{z^2}{120}-\\cdots$, $\\ z=0$ 은 2차 극점",
+   "sol": [
+    "$\\frac{\\sin z}{z^3}=\\frac{1}{z^3}\\left(z-\\frac{z^3}{6}+\\frac{z^5}{120}-\\cdots\\right)=\\frac1{z^2}-\\frac16+\\frac{z^2}{120}-\\cdots$",
+    "주부의 가장 낮은 차수가 $z^{-2}$ 이므로 2차 극점이에요."
+   ]
+  },
+  {
+   "id": "F1-26",
+   "lv": 1,
+   "ch": 19,
+   "sec": "19.3",
+   "type": "19-laurent",
+   "src": "Zill 19.3 기본 공식 · 새 문제",
+   "q": "$f(z)=\\dfrac{1}{z(z-1)}$ 을 $0\\lt |z|\\lt 1$ 에서 로랑 급수로 전개하시오.",
+   "hint": "$\\frac{1}{z(z-1)}=-\\frac1z\\cdot\\frac{1}{1-z}$ 로 쓰고 $|z|\\lt 1$ 에서 기하급수로 펼쳐요.",
+   "ans": "$-\\dfrac1z-\\sum_{k=0}^\\infty z^k$",
+   "sol": [
+    "$\\frac{1}{z(z-1)}=-\\frac1z\\cdot\\frac1{1-z}=-\\frac1z\\sum_{k=0}^\\infty z^k$",
+    "$=-\\frac1z-1-z-z^2-\\cdots=-\\frac1z-\\sum_{k=0}^\\infty z^k$"
+   ]
+  },
+  {
+   "id": "F1-27",
+   "lv": 1,
+   "ch": 19,
+   "sec": "19.5",
+   "type": "19-res",
+   "src": "Zill 19.5 기본 공식 · 새 문제",
+   "q": "$f(z)=\\dfrac{1}{z^2+1}$ 의 $z=i$ 에서의 유수 $\\operatorname{Res}(f,i)$ 를 구하시오.",
+   "hint": "$z=i$ 는 1차 극점이에요. $\\operatorname{Res}(f,i)=\\lim_{z\\to i}(z-i)f(z)$.",
+   "ans": "$-\\dfrac{i}{2}$",
+   "sol": [
+    "$z^2+1=(z-i)(z+i)$ → $z=i$ 는 1차 극점",
+    "$\\operatorname{Res}(f,i)=\\frac{1}{i+i}=\\frac1{2i}=-\\frac i2$"
+   ]
+  },
+  {
+   "id": "F1-28",
+   "lv": 1,
+   "ch": 19,
+   "sec": "19.5",
+   "type": "19-res",
+   "src": "Zill 19.5 기본 공식 · 새 문제",
+   "q": "$f(z)=\\dfrac{e^z}{z^3}$ 의 $z=0$ 에서의 유수를 구하시오.",
+   "hint": "3차 극점이에요. $e^z=1+z+\\frac{z^2}{2!}+\\cdots$ 에서 $\\frac1z$ 의 계수를 찾거나 $\\frac1{2!}\\lim\\frac{d^2}{dz^2}[z^3f(z)]$.",
+   "ans": "$\\dfrac12$",
+   "sol": [
+    "$\\frac{e^z}{z^3}=\\frac1{z^3}+\\frac1{z^2}+\\frac{1}{2z}+\\frac16+\\cdots$",
+    "$\\frac1z$ 의 계수 $=\\frac12$ → $\\operatorname{Res}(f,0)=\\frac12$"
+   ]
+  },
+  {
+   "id": "F1-29",
+   "lv": 1,
+   "ch": 19,
+   "sec": "19.4",
+   "type": "19-res",
+   "src": "Zill 19.4–19.5 기본 공식 · 새 문제",
+   "q": "$f(z)=\\dfrac{z-1}{z^2(z+3)}$ 의 극점과 그 차수를 쓰고, $\\operatorname{Res}(f,-3)$ 을 구하시오.",
+   "hint": "분자 $z-1$ 은 $z=0,\\ -3$ 에서 $0$ 이 아니라 약분되는 인수가 없어요.",
+   "ans": "$z=0$: 2차 극점, $\\ z=-3$: 1차 극점, $\\ \\operatorname{Res}(f,-3)=-\\dfrac49$",
+   "sol": [
+    "분모 $z^2(z+3)$, 분자는 두 점에서 $0$ 이 아님 → $z=0$ 은 2차, $z=-3$ 은 1차 극점",
+    "$\\operatorname{Res}(f,-3)=\\lim_{z\\to-3}(z+3)f(z)=\\frac{-3-1}{(-3)^2}=-\\frac49$"
+   ]
+  },
+  {
+   "id": "F1-30",
+   "lv": 1,
+   "ch": 19,
+   "sec": "19.6",
+   "type": "19-indent",
+   "src": "Zill 19.6 기본 공식 · 새 문제",
+   "q": "유수 정리를 이용해 $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{dx}{x^2+4}$ 를 구하시오.",
+   "hint": "상반평면의 극점은 $z=2i$ 하나예요. $\\int=2\\pi i\\operatorname{Res}(f,2i)$.",
+   "ans": "$\\dfrac\\pi2$",
+   "sol": [
+    "$f(z)=\\frac{1}{(z-2i)(z+2i)}$, 상반평면 극점 $z=2i$",
+    "$\\operatorname{Res}(f,2i)=\\frac{1}{4i}$ → $\\int_{-\\infty}^\\infty\\frac{dx}{x^2+4}=2\\pi i\\cdot\\frac1{4i}=\\frac\\pi2$"
+   ]
+  },
+  {
    "id": "F2-01",
    "lv": 2,
    "ch": 12,

@@ -14,6 +14,8 @@ from sympy import (I, Matrix, Rational as R, sqrt, pi, E, exp, log, sin, cos, ta
 x, y, z, t, s, n, k = symbols('x y z t s n k')
 xr, yr = symbols('x y', real=True)
 al = symbols('alpha', real=True)
+nn = symbols('nn', integer=True, positive=True)   # 푸리에 계수의 n (양의 정수)
+A = symbols('A', positive=True)                   # 변환 변수 α (>0)
 
 CHAPTERS = {
     12: {"name": "직교함수와 푸리에 급수", "range": "12.1–12.3"},
@@ -116,6 +118,12 @@ def contour(f, c=0, r=1):
     c = mp.mpc(complex(c))
     g = lambda th: f(c + r * mp.expj(th)) * 1j * r * mp.expj(th)
     return complex(mp.quad(g, [0, mp.pi / 2, mp.pi, 3 * mp.pi / 2, 2 * mp.pi]))
+
+
+def seg(f, a, b):
+    """a 에서 b 까지 선분 위의 복소 선적분 (수치)."""
+    a, b = mp.mpc(complex(a)), mp.mpc(complex(b))
+    return complex(mp.quad(lambda u: f(a + (b - a) * u) * (b - a), [0, 1]))
 
 
 def polygon(f, verts):

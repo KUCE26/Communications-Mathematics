@@ -2,11 +2,12 @@
 assets/final-problems.js 와 assets/final-mock-problems.js 를 만든다.
 
 중간고사 tools/build.py 와 같은 규칙(문자열 처리·검사)이고, 중간고사 생성물은 건드리지 않아요.
-기말 문제는 아직 만드는 중이라 단계별 문제 수 검사는 하지 않고, 번호 누락 · id 중복 · 유형 키 · 단원/소단원만 확인해요.
+단계마다 30문제(PER_LEVEL)인지, 번호 누락 · id 중복 · 유형 키 · 단원/소단원을 확인해요.
 
 사용법 (저장소 루트에서):
     pip install sympy mpmath
     python3 tools/final/build_final.py      # 문제 은행 + 모의고사 검산 → assets/final-problems.js, assets/final-mock-problems.js
+    python3 tools/final/build_final.py --partial   # 작업 중: 문제 수가 아직 30이 아닌 단계는 개수 확인을 건너뜀
     python3 tools/make_playbook.py --final  # 그다음 → final/playbook.html, assets/final-playbook-map.js
 """
 import json
@@ -28,6 +29,8 @@ OUT = os.path.join(ROOT, "assets", "final-problems.js")
 MOCK_OUT = os.path.join(ROOT, "assets", "final-mock-problems.js")
 MIGRATE = os.path.join(ROOT, "assets", "final-migrate.js")
 BOOK_TITLE = "기초통신수학 II 기말고사 문제 은행"
+PARTIAL = "--partial" in sys.argv
+PER_LEVEL = 30   # 단계마다 문제 수
 
 
 # ── 문자열 처리: tools/build.py 의 fix_html · space_text · glue_math 와 같은 규칙 ──
@@ -115,6 +118,10 @@ def main():
         nums = sorted(num(p["id"]) for p in PROBLEMS if p["lv"] == lv)
         assert nums == list(range(1, len(nums) + 1)), f"{lv}단계 번호 누락 {nums}"
         assert nums, f"{lv}단계에 문제가 없어요"
+        if len(nums) != PER_LEVEL:
+            if not PARTIAL:
+                raise SystemExit(f"{lv}단계 문제 수 {len(nums)} (기대 {PER_LEVEL}) — 작업 중이면 --partial")
+            print(f"  (작업 중) {lv}단계 {len(nums)}문제 — 개수 확인 건너뜀")
     unused = [k for k in TYPES if not any(p["type"] == k for p in PROBLEMS)]
     if os.path.exists(MIGRATE):
         check_migrate_table()
@@ -151,6 +158,10 @@ def main():
         print(f"  check 생략 {pid}: {why}")
     if unused:
         print(f"  아직 문제가 없는 유형: {unused}")
+    for lv in (1, 2, 3, 4):
+        miss = [k for k in TYPES if not any(p["type"] == k and p["lv"] == lv for p in PROBLEMS)]
+        if miss:
+            print(f"  {lv}단계에 문제가 없는 유형: {miss}")
     build_mock(data)
 
 

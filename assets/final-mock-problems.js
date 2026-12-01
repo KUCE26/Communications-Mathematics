@@ -136,7 +136,13 @@ window.CM_MOCK = {
        "푸리에 적분·특이적분 계산"
       ]
      ],
-     "types": [],
+     "types": [
+      [
+       "15-fint",
+       "푸리에 적분 표현·특이적분 계산",
+       1
+      ]
+     ],
      "stem": "함수 $f(x) = \\begin{cases} 1, &amp; |x| \\lt  1 \\\\ 0, &amp; |x| > 1 \\end{cases}$를 푸리에 적분으로 나타내고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{\\sin\\alpha \\cos(\\alpha/2)}{\\alpha}\\,d\\alpha$의 값을 구하시오.",
      "parts": [],
      "answer": [
@@ -572,6 +578,11 @@ window.CM_MOCK = {
       ]
      ],
      "types": [
+      [
+       "15-fint",
+       "푸리에 적분 표현·특이적분 계산",
+       1
+      ],
       [
        "15-ftrans",
        "푸리에 변환·사인/코사인 변환 역산",
@@ -1013,6 +1024,11 @@ window.CM_MOCK = {
      ],
      "types": [
       [
+       "15-fint",
+       "푸리에 적분 표현·특이적분 계산",
+       1
+      ],
+      [
        "15-ftrans",
        "푸리에 변환·사인/코사인 변환 역산",
        4
@@ -1432,7 +1448,13 @@ window.CM_MOCK = {
        "푸리에 적분·특이적분 계산"
       ]
      ],
-     "types": [],
+     "types": [
+      [
+       "15-fint",
+       "푸리에 적분 표현·특이적분 계산",
+       1
+      ]
+     ],
      "stem": "$f(x) = \\begin{cases} 1 - x, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$의 푸리에 코사인 적분 표현을 구하고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{1 - \\cos\\alpha}{\\alpha^2}\\,d\\alpha$의 값을 구하시오.",
      "parts": [],
      "answer": [
@@ -1897,6 +1919,11 @@ window.CM_MOCK = {
       ]
      ],
      "types": [
+      [
+       "15-fint",
+       "푸리에 적분 표현·특이적분 계산",
+       1
+      ],
       [
        "15-ftrans",
        "푸리에 변환·사인/코사인 변환 역산",
