@@ -9,7 +9,7 @@
   if (!(level >= 1 && level <= 4)) level = 1;
   document.documentElement.setAttribute('data-level', level); // 단계별 색 (site.css)
   var meta = D.levels[String(level)];
-  var chapters = [12, 13, 14, 15, 16];
+  var chapters = D.chapterList || [12, 13, 14, 15, 16];   // 기말 데이터(final-problems.js)는 단원 목록을 따로 줘요
   var progress = CM.load();
   var esc = CM.escapeHtml;
 
@@ -25,7 +25,7 @@
   var filter = { ch: 'all', sec: 'all', status: 'all', type: (typeParam && D.types[typeParam]) ? typeParam : null };
 
   /* ── 머리말 ── */
-  document.title = meta.title + ' · 기초통신수학 II 문제 은행';
+  document.title = meta.title + ' · ' + (D.title || '기초통신수학 II 문제 은행');
   document.getElementById('lv-eyebrow').textContent = meta.eyebrow;
   document.getElementById('lv-title').textContent = meta.title;
   document.getElementById('lv-lead').textContent = meta.lead;
@@ -321,9 +321,9 @@
     : '<a href="mock.html">모의고사 풀기</a>');
   nav.innerHTML = parts.join('');
 
-  /* ── #p1-03, #p4-105 처럼 특정 문제로 들어온 경우 ── */
+  /* ── #p1-03, #p4-105 (기말 #pF2-04) 처럼 특정 문제로 들어온 경우 ── */
   function focusHash() {
-    var mt = /^#p(\d-\d{2,3})$/.exec(window.location.hash);
+    var mt = /^#p([A-Z]?\d-\d{2,3})$/.exec(window.location.hash);   // 기말 문제는 #pF1-03 처럼 F 가 붙어요
     if (!mt) return;
     var el = document.getElementById('p' + mt[1]);
     if (!el) return;
