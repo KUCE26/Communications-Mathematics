@@ -991,25 +991,25 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "함수 $f(z) = \\frac{\\sin z}{z^3 - \\pi z^2}$의 고립 특이점(분모가 <span class=\"nw\">$0$이</span> 되는 점)마다 특이점 유형(제거가능 특이점, <span class=\"nw\">$m$차</span> 극점 등)과 유수(Residue)를 구하시오.",
+     "stem": "함수 $f(z) = \\frac{\\sin z}{z^3 - \\pi z^2}$의 모든 고립 특이점을 찾고, 각각의 특이점 유형(제거가능 특이점, <span class=\"nw\">$m$차</span> 극점 등)과 유수(Residue)를 구하시오.",
      "parts": [
       [
        "a",
-       "$z = 0$ [5점]"
+       "모든 고립 특이점을 찾고, <span class=\"nw\">$z = 0$의</span> 유형과 유수 [5점]"
       ],
       [
        "b",
-       "$z = \\pi$ [5점]"
+       "나머지 특이점의 유형과 유수 [5점]"
       ]
      ],
      "answer": [
       [
        "a",
-       "1차 극점, $\\text{Res}(f,0) = -\\frac{1}{\\pi}$"
+       "고립 특이점 $z = 0,\\ \\pi$ · <span class=\"nw\">$z=0$은</span> 1차 극점, $\\text{Res}(f,0) = -\\frac{1}{\\pi}$"
       ],
       [
        "b",
-       "제거가능 특이점, $\\text{Res}(f,\\pi) = 0$"
+       "<span class=\"nw\">$z=\\pi$는</span> 제거가능 특이점, $\\text{Res}(f,\\pi) = 0$"
       ]
      ],
      "solution": [
@@ -1017,13 +1017,13 @@ window.CM_MOCK = {
        "a",
        [
         "분모 <span class=\"nw\">$z^2(z-\\pi) = 0$에서</span> 후보점은 <span class=\"nw\">$z = 0, \\pi$입니다.</span>",
-        "① <span class=\"nw\">$z = 0$:</span> 분자 <span class=\"nw\">$\\sin z$가</span> <span class=\"nw\">$1$차</span> 영점, 분모가 <span class=\"nw\">$2$차</span> 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\\text{Res}(f, 0) = \\lim_{z\\to 0}\\frac{\\sin z}{z(z-\\pi)} = -\\frac{1}{\\pi}\\text{.}$"
+        "<span class=\"nw\">$z = 0$:</span> 분자 <span class=\"nw\">$\\sin z$가</span> <span class=\"nw\">$1$차</span> 영점, 분모가 <span class=\"nw\">$2$차</span> 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\\text{Res}(f, 0) = \\lim_{z\\to 0}\\frac{\\sin z}{z(z-\\pi)} = -\\frac{1}{\\pi}\\text{.}$"
        ]
       ],
       [
        "b",
        [
-        "② <span class=\"nw\">$z = \\pi$:</span> $\\lim_{z\\to\\pi}\\frac{\\sin z}{z^2(z-\\pi)} = \\lim_{z\\to\\pi}\\frac{\\cos z}{3z^2 - 2\\pi z} = -\\frac{1}{\\pi^2}$(유한)이므로 <b>제거가능 특이점(removable singularity)</b>이며 유수는 <span class=\"nw\">$0$입니다.</span>"
+        "<span class=\"nw\">$z = \\pi$:</span> $\\lim_{z\\to\\pi}\\frac{\\sin z}{z^2(z-\\pi)} = \\lim_{z\\to\\pi}\\frac{\\cos z}{3z^2 - 2\\pi z} = -\\frac{1}{\\pi^2}$(유한)이므로 <b>제거가능 특이점(removable singularity)</b>이며 유수는 <span class=\"nw\">$0$입니다.</span>"
        ]
       ]
      ]

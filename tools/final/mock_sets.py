@@ -340,14 +340,14 @@ def _c():
     assert limit(f, z, pi) == -1/pi**2 and residue(f, z, pi) == 0        # z = π 는 제거가능
 Q(SB, id="q8", no="8", type=r"고립 특이점 분류 · 영점-극점 상쇄", ref="19.3–4", mins=8, topics=[12, 13],
   types=['19-res'],
-  stem=r"함수 $f(z) = \frac{\sin z}{z^3 - \pi z^2}$의 고립 특이점(분모가 $0$이 되는 점)마다 특이점 유형(제거가능 특이점, $m$차 극점 등)과 유수(Residue)를 구하시오.",
-  parts=[("a", r"$z = 0$ [5점]"),
-         ("b", r"$z = \pi$ [5점]")],
-  answer=[("a", r"1차 극점, $\text{Res}(f,0) = -\frac{1}{\pi}$"),
-          ("b", r"제거가능 특이점, $\text{Res}(f,\pi) = 0$")],
+  stem=r"함수 $f(z) = \frac{\sin z}{z^3 - \pi z^2}$의 모든 고립 특이점을 찾고, 각각의 특이점 유형(제거가능 특이점, $m$차 극점 등)과 유수(Residue)를 구하시오.",
+  parts=[("a", r"모든 고립 특이점을 찾고, $z = 0$의 유형과 유수 [5점]"),
+         ("b", r"나머지 특이점의 유형과 유수 [5점]")],
+  answer=[("a", r"고립 특이점 $z = 0,\ \pi$ · $z=0$은 1차 극점, $\text{Res}(f,0) = -\frac{1}{\pi}$"),
+          ("b", r"$z=\pi$는 제거가능 특이점, $\text{Res}(f,\pi) = 0$")],
   solution=[("a", [r"분모 $z^2(z-\pi) = 0$에서 후보점은 $z = 0, \pi$입니다.",
-                   r"① $z = 0$: 분자 $\sin z$가 $1$차 영점, 분모가 $2$차 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\text{Res}(f, 0) = \lim_{z\to 0}\frac{\sin z}{z(z-\pi)} = -\frac{1}{\pi}$."]),
-            ("b", [r"② $z = \pi$: $\lim_{z\to\pi}\frac{\sin z}{z^2(z-\pi)} = \lim_{z\to\pi}\frac{\cos z}{3z^2 - 2\pi z} = -\frac{1}{\pi^2}$(유한)이므로 <b>제거가능 특이점(removable singularity)</b>이며 유수는 $0$입니다."])],
+                   r"$z = 0$: 분자 $\sin z$가 $1$차 영점, 분모가 $2$차 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\text{Res}(f, 0) = \lim_{z\to 0}\frac{\sin z}{z(z-\pi)} = -\frac{1}{\pi}$."]),
+            ("b", [r"$z = \pi$: $\lim_{z\to\pi}\frac{\sin z}{z^2(z-\pi)} = \lim_{z\to\pi}\frac{\cos z}{3z^2 - 2\pi z} = -\frac{1}{\pi^2}$(유한)이므로 <b>제거가능 특이점(removable singularity)</b>이며 유수는 $0$입니다."])],
   check=_c)
 
 
