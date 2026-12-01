@@ -95,7 +95,7 @@ window.CM_MOCK = {
       [
        "12-fs",
        "푸리에 급수 전개 (대칭성 활용)",
-       3
+       4
       ],
       [
        "12-half",
@@ -140,7 +140,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       3
+       4
       ]
      ],
      "stem": "함수 $f(x) = \\begin{cases} 1, &amp; |x| \\lt  1 \\\\ 0, &amp; |x| > 1 \\end{cases}$를 푸리에 적분으로 나타내고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{\\sin\\alpha \\cos(\\alpha/2)}{\\alpha}\\,d\\alpha$의 값을 구하시오.",
@@ -216,7 +216,7 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       3
+       4
       ]
      ],
      "stem": "복소수 <span class=\"nw\">$z = -8i$의</span> 세제곱근을 모두 구하여 직교형식(<span class=\"nw\">$a + bi$)으로</span> 나타내시오.",
@@ -260,12 +260,12 @@ window.CM_MOCK = {
       [
        "17-cr",
        "코시-리만 방정식·해석성 판별",
-       3
+       4
       ],
       [
        "17-harmonic",
        "조화함수·조화켤레함수",
-       3
+       4
       ]
      ],
      "stem": "실함수 $u(x,y) = x^3 - 3xy^2 + 2y$가 조화함수(harmonic function)임을 보이고, <span class=\"nw\">$v(0,0) = 1$을</span> 만족하는 조화켤레함수 <span class=\"nw\">$v(x,y)$를</span> 구하시오.",
@@ -304,7 +304,7 @@ window.CM_MOCK = {
       [
        "17-trans",
        "복소 지수·삼각방정식",
-       3
+       4
       ]
      ],
      "stem": "(a) 복소 방정식 $e^{2z} = -1 + \\sqrt{3}i$의 모든 해 <span class=\"nw\">$z$를</span> 구하시오.<br>(b) 주분지 로그 <span class=\"nw\">$\\text{Ln}(-e^2)$의</span> 값을 구하시오.",
@@ -345,7 +345,7 @@ window.CM_MOCK = {
       [
        "18-path",
        "경로 무관성·역도함수 적분",
-       3
+       4
       ],
       [
        "18-cif",
@@ -393,7 +393,7 @@ window.CM_MOCK = {
       [
        "19-laurent",
        "환형 영역별 로랑 급수 전개",
-       3
+       4
       ],
       [
        "19-res",
@@ -533,7 +533,7 @@ window.CM_MOCK = {
       [
        "12-fs",
        "푸리에 급수 전개 (대칭성 활용)",
-       3
+       4
       ],
       [
        "12-half",
@@ -581,7 +581,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       3
+       4
       ],
       [
        "15-ftrans",
@@ -663,12 +663,12 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       3
+       4
       ],
       [
        "17-trans",
        "복소 지수·삼각방정식",
-       3
+       4
       ]
      ],
      "stem": "복소 거듭제곱 <span class=\"nw\">$(-1 + i)^i$의</span> 주값(principal value)을 $a + bi$ 형태로 나타내시오.",
@@ -710,12 +710,12 @@ window.CM_MOCK = {
       [
        "17-cr",
        "코시-리만 방정식·해석성 판별",
-       3
+       4
       ],
       [
        "17-harmonic",
        "조화함수·조화켤레함수",
-       3
+       4
       ]
      ],
      "stem": "복소함수 $f(z) = z\\,\\text{Re}(z)$가 미분가능한 점의 집합과 해석적인 점의 집합을 각각 구하고 그 이유를 서술하시오.",
@@ -753,7 +753,7 @@ window.CM_MOCK = {
       [
        "17-trans",
        "복소 지수·삼각방정식",
-       3
+       4
       ]
      ],
      "stem": "복소 방정식 <span class=\"nw\">$\\sin z = 2$를</span> 만족하는 모든 복소수 <span class=\"nw\">$z$를</span> 구하시오.",
@@ -796,7 +796,7 @@ window.CM_MOCK = {
       [
        "18-path",
        "경로 무관성·역도함수 적분",
-       3
+       4
       ],
       [
        "18-cif",
@@ -882,7 +882,7 @@ window.CM_MOCK = {
       [
        "19-laurent",
        "환형 영역별 로랑 급수 전개",
-       3
+       4
       ]
      ],
      "stem": "함수 $f(z) = \\frac{1}{z(z-1)(z-2)}$을 환형 영역 <span class=\"nw\">$1 \\lt  |z| \\lt  2$에서</span> 로랑 급수로 전개하시오.",
@@ -979,7 +979,7 @@ window.CM_MOCK = {
       [
        "12-fs",
        "푸리에 급수 전개 (대칭성 활용)",
-       3
+       4
       ],
       [
        "12-half",
@@ -1026,7 +1026,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       3
+       4
       ],
       [
        "15-ftrans",
@@ -1109,12 +1109,12 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       3
+       4
       ],
       [
        "17-harmonic",
        "조화함수·조화켤레함수",
-       3
+       4
       ]
      ],
      "stem": "우반평면 <span class=\"nw\">$x > 0$에서</span> 정의된 조화함수 $u(x,y) = \\ln(x^2 + y^2)$의 조화켤레함수 <span class=\"nw\">$v(x,y)$를</span> 구하고, <span class=\"nw\">$f(z) = u + iv$를</span> 주분지 로그 <span class=\"nw\">$\\text{Ln}\\,z$를</span> 써서 나타내시오.",
@@ -1152,7 +1152,7 @@ window.CM_MOCK = {
       [
        "17-trans",
        "복소 지수·삼각방정식",
-       3
+       4
       ]
      ],
      "stem": "복소 방정식 $\\cosh z = \\frac{1}{2}$의 모든 해 <span class=\"nw\">$z$를</span> 구하시오.",
@@ -1193,7 +1193,7 @@ window.CM_MOCK = {
       [
        "17-cr",
        "코시-리만 방정식·해석성 판별",
-       3
+       4
       ],
       [
        "18-cif",
@@ -1236,7 +1236,7 @@ window.CM_MOCK = {
       [
        "18-path",
        "경로 무관성·역도함수 적분",
-       3
+       4
       ]
      ],
      "stem": "반원 경로 $C: z(t) = 2e^{it}$ (<span class=\"nw\">$0 \\le t \\le \\pi$)에</span> 대하여 $\\displaystyle\\int_C \\bar{z}\\,dz$를 계산하고, 왜 복소 선적분의 기본정리(역도함수 대입)를 사용할 수 없는지 서술하시오.",
@@ -1273,7 +1273,7 @@ window.CM_MOCK = {
       [
        "19-laurent",
        "환형 영역별 로랑 급수 전개",
-       3
+       4
       ]
      ],
      "stem": "함수 $f(z) = \\frac{1}{(z-1)^2}$을 중심이 <span class=\"nw\">$z_0 = 2$인</span> 영역 <span class=\"nw\">$|z - 2| > 1$에서</span> 로랑 급수로 전개하시오.",
@@ -1409,7 +1409,7 @@ window.CM_MOCK = {
       [
        "12-fs",
        "푸리에 급수 전개 (대칭성 활용)",
-       3
+       4
       ],
       [
        "12-half",
@@ -1452,7 +1452,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       3
+       4
       ]
      ],
      "stem": "$f(x) = \\begin{cases} 1 - x, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$의 푸리에 코사인 적분 표현을 구하고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{1 - \\cos\\alpha}{\\alpha^2}\\,d\\alpha$의 값을 구하시오.",
@@ -1526,7 +1526,7 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       3
+       4
       ]
      ],
      "stem": "복소수 <span class=\"nw\">$z = -4$의</span> 네제곱근을 모두 구하여 직교형식으로 나타내시오.",
@@ -1567,12 +1567,12 @@ window.CM_MOCK = {
       [
        "17-cr",
        "코시-리만 방정식·해석성 판별",
-       3
+       4
       ],
       [
        "17-harmonic",
        "조화함수·조화켤레함수",
-       3
+       4
       ]
      ],
      "stem": "함수 <span class=\"nw\">$f(z) = |z|^2$가</span> 미분가능한 점을 모두 찾고, 이 함수가 복소평면의 어느 영역에서도 해석적이지 않음을 코시-리만 방정식을 이용해 증명하시오.",
@@ -1610,7 +1610,7 @@ window.CM_MOCK = {
       [
        "17-trans",
        "복소 지수·삼각방정식",
-       3
+       4
       ]
      ],
      "stem": "복소 방정식 <span class=\"nw\">$\\tan z = i$를</span> 만족하는 복소수 <span class=\"nw\">$z$가</span> 존재하지 않음을 대수적으로 증명하시오.",
@@ -1652,7 +1652,7 @@ window.CM_MOCK = {
       [
        "18-path",
        "경로 무관성·역도함수 적분",
-       3
+       4
       ],
       [
        "18-cif",
@@ -1698,7 +1698,7 @@ window.CM_MOCK = {
       [
        "19-laurent",
        "환형 영역별 로랑 급수 전개",
-       3
+       4
       ]
      ],
      "stem": "함수 $f(z) = \\frac{z}{(z+1)(z+2)}$를 환형 영역 <span class=\"nw\">$1 \\lt  |z| \\lt  2$에서</span> 로랑 급수로 전개하시오.",
@@ -1837,7 +1837,7 @@ window.CM_MOCK = {
       [
        "12-fs",
        "푸리에 급수 전개 (대칭성 활용)",
-       3
+       4
       ],
       [
        "12-half",
@@ -1922,7 +1922,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       3
+       4
       ],
       [
        "15-ftrans",
@@ -1968,12 +1968,12 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       3
+       4
       ],
       [
        "17-trans",
        "복소 지수·삼각방정식",
-       3
+       4
       ]
      ],
      "stem": "복소 거듭제곱 <span class=\"nw\">$(1 - i)^{1 + i}$의</span> 모든 값을 구하고, 그중 주값(principal value)을 구하시오.",
@@ -2015,12 +2015,12 @@ window.CM_MOCK = {
       [
        "17-cr",
        "코시-리만 방정식·해석성 판별",
-       3
+       4
       ],
       [
        "17-harmonic",
        "조화함수·조화켤레함수",
-       3
+       4
       ]
      ],
      "stem": "조화함수 $u(x,y) = \\sinh x \\cos y$와 조건 <span class=\"nw\">$f(0) = i$를</span> 만족하는 전해석함수 $f(z) = u(x,y) + iv(x,y)$를 구하시오.",
@@ -2063,7 +2063,7 @@ window.CM_MOCK = {
       [
        "18-path",
        "경로 무관성·역도함수 적분",
-       3
+       4
       ],
       [
        "18-cif",
@@ -2149,7 +2149,7 @@ window.CM_MOCK = {
       [
        "19-laurent",
        "환형 영역별 로랑 급수 전개",
-       3
+       4
       ]
      ],
      "stem": "함수 $f(z) = \\frac{z + 3}{z(z^2 - z - 2)}$을 환형 영역 <span class=\"nw\">$1 \\lt  |z| \\lt  2$에서</span> 로랑 급수로 전개하시오.",

@@ -1605,6 +1605,350 @@ window.CM_DATA = {
     "$= -\\frac{\\pi i}{2}(1+i)e^{-1}(\\cos 1 + i\\sin 1) + \\frac{\\pi i}{2}$.",
     "양변의 허수부($\\text{Im}$)를 취하면: $\\mathbf{\\frac{\\pi}{2}\\big\\{1 + e^{-1}(\\sin 1 - \\cos 1)\\big\\}}$."
    ]
+  },
+  {
+   "id": "F4-09",
+   "lv": 4,
+   "ch": 12,
+   "sec": "12.1",
+   "type": "12-ortho",
+   "src": "Zill 12.1 심화 · 새 문제",
+   "q": "$\\left\\{1,\\ x-\\tfrac12,\\ x^2+ax+b\\right\\}$ 가 구간 $[0,1]$ 에서 직교집합이 되도록 상수 $a,\\ b$ 를 정하고, 세 번째 함수의 노름을 구하시오.",
+   "hint": "$(1,\\ x^2+ax+b)=0$ 과 $(x-\\frac12,\\ x^2+ax+b)=0$ 두 식을 연립해요. 앞의 두 함수는 이미 직교해요.",
+   "ans": "$a=-1,\\ b=\\dfrac16$, $\\ \\left\\|x^2-x+\\dfrac16\\right\\|=\\dfrac{\\sqrt5}{30}$",
+   "sol": [
+    "$\\int_0^1(x^2+ax+b)dx=\\frac13+\\frac a2+b=0$",
+    "$\\int_0^1\\left(x-\\frac12\\right)(x^2+ax+b)dx=\\frac1{12}+\\frac a{12}=0$ → $a=-1$, $b=\\frac16$",
+    "$\\int_0^1\\left(x^2-x+\\frac16\\right)^2dx=\\frac1{180}$ → 노름 $\\frac{1}{6\\sqrt5}=\\frac{\\sqrt5}{30}$"
+   ]
+  },
+  {
+   "id": "F4-10",
+   "lv": 4,
+   "ch": 12,
+   "sec": "12.2",
+   "type": "12-fs",
+   "src": "Zill 12.2 심화 (파세발 항등식) · 새 문제",
+   "q": "$f(x)=x\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수 $x\\sim2\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n}\\sin nx$ 에 파세발 항등식 $\\dfrac1\\pi\\displaystyle\\int_{-\\pi}^{\\pi}f(x)^2dx=\\frac{a_0^2}{2}+\\sum_{n=1}^\\infty\\left(a_n^2+b_n^2\\right)$ 을 적용해 $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}$ 을 구하시오.",
+   "hint": "$a_0=a_n=0$, $b_n^2=\\frac4{n^2}$ 이에요. 왼쪽은 $\\frac1\\pi\\int_{-\\pi}^\\pi x^2dx$.",
+   "ans": "$\\dfrac{\\pi^2}6$",
+   "sol": [
+    "왼쪽: $\\frac1\\pi\\int_{-\\pi}^\\pi x^2dx=\\frac{2\\pi^2}3$",
+    "오른쪽: $\\sum b_n^2=\\sum\\frac4{n^2}$ → $\\frac{2\\pi^2}3=4\\sum\\frac1{n^2}$ → $\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}6$"
+   ]
+  },
+  {
+   "id": "F4-11",
+   "lv": 4,
+   "ch": 12,
+   "sec": "12.2",
+   "type": "12-fs",
+   "src": "Zill 12.2 심화 · 새 문제",
+   "q": "$f(x)=|\\sin x|\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수를 구하고, $x=\\frac\\pi2$ 를 대입해 $\\displaystyle\\sum_{k=1}^\\infty\\frac{(-1)^{k+1}}{4k^2-1}$ 을 구하시오.",
+   "hint": "우함수라 $b_n=0$, $a_n=\\frac2\\pi\\int_0^\\pi\\sin x\\cos nx\\,dx$ (곱을 합으로, $n=1$ 은 따로). 홀수 $n$ 의 계수는 $0$ 이에요.",
+   "ans": "$|\\sin x|\\sim\\dfrac2\\pi-\\dfrac4\\pi\\sum_{k=1}^\\infty\\dfrac{\\cos2kx}{4k^2-1}$, $\\ \\sum\\dfrac{(-1)^{k+1}}{4k^2-1}=\\dfrac{\\pi-2}{4}$",
+   "sol": [
+    "$a_0=\\frac2\\pi\\int_0^\\pi\\sin x\\,dx=\\frac4\\pi$ → 상수항 $\\frac2\\pi$, $\\ a_1=0$",
+    "$n\\ge2$: $a_n=-\\frac{2(1+(-1)^n)}{\\pi(n^2-1)}$ → $a_{2k}=-\\frac{4}{\\pi(4k^2-1)}$",
+    "$x=\\frac\\pi2$: $1=\\frac2\\pi-\\frac4\\pi\\sum\\frac{(-1)^k}{4k^2-1}$ → $\\sum\\frac{(-1)^{k+1}}{4k^2-1}=\\frac\\pi4\\left(1-\\frac2\\pi\\right)=\\frac{\\pi-2}4$"
+   ]
+  },
+  {
+   "id": "F4-12",
+   "lv": 4,
+   "ch": 12,
+   "sec": "12.3",
+   "type": "12-half",
+   "src": "Zill 12.3 심화 (반구간 전개 + 파세발 항등식) · 새 문제",
+   "q": "$f(x)=x\\ (0\\lt x\\lt 1)$ 의 푸리에 코사인 급수를 구하고, 파세발 항등식 $\\dfrac2L\\displaystyle\\int_0^Lf(x)^2dx=\\frac{a_0^2}2+\\sum_{n=1}^\\infty a_n^2$ 을 이용해 $\\displaystyle\\sum_{k=1}^\\infty\\frac{1}{(2k-1)^4}$ 을 구하시오.",
+   "hint": "$L=1$: $a_0=2\\int_0^1x\\,dx$, $a_n=2\\int_0^1x\\cos n\\pi x\\,dx$ — 짝수 $n$ 은 $0$, 홀수 $n$ 은 $-\\frac{4}{n^2\\pi^2}$.",
+   "ans": "$x\\sim\\dfrac12-\\dfrac4{\\pi^2}\\sum_{k=1}^\\infty\\dfrac{\\cos(2k-1)\\pi x}{(2k-1)^2}$, $\\ \\sum\\dfrac1{(2k-1)^4}=\\dfrac{\\pi^4}{96}$",
+   "sol": [
+    "$a_0=1$, $\\ a_n=\\frac{2((-1)^n-1)}{n^2\\pi^2}$ → 홀수 $n$ 만 $-\\frac4{n^2\\pi^2}$",
+    "파세발: $2\\int_0^1x^2dx=\\frac23=\\frac12+\\sum_{n\\ \\text{홀수}}\\frac{16}{n^4\\pi^4}$",
+    "$\\frac16=\\frac{16}{\\pi^4}\\sum_{k=1}^\\infty\\frac1{(2k-1)^4}$ → $\\sum\\frac1{(2k-1)^4}=\\frac{\\pi^4}{96}$"
+   ]
+  },
+  {
+   "id": "F4-13",
+   "lv": 4,
+   "ch": 12,
+   "sec": "12.2",
+   "type": "12-fs",
+   "src": "Zill 12.2 심화 · 새 문제",
+   "q": "$f(x)=e^x\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수의 코사인 계수 $a_n$ 을 구하고, 급수가 $x=\\pi$ 에서 수렴하는 값을 이용해 $\\displaystyle\\sum_{n=1}^\\infty\\frac{1}{n^2+1}$ 을 구하시오.",
+   "hint": "$\\int e^x\\cos nx\\,dx$ 는 부분적분을 두 번 하면 원래 적분이 다시 나와요. $x=\\pi$ 는 불연속점이라 $\\frac{e^\\pi+e^{-\\pi}}2=\\cosh\\pi$ 로 수렴하고, 사인 항은 $0$ 이에요.",
+   "ans": "$a_n=\\dfrac{2(-1)^n\\sinh\\pi}{\\pi(n^2+1)}$, $\\ \\sum\\dfrac1{n^2+1}=\\dfrac{\\pi\\coth\\pi-1}{2}$",
+   "sol": [
+    "$a_0=\\frac1\\pi\\int_{-\\pi}^\\pi e^xdx=\\frac{2\\sinh\\pi}\\pi$ → 상수항 $\\frac{\\sinh\\pi}\\pi$, $\\ a_n=\\frac{2(-1)^n\\sinh\\pi}{\\pi(n^2+1)}$",
+    "$x=\\pi$: $\\cosh\\pi=\\frac{\\sinh\\pi}\\pi+\\sum\\frac{2(-1)^n\\sinh\\pi}{\\pi(n^2+1)}(-1)^n=\\frac{\\sinh\\pi}{\\pi}\\left(1+2\\sum\\frac1{n^2+1}\\right)$",
+    "$\\sum_{n=1}^\\infty\\frac1{n^2+1}=\\frac12\\left(\\frac{\\pi\\cosh\\pi}{\\sinh\\pi}-1\\right)=\\frac{\\pi\\coth\\pi-1}2$"
+   ]
+  },
+  {
+   "id": "F4-14",
+   "lv": 4,
+   "ch": 15,
+   "sec": "15.3",
+   "type": "15-fint",
+   "src": "Zill 15.3 심화 · 새 문제",
+   "q": "$f(x)=\\begin{cases}1,&amp;|x|\\lt 1\\\\0,&amp;|x|>1\\end{cases}$ 의 푸리에 적분 표현을 이용해 (a) $\\displaystyle\\int_0^\\infty\\frac{\\sin\\alpha}{\\alpha}\\,d\\alpha$ 와 (b) $\\displaystyle\\int_0^\\infty\\frac{\\sin\\alpha\\cos\\alpha}{\\alpha}\\,d\\alpha$ 를 구하시오.",
+   "hint": "$f(x)=\\frac2\\pi\\int_0^\\infty\\frac{\\sin\\alpha\\cos\\alpha x}{\\alpha}d\\alpha$. (a) 는 연속점 $x=0$, (b) 는 불연속점 $x=1$ 에서의 값을 써요.",
+   "ans": "(a) $\\dfrac\\pi2$ $\\quad$ (b) $\\dfrac\\pi4$",
+   "sol": [
+    "$A(\\alpha)=\\int_{-1}^1\\cos\\alpha x\\,dx=\\frac{2\\sin\\alpha}\\alpha$ → $f(x)=\\frac2\\pi\\int_0^\\infty\\frac{\\sin\\alpha\\cos\\alpha x}{\\alpha}d\\alpha$",
+    "(a) $x=0$: $1=\\frac2\\pi\\int_0^\\infty\\frac{\\sin\\alpha}\\alpha d\\alpha$ → $\\frac\\pi2$",
+    "(b) $x=1$: 평균 $\\frac12=\\frac2\\pi\\int_0^\\infty\\frac{\\sin\\alpha\\cos\\alpha}\\alpha d\\alpha$ → $\\frac\\pi4$"
+   ]
+  },
+  {
+   "id": "F4-15",
+   "lv": 4,
+   "ch": 15,
+   "sec": "15.3",
+   "type": "15-fint",
+   "src": "Zill 15.3 심화 · 새 문제",
+   "q": "$f(x)=\\begin{cases}\\cos x,&amp;|x|\\lt \\frac\\pi2\\\\0,&amp;|x|>\\frac\\pi2\\end{cases}$ 의 푸리에 적분 표현을 구하고, 이를 이용해 $\\displaystyle\\int_0^\\infty\\frac{\\cos(\\alpha\\pi/2)}{1-\\alpha^2}\\,d\\alpha$ 를 구하시오.",
+   "hint": "우함수라 $A(\\alpha)=2\\int_0^{\\pi/2}\\cos x\\cos\\alpha x\\,dx$, 곱을 합으로 바꿔요. $f$ 는 $x=0$ 에서 연속이고 $f(0)=1$.",
+   "ans": "$f(x)=\\dfrac2\\pi\\displaystyle\\int_0^\\infty\\frac{\\cos(\\alpha\\pi/2)}{1-\\alpha^2}\\cos\\alpha x\\,d\\alpha$, $\\ $ 적분값 $\\dfrac\\pi2$",
+   "sol": [
+    "$A(\\alpha)=\\int_0^{\\pi/2}[\\cos(1-\\alpha)x+\\cos(1+\\alpha)x]dx=\\frac{\\cos(\\alpha\\pi/2)}{1-\\alpha}+\\frac{\\cos(\\alpha\\pi/2)}{1+\\alpha}=\\frac{2\\cos(\\alpha\\pi/2)}{1-\\alpha^2}$",
+    "$f(x)=\\frac1\\pi\\int_0^\\infty A(\\alpha)\\cos\\alpha x\\,d\\alpha$ ($\\alpha=1$ 은 제거가능한 점)",
+    "$x=0$: $1=\\frac2\\pi\\int_0^\\infty\\frac{\\cos(\\alpha\\pi/2)}{1-\\alpha^2}d\\alpha$ → $\\frac\\pi2$"
+   ]
+  },
+  {
+   "id": "F4-16",
+   "lv": 4,
+   "ch": 15,
+   "sec": "15.4",
+   "type": "15-ftrans",
+   "src": "Zill 15.4 심화 · 새 문제",
+   "q": "교재 정의 $\\mathcal F\\{f\\}=\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx$ 와 $\\mathcal F\\{e^{-x^2}\\}=\\sqrt\\pi\\,e^{-\\alpha^2/4}$ 를 이용해 $\\mathcal F\\left\\{e^{-(x-1)^2}\\right\\}$ 를 구하시오.",
+   "hint": "$u=x-1$ 로 치환하면 $e^{i\\alpha x}=e^{i\\alpha}e^{i\\alpha u}$ — 평행이동 성질 $\\mathcal F\\{f(x-a)\\}=e^{i\\alpha a}F(\\alpha)$.",
+   "ans": "$\\sqrt\\pi\\,e^{i\\alpha-\\alpha^2/4}$",
+   "sol": [
+    "$\\int_{-\\infty}^\\infty e^{-(x-1)^2}e^{i\\alpha x}dx\\overset{u=x-1}{=}e^{i\\alpha}\\int_{-\\infty}^\\infty e^{-u^2}e^{i\\alpha u}du$",
+    "$=e^{i\\alpha}\\sqrt\\pi\\,e^{-\\alpha^2/4}=\\sqrt\\pi\\,e^{i\\alpha-\\alpha^2/4}$"
+   ]
+  },
+  {
+   "id": "F4-17",
+   "lv": 4,
+   "ch": 17,
+   "sec": "17.2",
+   "type": "17-roots",
+   "src": "Zill 17.2 심화 · 새 문제",
+   "q": "$\\omega=\\cos\\frac{2\\pi}5+i\\sin\\frac{2\\pi}5$ 일 때 (a) $1+\\omega+\\omega^2+\\omega^3+\\omega^4$ 과 (b) $(1-\\omega)(1-\\omega^2)(1-\\omega^3)(1-\\omega^4)$ 을 구하시오.",
+   "hint": "$1,\\omega,\\dots,\\omega^4$ 는 $z^5=1$ 의 다섯 근이에요. $z^5-1=(z-1)(z^4+z^3+z^2+z+1)$ 을 이용해요.",
+   "ans": "(a) $0$ $\\quad$ (b) $5$",
+   "sol": [
+    "(a) $\\omega^5=1,\\ \\omega\\ne1$ → $(\\omega-1)(1+\\omega+\\cdots+\\omega^4)=\\omega^5-1=0$ → $0$",
+    "(b) $\\omega,\\dots,\\omega^4$ 는 $z^4+z^3+z^2+z+1=0$ 의 네 근 → $z^4+z^3+z^2+z+1=\\prod_{k=1}^4(z-\\omega^k)$",
+    "$z=1$ 대입: $\\prod_{k=1}^4(1-\\omega^k)=5$"
+   ]
+  },
+  {
+   "id": "F4-18",
+   "lv": 4,
+   "ch": 17,
+   "sec": "17.5",
+   "type": "17-cr",
+   "src": "Zill 17.5 심화 · 새 문제",
+   "q": "$f(z)=(x^2+axy+by^2)+i(cx^2+dxy+y^2)$ 이 모든 점에서 해석적이 되도록 실수 $a,b,c,d$ 를 정하고, $f(z)$ 와 $f'(z)$ 를 $z$ 의 식으로 나타내시오.",
+   "hint": "$u_x=v_y$, $u_y=-v_x$ 가 모든 $(x,y)$ 에서 성립하려면 $x$ 의 계수와 $y$ 의 계수가 각각 같아야 해요.",
+   "ans": "$a=2,\\ b=-1,\\ c=-1,\\ d=2$, $\\ f(z)=(1-i)z^2$, $\\ f'(z)=2(1-i)z$",
+   "sol": [
+    "$u_x=2x+ay=v_y=dx+2y$ → $d=2,\\ a=2$",
+    "$u_y=ax+2by=-v_x=-2cx-dy$ → $a=-2c,\\ 2b=-d$ → $c=-1,\\ b=-1$",
+    "$f=(x^2+2xy-y^2)+i(-x^2+2xy+y^2)=(1-i)(x+iy)^2=(1-i)z^2$, $\\ f'(z)=2(1-i)z$"
+   ]
+  },
+  {
+   "id": "F4-19",
+   "lv": 4,
+   "ch": 17,
+   "sec": "17.5",
+   "type": "17-harmonic",
+   "src": "Zill 17.5 심화 · 새 문제",
+   "q": "$u(x,y)=e^{kx}\\cos2y$ 가 조화함수가 되는 실수 $k$ 를 모두 구하고, $k=2$ 일 때 $f(0)=1$ 인 해석함수 $f=u+iv$ 를 $z$ 의 식으로 나타내시오.",
+   "hint": "$u_{xx}+u_{yy}=(k^2-4)e^{kx}\\cos2y$. $k=2$ 이면 $v_y=u_x$ 를 적분해 $v$ 를 구해요.",
+   "ans": "$k=\\pm2$, $\\ f(z)=e^{2z}$",
+   "sol": [
+    "$u_{xx}+u_{yy}=(k^2-4)e^{kx}\\cos2y=0$ → $k=\\pm2$",
+    "$k=2$: $v=\\int2e^{2x}\\cos2y\\,dy=e^{2x}\\sin2y+h(x)$, $\\ v_x=2e^{2x}\\sin2y+h'=-u_y=2e^{2x}\\sin2y$ → $h$ 상수",
+    "$f=e^{2x}(\\cos2y+i\\sin2y)+ih=e^{2z}+ih$, $\\ f(0)=1$ → $h=0$, $f(z)=e^{2z}$"
+   ]
+  },
+  {
+   "id": "F4-20",
+   "lv": 4,
+   "ch": 17,
+   "sec": "17.5",
+   "type": "17-cr",
+   "src": "Zill 17.5 심화 (극좌표 코시-리만 방정식) · 새 문제",
+   "q": "$r>0,\\ -\\pi\\lt \\theta\\lt \\pi$ 에서 $f(z)=\\ln r+i\\theta$ 가 극좌표 코시-리만 방정식 $u_r=\\frac1rv_\\theta,\\ v_r=-\\frac1ru_\\theta$ 를 만족함을 보이고, $f'(z)=e^{-i\\theta}(u_r+iv_r)$ 를 $z$ 의 식으로 나타내시오.",
+   "hint": "$u=\\ln r$, $v=\\theta$. $re^{i\\theta}=z$ 예요.",
+   "ans": "$f'(z)=\\dfrac1z$",
+   "sol": [
+    "$u_r=\\frac1r=\\frac1r v_\\theta$ ($v_\\theta=1$), $\\ v_r=0=-\\frac1ru_\\theta$ ($u_\\theta=0$) → 성립하고 편도함수가 연속이라 해석적",
+    "$f'(z)=e^{-i\\theta}\\left(\\frac1r+0\\right)=\\frac{1}{re^{i\\theta}}=\\frac1z$"
+   ]
+  },
+  {
+   "id": "F4-21",
+   "lv": 4,
+   "ch": 17,
+   "sec": "17.7",
+   "type": "17-trans",
+   "src": "Zill 17.7 심화 · 새 문제",
+   "q": "복소수 범위에서 방정식 $\\cos z=\\sin z$ 의 해를 모두 구하고, 해가 모두 실수임을 보이시오.",
+   "hint": "$\\cos z=\\frac{e^{iz}+e^{-iz}}2$, $\\sin z=\\frac{e^{iz}-e^{-iz}}{2i}$ 를 넣고 $e^{2iz}$ 에 관한 식으로 정리해요.",
+   "ans": "$z=\\dfrac\\pi4+n\\pi\\ (n\\in\\mathbb Z)$ — 모두 실수",
+   "sol": [
+    "$i(e^{iz}+e^{-iz})=e^{iz}-e^{-iz}$ → $(1-i)e^{iz}=(1+i)e^{-iz}$ → $e^{2iz}=\\frac{1+i}{1-i}=i$",
+    "$2iz=\\ln i=i\\left(\\frac\\pi2+2n\\pi\\right)$ → $z=\\frac\\pi4+n\\pi$",
+    "$\\ln i$ 의 실수부가 $\\ln|i|=0$ 이라 $z$ 의 허수부도 $0$ → 모든 해가 실수"
+   ]
+  },
+  {
+   "id": "F4-22",
+   "lv": 4,
+   "ch": 17,
+   "sec": "17.8",
+   "type": "17-trans",
+   "src": "Zill 17.8 심화 · 새 문제",
+   "q": "공식 $\\tan^{-1}z=\\dfrac i2\\ln\\dfrac{i+z}{i-z}$ 를 이용해 $\\tan w=2i$ 를 만족하는 $w$ 를 모두 구하시오.",
+   "hint": "$\\frac{i+2i}{i-2i}=-3$ 이고 $\\ln(-3)=\\ln3+i(\\pi+2n\\pi)$ 예요.",
+   "ans": "$w=\\dfrac\\pi2+n\\pi+\\dfrac i2\\ln3\\ \\ (n\\in\\mathbb Z)$",
+   "sol": [
+    "$w=\\frac i2\\ln\\frac{3i}{-i}=\\frac i2\\ln(-3)=\\frac i2\\left[\\ln3+i(\\pi+2n\\pi)\\right]$",
+    "$=-\\frac{\\pi}2-n\\pi+\\frac i2\\ln3$, 정수 $n$ 을 다시 쓰면 $w=\\frac\\pi2+n\\pi+\\frac i2\\ln3$",
+    "확인: $\\tan\\left(\\frac\\pi2+iy\\right)=-\\cot(iy)=i\\coth y$, $\\ y=\\frac12\\ln3$ 이면 $\\coth y=\\frac{\\sqrt3+1/\\sqrt3}{\\sqrt3-1/\\sqrt3}=2$"
+   ]
+  },
+  {
+   "id": "F4-23",
+   "lv": 4,
+   "ch": 18,
+   "sec": "18.1",
+   "type": "18-path",
+   "src": "Zill 18.1 심화 (ML 부등식) · 새 문제",
+   "q": "$C$ 가 양의 방향 원 $|z|=3$ 일 때 (a) ML 부등식으로 $\\left|\\displaystyle\\oint_C\\frac{dz}{z^2+1}\\right|$ 의 상계를 구하고, (b) 실제 값을 구하시오.",
+   "hint": "$|z|=3$ 위에서 $|z^2+1|\\ge|z|^2-1=8$, 원의 길이 $L=6\\pi$. (b) 는 두 극점 $\\pm i$ 의 유수 합이에요.",
+   "ans": "(a) $\\dfrac{3\\pi}4$ 이하 $\\quad$ (b) $0$",
+   "sol": [
+    "(a) $\\left|\\frac1{z^2+1}\\right|\\le\\frac18=M$, $L=6\\pi$ → $\\left|\\oint\\right|\\le ML=\\frac{3\\pi}4$",
+    "(b) $\\operatorname{Res}(\\pm i)=\\pm\\frac1{2i}$, 합 $0$ → $\\oint=0$ (상계 $\\frac{3\\pi}4$ 안에 있어요)"
+   ]
+  },
+  {
+   "id": "F4-24",
+   "lv": 4,
+   "ch": 18,
+   "sec": "18.3",
+   "type": "18-path",
+   "src": "Zill 18.3 심화 · 새 문제",
+   "q": "$\\displaystyle\\int_C\\frac{dz}{z}$ 를 (a) $C_1$: 단위원의 위쪽 반 ($1$ 에서 $-1$ 로), (b) $C_2$: 단위원의 아래쪽 반 ($1$ 에서 $-1$ 로) 따라 각각 구하고, 두 값이 다른 이유를 쓰시오.",
+   "hint": "$z=e^{it}$ 이면 $\\frac{dz}{z}=i\\,dt$. 위쪽은 $t:0\\to\\pi$, 아래쪽은 $t:0\\to-\\pi$.",
+   "ans": "(a) $\\pi i$ $\\quad$ (b) $-\\pi i$ — $\\frac1z$ 는 원점을 둘러싼 영역(단순연결이 아님)에서만 해석적이라 경로 무관성이 성립하지 않아요",
+   "sol": [
+    "(a) $\\int_0^\\pi i\\,dt=\\pi i$, $\\ $ (b) $\\int_0^{-\\pi}i\\,dt=-\\pi i$",
+    "두 경로를 이으면 원점을 감는 닫힌 경로이고 $\\oint\\frac{dz}z=2\\pi i\\ne0$. $\\frac1z$ 는 원점에서 해석적이 아니고, 원점을 빼면 영역이 단순연결이 아니라 경로 무관성이 깨져요."
+   ]
+  },
+  {
+   "id": "F4-25",
+   "lv": 4,
+   "ch": 18,
+   "sec": "18.4",
+   "type": "18-cif",
+   "src": "Zill 18.4 심화 · 새 문제",
+   "q": "양의 방향 원 $|z|=2$ 에 대하여 $\\displaystyle\\oint\\frac{e^{i\\pi z}}{z^2+1}\\,dz$ 를 구하시오.",
+   "hint": "$\\frac1{z^2+1}=\\frac1{2i}\\left(\\frac1{z-i}-\\frac1{z+i}\\right)$ 로 나누고 코시 적분 공식을 두 번. $e^{i\\pi(\\pm i)}=e^{\\mp\\pi}$.",
+   "ans": "$-2\\pi\\sinh\\pi$",
+   "sol": [
+    "$\\oint=\\frac1{2i}\\left[2\\pi ie^{i\\pi\\cdot i}-2\\pi ie^{i\\pi(-i)}\\right]=\\pi\\left(e^{-\\pi}-e^{\\pi}\\right)$",
+    "$=-2\\pi\\cdot\\frac{e^\\pi-e^{-\\pi}}2=-2\\pi\\sinh\\pi$"
+   ]
+  },
+  {
+   "id": "F4-26",
+   "lv": 4,
+   "ch": 18,
+   "sec": "18.4",
+   "type": "18-cif",
+   "src": "Zill 18.4 심화 · 새 문제",
+   "q": "양의 방향 원 $|z|=1$ 에 대하여 $\\displaystyle\\oint\\frac{\\sin z}{z^4}\\,dz$ 를 구하시오.",
+   "hint": "$\\frac{f(z)}{(z-0)^{3+1}}$ 꼴, $n=3$: $\\oint=\\frac{2\\pi i}{3!}f'''(0)$, $f=\\sin z$.",
+   "ans": "$-\\dfrac{\\pi i}3$",
+   "sol": [
+    "$f(z)=\\sin z$, $\\ f'''(z)=-\\cos z$, $\\ f'''(0)=-1$",
+    "$\\oint\\frac{\\sin z}{z^4}dz=\\frac{2\\pi i}{3!}(-1)=-\\frac{\\pi i}3$"
+   ]
+  },
+  {
+   "id": "F4-27",
+   "lv": 4,
+   "ch": 18,
+   "sec": "18.4",
+   "type": "18-cif",
+   "src": "Zill 18.4 심화 · 새 문제",
+   "q": "양의 방향 원 $|z|=2$ 에 대하여 $\\displaystyle\\oint\\frac{e^z}{z(z-1)^2}\\,dz$ 를 구하시오.",
+   "hint": "두 특이점 $0,\\ 1$ 을 각각 작은 원으로 감싸 나눠요. $z=0$ 에는 코시 적분 공식, $z=1$ 에는 $n=1$ 인 도함수 공식.",
+   "ans": "$2\\pi i$",
+   "sol": [
+    "$z=0$ 둘레: $\\oint\\frac{e^z/(z-1)^2}{z}dz=2\\pi i\\cdot\\frac{e^0}{1}=2\\pi i$",
+    "$z=1$ 둘레: $\\oint\\frac{e^z/z}{(z-1)^2}dz=2\\pi i\\frac{d}{dz}\\frac{e^z}z\\Big|_{z=1}=2\\pi i\\cdot\\frac{e(1-1)}{1}=0$",
+    "합: $2\\pi i+0=2\\pi i$"
+   ]
+  },
+  {
+   "id": "F4-28",
+   "lv": 4,
+   "ch": 19,
+   "sec": "19.3",
+   "type": "19-laurent",
+   "src": "Zill 19.3 심화 · 새 문제",
+   "q": "$f(z)=\\dfrac{1}{z^2(1-z)}$ 을 $|z|>1$ 에서 로랑 급수로 전개하고, 이를 이용해 양의 방향 원 $|z|=2$ 위의 $\\displaystyle\\oint f(z)\\,dz$ 를 구하시오.",
+   "hint": "$|z|>1$ 이면 $\\frac1{1-z}=-\\frac1z\\cdot\\frac1{1-1/z}$. $|z|=2$ 는 이 고리 안의 닫힌 경로라 $\\oint=2\\pi i\\,a_{-1}$.",
+   "ans": "$f(z)=-\\sum_{k=0}^\\infty\\dfrac1{z^{k+3}}$, $\\ \\oint_{|z|=2}f\\,dz=0$",
+   "sol": [
+    "$f=\\frac1{z^2}\\cdot\\left(-\\frac1z\\right)\\sum_{k=0}^\\infty\\frac1{z^k}=-\\frac1{z^3}-\\frac1{z^4}-\\cdots$",
+    "$\\frac1z$ 항이 없으므로 $a_{-1}=0$ → $\\oint_{|z|=2}f\\,dz=0$ (유수 $\\operatorname{Res}(f,0)=1$, $\\operatorname{Res}(f,1)=-1$ 의 합과 같아요)"
+   ]
+  },
+  {
+   "id": "F4-29",
+   "lv": 4,
+   "ch": 19,
+   "sec": "19.3",
+   "type": "19-laurent",
+   "src": "Zill 19.3 심화 · 새 문제",
+   "q": "$f(z)=z\\cos\\dfrac1z$ 의 $0\\lt |z|$ 에서의 로랑 급수를 쓰고, $z=0$ 의 특이점 종류와 양의 방향 원 $|z|=1$ 위의 $\\displaystyle\\oint f(z)\\,dz$ 를 구하시오.",
+   "hint": "$\\cos w=1-\\frac{w^2}{2!}+\\frac{w^4}{4!}-\\cdots$ 에 $w=\\frac1z$ 를 넣고 $z$ 를 곱해요.",
+   "ans": "$z-\\dfrac{1}{2z}+\\dfrac{1}{24z^3}-\\cdots$, 본질적 특이점, $\\ \\oint=-\\pi i$",
+   "sol": [
+    "$z\\cos\\frac1z=z\\left(1-\\frac1{2z^2}+\\frac1{24z^4}-\\cdots\\right)=z-\\frac1{2z}+\\frac1{24z^3}-\\cdots$",
+    "음의 거듭제곱 항이 끝없이 이어지므로 본질적 특이점",
+    "$a_{-1}=-\\frac12$ → $\\oint_{|z|=1}f\\,dz=2\\pi i\\left(-\\frac12\\right)=-\\pi i$"
+   ]
+  },
+  {
+   "id": "F4-30",
+   "lv": 4,
+   "ch": 19,
+   "sec": "19.6",
+   "type": "19-indent",
+   "src": "Zill 19.6 심화 · 새 문제",
+   "q": "유수 정리를 이용해 $\\displaystyle\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+9}\\,dx$ 를 구하시오.",
+   "hint": "$\\oint\\frac{ze^{iz}}{z^2+9}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 이라 조르당 보조정리가 필요해요.",
+   "ans": "$\\dfrac{\\pi}{e^3}$",
+   "sol": [
+    "상반평면 극점 $z=3i$: $\\operatorname{Res}=\\frac{3ie^{-3}}{6i}=\\frac{e^{-3}}2$",
+    "$\\int_{-\\infty}^\\infty\\frac{xe^{ix}}{x^2+9}dx=2\\pi i\\cdot\\frac{e^{-3}}2=\\pi ie^{-3}$ (조르당 보조정리로 큰 반원 위 적분은 $0$)",
+    "허수부: $\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+9}dx=\\pi e^{-3}$"
+   ]
   }
  ]
 };
