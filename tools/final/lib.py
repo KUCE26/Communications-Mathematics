@@ -9,7 +9,7 @@ tools/final/build_final.py 가 모든 check 를 실행한 뒤 assets/final-probl
 import mpmath as mp
 from sympy import (I, Matrix, Rational as R, sqrt, pi, E, exp, log, sin, cos, tan, sinh, cosh, atan, integrate,
                    diff, simplify, symbols, limit, solve, N, sympify, oo, residue, Sum, factor, expand, apart, series,
-                   re, im)
+                   re, im, factorial)
 
 x, y, z, t, s, n, k = symbols('x y z t s n k')
 xr, yr = symbols('x y', real=True)
