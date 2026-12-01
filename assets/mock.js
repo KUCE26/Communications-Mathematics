@@ -6,6 +6,8 @@
   if (!D || !root || !D.sets || !D.sets.length) return;
 
   var sets = D.sets;
+  // 기말 데이터(final-mock-problems.js)는 시험 이름·범위를 따로 줘요. 없으면 중간고사
+  var EXAM = D.exam || '중간고사', RANGE = D.range || 'Ch.12 – 16.4', TOPIC_N = (D.topics || []).length || 15;
   var setNo = parseInt(new URLSearchParams(window.location.search).get('set'), 10);
   if (!(setNo >= 1 && setNo <= sets.length)) setNo = 1;
   var S = sets[setNo - 1];
@@ -41,15 +43,15 @@
   renderTabs();
 
   /* ── 머리말 ── */
-  document.title = S.title + ' · 기초통신수학 II';
+  document.title = (D.exam ? D.exam + ' ' : '') + S.title + ' · 기초통신수학 II';
   document.getElementById('mk-eyebrow').textContent = 'MOCK EXAM · SET ' + S.label;
-  document.getElementById('mk-title').textContent = '중간고사 ' + S.title;
+  document.getElementById('mk-title').textContent = EXAM + ' ' + S.title;
   document.getElementById('mk-lead').textContent = S.lead;
   document.getElementById('mk-facts').innerHTML =
     '<span><b>10</b>문항 · 각 10점</span>' +
     '<span>권장 <b>' + S.mins + '</b>분 (시험 75 – 90분)</span>' +
-    '<span>15개 주제 모두 포함</span>' +
-    '<span>범위 Ch.12 – 16.4</span>' +
+    '<span>' + TOPIC_N + '개 주제 모두 포함</span>' +
+    '<span>범위 ' + esc(RANGE) + '</span>' +
     '<span>계산기 사용 불가</span>';
   document.getElementById('h-exam-t').textContent = S.label + '세트 문제';
   document.getElementById('h-exam-s').textContent = '10문항 · 각 10점 · 권장 ' + S.mins + '분';
@@ -66,7 +68,7 @@
   function similar(q) {
     if (!q.types || !q.types.length) return '';
     return '<p class="similar"><span>비슷한 문제</span>' + q.types.map(function (t) {
-      return '<a href="bank.html?level=4&amp;type=' + encodeURIComponent(t[0]) + '" title="문제 은행에서 이 유형만 보기">' + esc(t[1]) + '</a>';
+      return '<a href="bank.html?level=' + (t[2] || 4) + '&amp;type=' + encodeURIComponent(t[0]) + '" title="문제 은행에서 이 유형만 보기">' + esc(t[1]) + '</a>';   // t[2]: 기말은 그 유형 문제가 있는 단계
     }).join('') + '</p>';
   }
   function topicNos(q) {
@@ -110,9 +112,10 @@
   document.getElementById('exam-list').innerHTML = all.map(card).join('');
 
   /* ── 출제 구성: 문항별 표 + 15개 주제 → 문항 ── */
-  document.getElementById('plan-lead').textContent =
-    '시험에 꼭 나올 15개 주제를 10문항에 모두 담았어요. 소문항마다 배점을 적어 두었고, 권장 시간 합은 ' + S.mins +
-    '분이에요. 단원 순서는 일부러 섞었어요.';
+  document.getElementById('plan-lead').textContent = D.planNote != null
+    ? '시험에 꼭 나올 ' + TOPIC_N + '개 주제를 10문항에 모두 담았어요. 문항마다 10점이고, 권장 시간 합은 ' + S.mins + '분이에요. ' + D.planNote
+    : '시험에 꼭 나올 15개 주제를 10문항에 모두 담았어요. 소문항마다 배점을 적어 두었고, 권장 시간 합은 ' + S.mins +
+      '분이에요. 단원 순서는 일부러 섞었어요.';
   document.getElementById('plan-cap').textContent = S.title + ' 문항별 구성';
   document.getElementById('plan-body').innerHTML = all.map(function (q) {
     return '<tr><td class="c"><a href="#' + q.id + '">' + q.no + '번</a></td><td>' + esc(q.type) + '</td>' +
@@ -120,7 +123,7 @@
       '<td class="c num">' + q.mins + '분</td>' +
       '<td>' + (similar(q) || '<span class="muted">문제 은행에 없는 유형</span>') + '</td></tr>';
   }).join('');
-  document.getElementById('topic-cap').textContent = S.title + ' — 15개 주제가 들어간 문항';
+  document.getElementById('topic-cap').textContent = S.title + ' — ' + TOPIC_N + '개 주제가 들어간 문항';
   document.getElementById('topic-body').innerHTML = (D.topics || []).map(function (tp) {
     var where = all.filter(function (q) {
       return q.topics.some(function (t) { return t[0] === tp[0]; });

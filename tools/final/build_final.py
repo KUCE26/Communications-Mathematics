@@ -203,6 +203,7 @@ def build_mock(bank):
     assert all(not S["id"] in "abcde" for S in sets), "기말 세트 id 는 중간고사(a–e)와 달라야 해요"
 
     data = {"exam": "기말고사", "range": "Ch.12 · 15 · 17 – 19",
+            "planNote": "문항은 교재 단원 순서(12 → 15 → 17 → 18 → 19)대로 놓았어요.",
             "topics": [[tn, name] for tn, name in sorted(topics.items())], "sets": sets}
     js = ("/* 자동 생성 파일 — tools/final/mock_sets.py 를 고친 뒤 python3 tools/final/build_final.py 로 다시 만드세요. */\n"
           "window.CM_MOCK = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n")
