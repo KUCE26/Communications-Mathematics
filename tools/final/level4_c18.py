@@ -237,16 +237,17 @@ P(id="F4-96", ch=18, sec="18.4", type="18-cif",
 
 
 def _c():
-    v = mp.quad(lambda th: mp.sin(mp.pi/6 + 2*mp.expj(th))**2, [0, mp.pi/2, mp.pi, 3*mp.pi/2, 2*mp.pi])
-    assert abs(v - mp.pi/2) < 1e-10
+    f = lambda w: 1/((w - 2)**2*(w - 4))
+    assert abs(contour(f, 0, 5)) < 1e-9
+    assert abs(contour(f, 2, 1) + mp.pi*1j/2) < 1e-9 and abs(contour(f, 4, 1) - mp.pi*1j/2) < 1e-9
 P(id="F4-97", ch=18, sec="18.4", type="18-cif",
-  src=r"Zill 18.4 연습문제 (평균값 성질) 유형 · 새 문제",
-  q=r"코시 적분 공식에 $z=z_0+re^{i\theta}$ 를 대입해 평균값 성질 $f(z_0)=\dfrac{1}{2\pi}\displaystyle\int_0^{2\pi}f\left(z_0+re^{i\theta}\right)d\theta$ 를 유도하고, 이를 이용해 $\displaystyle\int_0^{2\pi}\sin^2\left(\frac\pi6+2e^{i\theta}\right)d\theta$ 를 구하시오.",
-  hint=r"$\frac{f(z)}{z-z_0}dz=\frac{f(z_0+re^{i\theta})}{re^{i\theta}}\cdot ire^{i\theta}d\theta$. 적분에서는 $f(z)=\sin^2z$, $z_0=\frac\pi6$, $r=2$.",
-  ans=r"$\dfrac\pi2$",
-  sol=[r"$f(z_0)=\frac{1}{2\pi i}\oint\frac{f(z)}{z-z_0}dz=\frac{1}{2\pi i}\int_0^{2\pi}f(z_0+re^{i\theta})\,i\,d\theta=\frac{1}{2\pi}\int_0^{2\pi}f(z_0+re^{i\theta})\,d\theta$",
-       r"$f(z)=\sin^2z$ 는 전해석함수 → $\int_0^{2\pi}\sin^2\left(\frac\pi6+2e^{i\theta}\right)d\theta=2\pi\sin^2\frac\pi6=2\pi\cdot\frac14=\frac\pi2$",
-       r"해석함수의 원 위 평균은 중심에서의 값과 같아요."],
+  src=r"수업 18장 복습문제 유형 · 새 문제",
+  q=r"$\displaystyle\oint_C\frac{dz}{(z-2)^2(z-4)}$ 를 (a) $C:|z-2|=1$, (b) $C:|z-4|=1$, (c) $C:|z|=5$ 에 대하여 각각 구하시오. (모두 반시계 방향)",
+  hint=r"(a) 는 $f(z)=\frac{1}{z-4}$ 로 도함수에 대한 코시 적분 공식, (b) 는 $f(z)=\frac{1}{(z-2)^2}$ 로 코시 적분 공식. (c) 는 두 특이점을 각각 감싸는 작은 원으로 나눠요.",
+  ans=r"(a) $-\dfrac{\pi i}{2}$ $\quad$ (b) $\dfrac{\pi i}{2}$ $\quad$ (c) $0$",
+  sol=[r"(a) $\oint\frac{f(z)}{(z-2)^2}dz=2\pi if'(2)$, $f'(z)=-\frac{1}{(z-4)^2}$ → $2\pi i\cdot\left(-\frac14\right)=-\frac{\pi i}{2}$",
+       r"(b) $\oint\frac{f(z)}{z-4}dz=2\pi if(4)=2\pi i\cdot\frac{1}{4}=\frac{\pi i}{2}$",
+       r"(c) 다중연결 영역에 대한 코시-구르사 정리: $|z|=5$ 위의 적분 = (a) + (b) $=0$"],
   check=_c)
 
 

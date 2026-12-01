@@ -92,19 +92,19 @@ P(id="F4-69", ch=17, sec="17.5", type="17-cr",
 
 
 def _c():
-    u, v = sqrt(r_)*cos(th/2), sqrt(r_)*sin(th/2)
-    assert EQ(simplify(diff(u, r_) - diff(v, th)/r_), 0) and EQ(simplify(diff(v, r_) + diff(u, th)/r_), 0)
-    fp = exp(-I*th)*(diff(u, r_) + I*diff(v, r_))
-    for r0, t0 in ((2, R(1, 3)), (R(1, 2), 2)):
-        assert EQ(fp.subs({r_: r0, th: t0}), (1/(2*sqrt(r_)*exp(I*th/2))).subs({r_: r0, th: t0}))
+    u = exp(xr**2 - yr**2)*cos(2*xr*yr); v = exp(xr**2 - yr**2)*sin(2*xr*yr)
+    assert EQ(diff(u, xr) - diff(v, yr), 0) and EQ(diff(u, yr) + diff(v, xr), 0)
+    zz = xr + I*yr
+    assert EQ(expand(diff(u, xr) + I*diff(v, xr) - 2*zz*exp(zz**2), complex=True), 0)
 P(id="F4-70", ch=17, sec="17.5", type="17-cr",
-  src=r"Zill 17.5 연습문제 유형 (극형식 C-R) · 새 문제",
-  q=r"$r>0,\ -\pi<\theta<\pi$ 에서 $f(z)=\sqrt r\cos\dfrac\theta2+i\sqrt r\sin\dfrac\theta2$ (주가지 $z^{1/2}$) 가 극좌표 코시-리만 방정식 $u_r=\frac1rv_\theta$, $v_r=-\frac1ru_\theta$ 를 만족함을 보이고, $f'(z)=e^{-i\theta}(u_r+iv_r)$ 를 $z$ 의 식으로 나타내시오.",
-  hint=r"$u_r=\frac{1}{2\sqrt r}\cos\frac\theta2$, $v_\theta=\frac{\sqrt r}{2}\cos\frac\theta2$ 처럼 하나씩 계산해 비교해요.",
-  ans=r"$f'(z)=\dfrac{1}{2\sqrt r\,e^{i\theta/2}}=\dfrac{1}{2z^{1/2}}$",
-  sol=[r"$u_r=\frac{\cos(\theta/2)}{2\sqrt r}=\frac1rv_\theta$, $\ v_r=\frac{\sin(\theta/2)}{2\sqrt r}=-\frac1ru_\theta$ → 성립",
-       r"$f'(z)=e^{-i\theta}\cdot\frac{\cos\frac\theta2+i\sin\frac\theta2}{2\sqrt r}=\frac{e^{-i\theta}e^{i\theta/2}}{2\sqrt r}=\frac{1}{2\sqrt re^{i\theta/2}}$",
-       r"$=\frac{1}{2z^{1/2}}$: 실함수의 $(\sqrt x)'=\frac{1}{2\sqrt x}$ 와 같은 꼴이에요."],
+  src=r"수업 17.5 예제 유형 · 새 문제",
+  q=r"$f(z)=e^{x^2-y^2}\cos2xy+ie^{x^2-y^2}\sin2xy$ 가 모든 점에서 코시-리만 방정식을 만족함을 보이고, $f(z)$ 와 $f'(z)$ 를 $z$ 의 식으로 나타내시오.",
+  hint=r"곱의 미분으로 $u_x,u_y,v_x,v_y$ 를 구해요. $x^2-y^2$ 과 $2xy$ 는 $z^2$ 의 실수부·허수부예요.",
+  ans=r"$f(z)=e^{z^2}$, $\ f'(z)=2ze^{z^2}$",
+  sol=[r"$E=e^{x^2-y^2}$ 라 하면 $u_x=E(2x\cos2xy-2y\sin2xy)$, $\ v_y=E(-2y\sin2xy+2x\cos2xy)$ → $u_x=v_y$",
+       r"$u_y=E(-2y\cos2xy-2x\sin2xy)$, $\ v_x=E(2x\sin2xy+2y\cos2xy)$ → $u_y=-v_x$",
+       r"편도함수가 연속이고 C-R 을 만족하므로 전해석함수. $f=e^{x^2-y^2}e^{2ixy}=e^{z^2}$",
+       r"$f'=u_x+iv_x=E(2x+2iy)(\cos2xy+i\sin2xy)=2ze^{z^2}$"],
   check=_c)
 
 
@@ -161,18 +161,22 @@ P(id="F4-73", ch=17, sec="17.5", type="17-harmonic",
 
 
 def _c():
-    u = r_**3*cos(3*th)
-    assert EQ(simplify(diff(u, r_, 2) + diff(u, r_)/r_ + diff(u, th, 2)/r_**2), 0)
-    v = r_**3*sin(3*th)
-    assert EQ(simplify(diff(u, r_) - diff(v, th)/r_), 0) and EQ(simplify(diff(v, r_) + diff(u, th)/r_), 0)
+    a_ = symbols('a', real=True)
+    u = a_*xr**2*yr - yr**3 + 2*xr*yr
+    assert solve(expand(diff(u, xr, 2) + diff(u, yr, 2)), a_) == [3]
+    u = u.subs(a_, 3); v = 3*xr*yr**2 + yr**2 - xr**3 - xr**2
+    assert EQ(diff(u, xr) - diff(v, yr), 0) and EQ(diff(u, yr) + diff(v, xr), 0)
+    zz = xr + I*yr
+    assert EQ(expand(u + I*v + I*(zz**3 + zz**2)), 0) and v.subs({xr: 0, yr: 0}) == 0
 P(id="F4-74", ch=17, sec="17.5", type="17-harmonic",
-  src=r"Zill 17.5 연습문제 유형 (극좌표) · 새 문제",
-  q=r"극좌표 라플라스 방정식 $u_{rr}+\dfrac1ru_r+\dfrac{1}{r^2}u_{\theta\theta}=0$ 을 이용해 $u=r^3\cos3\theta$ 가 조화함수임을 보이고, 극좌표 C-R 방정식으로 조화켤레함수 $v$ 와 $f=u+iv$ 를 구하시오.",
-  hint=r"$v_\theta=ru_r$, $v_r=-\frac1ru_\theta$. 결과를 $r^3e^{3i\theta}$ 로 묶어요.",
-  ans=r"$v=r^3\sin3\theta$, $\ f(z)=r^3e^{3i\theta}=z^3$",
-  sol=[r"$u_{rr}=6r\cos3\theta$, $\frac1ru_r=3r\cos3\theta$, $\frac1{r^2}u_{\theta\theta}=-9r\cos3\theta$ → 합 $0$",
-       r"$v_\theta=ru_r=3r^3\cos3\theta$ → $v=r^3\sin3\theta+g(r)$, $\ v_r=3r^2\sin3\theta+g'=-\frac1ru_\theta=3r^2\sin3\theta$ → $g$ 상수($0$)",
-       r"$f=r^3(\cos3\theta+i\sin3\theta)=(re^{i\theta})^3=z^3$"],
+  src=r"수업 17.5 예제 유형 · 새 문제",
+  q=r"$u(x,y)=ax^2y-y^3+2xy$ 가 조화함수가 되도록 실수 $a$ 를 정하고, $v(0,0)=0$ 인 조화켤레함수 $v$ 와 해석함수 $f=u+iv$ 를 $z$ 의 식으로 구하시오.",
+  hint=r"$u_{xx}+u_{yy}=0$ 에서 $a$ 를 정해요. $v_y=u_x$ 를 $y$ 로 적분한 뒤 $v_x=-u_y$ 로 $h(x)$ 를 정해요.",
+  ans=r"$a=3$, $\ v=3xy^2+y^2-x^3-x^2$, $\ f(z)=-i\left(z^3+z^2\right)$",
+  sol=[r"$u_{xx}+u_{yy}=2ay-6y=0$ → $a=3$",
+       r"$v_y=u_x=6xy+2y$ → $v=3xy^2+y^2+h(x)$",
+       r"$v_x=3y^2+h'(x)=-u_y=-3x^2+3y^2-2x$ → $h=-x^3-x^2$ ($v(0,0)=0$)",
+       r"$-iz^3=(3x^2y-y^3)+i(3xy^2-x^3)$, $\ -iz^2=2xy+i(y^2-x^2)$ → $f=-i(z^3+z^2)$"],
   check=_c)
 
 

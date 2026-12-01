@@ -1269,7 +1269,7 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "Zill 교재의 푸리에 변환 정의 $F(\\alpha) = \\int_{-\\infty}^{\\infty} f(x)e^{i\\alpha x}\\,dx$를 따를 때 ($\\lim_{|x|\\to\\infty} f(x) = 0$ 가정), 다음을 <span class=\"nw\">$F(\\alpha)$와</span> <span class=\"nw\">$F'(\\alpha)$로</span> 나타내시오.",
+     "stem": "Zill 교재의 푸리에 변환 정의 $F(\\alpha) = \\int_{-\\infty}^{\\infty} f(x)e^{i\\alpha x}\\,dx$를 따를 때 ($\\lim_{|x|\\to\\infty} f(x) = 0$ 가정), 다음을 <span class=\"nw\">$F(\\alpha)$로</span> 나타내시오. ($\\lim_{|x|\\to\\infty} f'(x) = 0$ 도 가정)",
      "parts": [
       [
        "a",
@@ -1277,7 +1277,7 @@ window.CM_MOCK = {
       ],
       [
        "b",
-       "$\\mathcal{F}\\{x f(x)\\}$ [5점]"
+       "$\\mathcal{F}\\{f''(x)\\}$ [5점]"
       ]
      ],
      "answer": [
@@ -1287,7 +1287,7 @@ window.CM_MOCK = {
       ],
       [
        "b",
-       "$-i F'(\\alpha)$"
+       "$-\\alpha^2 F(\\alpha)$"
       ]
      ],
      "solution": [
@@ -1300,7 +1300,7 @@ window.CM_MOCK = {
       [
        "b",
        [
-        "$F'(\\alpha) = \\frac{d}{d\\alpha}\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = i\\int_{-\\infty}^\\infty x f(x)e^{i\\alpha x}\\,dx = i\\mathcal{F}\\{x f(x)\\} \\implies \\mathcal{F}\\{x f(x)\\} = -i F'(\\alpha)\\text{.}$"
+        "(a)의 결과를 <span class=\"nw\">$f'$에</span> 한 번 더 적용합니다: $\\mathcal{F}\\{f''(x)\\} = -i\\alpha\\,\\mathcal{F}\\{f'(x)\\} = (-i\\alpha)^2 F(\\alpha) = -\\alpha^2 F(\\alpha)\\text{.}$"
        ]
       ]
      ]
@@ -1653,7 +1653,7 @@ window.CM_MOCK = {
    "label": "D",
    "title": "모의고사 D세트",
    "focus": "15개 주제 · 10문항 · 각 10점",
-   "lead": "15개 주제를 네 번째 조합으로 묶은 세트예요. 상수함수의 사인 급수와 라이프니츠 급수, 삼각 펄스의 코사인 적분, 가우스 함수의 푸리에 변환, −4 의 네제곱근, |z|² 의 해석성, tan z = i 의 해가 없음 보이기, 세 단순극점의 코시 적분 공식, 로랑 급수, 1/(z² sin z) 의 유수, 우회 경로로 구하는 디리클레 적분을 다뤄요. 권장 시간 합은 시험 시간(75–90분)에 맞췄어요.",
+   "lead": "15개 주제를 네 번째 조합으로 묶은 세트예요. 상수함수의 사인 급수와 라이프니츠 급수, 삼각 펄스의 코사인 적분, 사인 변환의 연산 성질, −4 의 네제곱근, |z|² 의 해석성, tan z = i 의 해가 없음 보이기, 세 단순극점의 코시 적분 공식, 로랑 급수, 1/(z² sin z) 의 유수, 우회 경로로 구하는 디리클레 적분을 다뤄요. 권장 시간 합은 시험 시간(75–90분)에 맞췄어요.",
    "mins": 81,
    "problems": [
     {
@@ -1779,7 +1779,7 @@ window.CM_MOCK = {
     {
      "id": "q3",
      "no": "3",
-     "type": "가우스 함수 푸리에 변환 응용",
+     "type": "푸리에 사인 변환의 연산 성질",
      "ref": "15.4",
      "mins": 8,
      "topics": [
@@ -1795,20 +1795,20 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "$\\mathcal{F}\\{e^{-x^2}\\} = \\sqrt{\\pi}\\,e^{-\\alpha^2/4}$임을 이용하여 <span class=\"nw\">$g(x) = x e^{-x^2}$의</span> 푸리에 변환 $\\mathcal{F}\\{g(x)\\}$를 구하시오.",
+     "stem": "성질 $\\mathcal{F}_s\\{f''(x)\\} = -\\alpha^2 F(\\alpha) + \\alpha f(0)$ ($F(\\alpha) = \\mathcal{F}_s\\{f(x)\\} = \\int_0^\\infty f(x)\\sin\\alpha x\\,dx\\text{)}$를 이용하여 $f(x) = e^{-3x}$ (<span class=\"nw\">$x>0$)의</span> 푸리에 사인 변환을 구하시오.",
      "parts": [],
      "answer": [
       [
        "",
-       "$\\frac{i\\alpha\\sqrt{\\pi}}{2}e^{-\\alpha^2/4}$"
+       "$\\mathcal{F}_s\\{e^{-3x}\\} = \\frac{\\alpha}{\\alpha^2+9}$"
       ]
      ],
      "solution": [
       [
        "",
        [
-        "Zill 규약의 주파수 미분 성질 $\\mathcal{F}\\{x f(x)\\} = -i F'(\\alpha)$를 적용합니다.",
-        "$F'(\\alpha) = \\sqrt{\\pi}\\left(-\\frac{\\alpha}{2}e^{-\\alpha^2/4}\\right)$이므로 $\\mathcal{F}\\{x e^{-x^2}\\} = (-i)\\left(-\\frac{\\alpha\\sqrt{\\pi}}{2}e^{-\\alpha^2/4}\\right) = \\frac{i\\alpha\\sqrt{\\pi}}{2}e^{-\\alpha^2/4}\\text{.}$"
+        "$f''(x) = 9e^{-3x} = 9f(x)$이고 <span class=\"nw\">$f(0) = 1$이므로,</span> 양변에 사인 변환을 취하면 $9F(\\alpha) = -\\alpha^2 F(\\alpha) + \\alpha\\text{.}$",
+        "$(\\alpha^2+9)F(\\alpha) = \\alpha$이므로 $F(\\alpha) = \\frac{\\alpha}{\\alpha^2+9}\\text{.}$ (정의대로 적분해도 $\\int_0^\\infty e^{-3x}\\sin\\alpha x\\,dx = \\frac{\\alpha}{\\alpha^2+9}\\text{.)}$"
        ]
       ]
      ]

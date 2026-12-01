@@ -433,16 +433,16 @@ def _c():
     f = exp(-x**2)
     F = integrate(f*exp(I*A*x), (x, -oo, oo))
     assert EQ(integrate(diff(f, x)*exp(I*A*x), (x, -oo, oo)) + I*A*F, 0)
-    assert EQ(integrate(x*f*exp(I*A*x), (x, -oo, oo)) + I*diff(F, A), 0)
+    assert EQ(integrate(diff(f, x, 2)*exp(I*A*x), (x, -oo, oo)) + A**2*F, 0)
 Q(SC, id="q3", no="3", type=r"푸리에 변환 미분 성질 (Zill 규약)", ref="15.4", mins=7, topics=[4],
   types=['15-ftrans'],
-  stem=r"Zill 교재의 푸리에 변환 정의 $F(\alpha) = \int_{-\infty}^{\infty} f(x)e^{i\alpha x}\,dx$를 따를 때 ($\lim_{|x|\to\infty} f(x) = 0$ 가정), 다음을 $F(\alpha)$와 $F'(\alpha)$로 나타내시오.",
+  stem=r"Zill 교재의 푸리에 변환 정의 $F(\alpha) = \int_{-\infty}^{\infty} f(x)e^{i\alpha x}\,dx$를 따를 때 ($\lim_{|x|\to\infty} f(x) = 0$ 가정), 다음을 $F(\alpha)$로 나타내시오. ($\lim_{|x|\to\infty} f'(x) = 0$ 도 가정)",
   parts=[("a", r"$\mathcal{F}\{f'(x)\}$ [5점]"),
-         ("b", r"$\mathcal{F}\{x f(x)\}$ [5점]")],
+         ("b", r"$\mathcal{F}\{f''(x)\}$ [5점]")],
   answer=[("a", r"$-i\alpha F(\alpha)$"),
-          ("b", r"$-i F'(\alpha)$")],
+          ("b", r"$-\alpha^2 F(\alpha)$")],
   solution=[("a", [r"부분적분: $\int_{-\infty}^\infty f'(x)e^{i\alpha x}\,dx = \big[f(x)e^{i\alpha x}\big]_{-\infty}^\infty - i\alpha\int_{-\infty}^\infty f(x)e^{i\alpha x}\,dx = -i\alpha F(\alpha)$."]),
-            ("b", [r"$F'(\alpha) = \frac{d}{d\alpha}\int_{-\infty}^\infty f(x)e^{i\alpha x}\,dx = i\int_{-\infty}^\infty x f(x)e^{i\alpha x}\,dx = i\mathcal{F}\{x f(x)\} \implies \mathcal{F}\{x f(x)\} = -i F'(\alpha)$."])],
+            ("b", [r"(a)의 결과를 $f'$에 한 번 더 적용합니다: $\mathcal{F}\{f''(x)\} = -i\alpha\,\mathcal{F}\{f'(x)\} = (-i\alpha)^2 F(\alpha) = -\alpha^2 F(\alpha)$."])],
   check=_c)
 
 
@@ -598,15 +598,18 @@ Q(SD, id="q2", no="2", type=r"푸리에 코사인 적분 · 특이적분", ref="
 
 
 def _c():
-    A = symbols('A', real=True)
-    assert EQ(integrate(x*exp(-x**2)*exp(I*A*x), (x, -oo, oo)), I*A*sqrt(pi)/2*exp(-A**2/4))
-Q(SD, id="q3", no="3", type=r"가우스 함수 푸리에 변환 응용", ref="15.4", mins=8, topics=[4],
+    Ap = symbols('Ap', positive=True)
+    f = exp(-3*x)
+    Fs = integrate(f*sin(Ap*x), (x, 0, oo), conds='none')
+    assert EQ(Fs, Ap/(Ap**2 + 9))
+    assert EQ(integrate(diff(f, x, 2)*sin(Ap*x), (x, 0, oo), conds='none'), -Ap**2*Fs + Ap*f.subs(x, 0))
+Q(SD, id="q3", no="3", type=r"푸리에 사인 변환의 연산 성질", ref="15.4", mins=8, topics=[4],
   types=['15-ftrans'],
-  stem=r"$\mathcal{F}\{e^{-x^2}\} = \sqrt{\pi}\,e^{-\alpha^2/4}$임을 이용하여 $g(x) = x e^{-x^2}$의 푸리에 변환 $\mathcal{F}\{g(x)\}$를 구하시오.",
+  stem=r"성질 $\mathcal{F}_s\{f''(x)\} = -\alpha^2 F(\alpha) + \alpha f(0)$ ($F(\alpha) = \mathcal{F}_s\{f(x)\} = \int_0^\infty f(x)\sin\alpha x\,dx$)를 이용하여 $f(x) = e^{-3x}$ ($x>0$)의 푸리에 사인 변환을 구하시오.",
   parts=[],
-  answer=[("", r"$\frac{i\alpha\sqrt{\pi}}{2}e^{-\alpha^2/4}$")],
-  solution=[("", [r"Zill 규약의 주파수 미분 성질 $\mathcal{F}\{x f(x)\} = -i F'(\alpha)$를 적용합니다.",
-                   r"$F'(\alpha) = \sqrt{\pi}\left(-\frac{\alpha}{2}e^{-\alpha^2/4}\right)$이므로 $\mathcal{F}\{x e^{-x^2}\} = (-i)\left(-\frac{\alpha\sqrt{\pi}}{2}e^{-\alpha^2/4}\right) = \frac{i\alpha\sqrt{\pi}}{2}e^{-\alpha^2/4}$."])],
+  answer=[("", r"$\mathcal{F}_s\{e^{-3x}\} = \frac{\alpha}{\alpha^2+9}$")],
+  solution=[("", [r"$f''(x) = 9e^{-3x} = 9f(x)$이고 $f(0) = 1$이므로, 양변에 사인 변환을 취하면 $9F(\alpha) = -\alpha^2 F(\alpha) + \alpha$.",
+                   r"$(\alpha^2+9)F(\alpha) = \alpha$이므로 $F(\alpha) = \frac{\alpha}{\alpha^2+9}$. (정의대로 적분해도 $\int_0^\infty e^{-3x}\sin\alpha x\,dx = \frac{\alpha}{\alpha^2+9}$.)"])],
   check=_c)
 
 
@@ -717,7 +720,7 @@ Q(SD, id="q10", no="10", type=r"Indented Contour 디리클레 적분 유도", re
   check=_c)
 
 SETS.append({"id": "fd", "no": 4, "label": "D", "title": "모의고사 D세트", "focus": "15개 주제 · 10문항 · 각 10점",
-             "lead": "15개 주제를 네 번째 조합으로 묶은 세트예요. 상수함수의 사인 급수와 라이프니츠 급수, 삼각 펄스의 코사인 적분, 가우스 함수의 푸리에 변환, −4 의 네제곱근, |z|² 의 해석성, tan z = i 의 해가 없음 보이기, 세 단순극점의 코시 적분 공식, 로랑 급수, 1/(z² sin z) 의 유수, 우회 경로로 구하는 디리클레 적분을 다뤄요. 권장 시간 합은 시험 시간(75–90분)에 맞췄어요.",
+             "lead": "15개 주제를 네 번째 조합으로 묶은 세트예요. 상수함수의 사인 급수와 라이프니츠 급수, 삼각 펄스의 코사인 적분, 사인 변환의 연산 성질, −4 의 네제곱근, |z|² 의 해석성, tan z = i 의 해가 없음 보이기, 세 단순극점의 코시 적분 공식, 로랑 급수, 1/(z² sin z) 의 유수, 우회 경로로 구하는 디리클레 적분을 다뤄요. 권장 시간 합은 시험 시간(75–90분)에 맞췄어요.",
              "problems": SD})
 
 

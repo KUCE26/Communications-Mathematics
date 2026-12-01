@@ -77,7 +77,7 @@ window.CM_DATA = {
    "eyebrow": "LEVEL 1 · BASIC",
    "title": "1단계 · 기본",
    "focus": "공식 바로 적용",
-   "lead": "정의와 공식을 그대로 대입하면 풀리는 문제예요. 우함수·기함수로 푸리에 계수 줄이기, 복소수의 n제곱근, 안에 특이점이 없는 닫힌 경로의 적분처럼 시험에서 절대 놓치면 안 되는 계산을 손에 익혀요. 수업 자료 파일이 없어서 교재(Zill) 기준으로 골랐어요."
+   "lead": "정의와 공식을 그대로 대입하면 풀리는 문제예요. 우함수·기함수로 푸리에 계수 줄이기, 복소수의 n제곱근, 안에 특이점이 없는 닫힌 경로의 적분처럼 시험에서 절대 놓치면 안 되는 계산을 손에 익혀요. 수업 자료(강의 슬라이드·숙제)에 나온 내용만 골랐어요."
   },
   "2": {
    "name": "표준",
@@ -98,7 +98,7 @@ window.CM_DATA = {
    "eyebrow": "LEVEL 4 · ADVANCED",
    "title": "4단계 · 심화",
    "focus": "개념을 엮는 심화",
-   "lead": "개념 두세 개를 엮어야 풀리는 문제예요. 푸리에 변환의 미분 성질, 가우스 함수의 푸리에 변환, 사인 급수로 구하는 급수의 합, 경로 안의 극점 두 개, 본질적 특이점의 로랑 급수, 상반평면 반원과 우회 경로로 구하는 실수 이상적분까지 다뤄요. 막히면 힌트 → 정답 → 풀이 순서로 열어 보세요."
+   "lead": "개념 두세 개를 엮어야 풀리는 문제예요. 푸리에 변환의 미분 성질, 연산 성질로 구하는 사인·코사인 변환, 사인 급수로 구하는 급수의 합, 경로 안의 극점 두 개, 본질적 특이점의 로랑 급수, 상반평면 반원과 우회 경로로 구하는 실수 이상적분까지 다뤄요. 막히면 힌트 → 정답 → 풀이 순서로 열어 보세요."
   }
  },
  "problems": [
@@ -2400,13 +2400,14 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.1",
    "type": "12-ortho",
-   "src": "Zill 12.1 가중함수 · 새 문제",
-   "q": "$L_0(x)=1$ 과 $L_1(x)=1-x$ 가 구간 $[0,\\infty)$ 에서 가중함수 $w(x)=e^{-x}$ 에 대해 직교함을 보이고, 이 가중 내적에서 $\\|L_1\\|$ 을 구하시오.",
-   "hint": "가중 내적은 $\\int_0^\\infty w(x)f(x)g(x)\\,dx$ 예요. $\\int_0^\\infty x^ne^{-x}\\,dx=n!$ 을 써요.",
-   "ans": "$\\displaystyle\\int_0^\\infty e^{-x}(1-x)\\,dx=0$, $\\ \\|L_1\\|=1$",
+   "src": "숙제 12.1 #11 유형 · 새 문제",
+   "q": "집합 $\\left\\{1,\\ \\cos\\dfrac{n\\pi x}{3}\\right\\}\\ (n=1,2,3,\\dots)$ 이 구간 $[0,3]$ 에서 직교집합임을 보이고, 각 함수의 노름을 구하시오.",
+   "hint": "$\\cos a\\cos b=\\frac12[\\cos(a-b)+\\cos(a+b)]$ 로 바꿔 적분해요. $m\\ne n$ 이면 $\\sin(m\\pm n)\\pi=0$.",
+   "ans": "서로 다른 두 함수의 내적은 모두 $0$, $\\ \\|1\\|=\\sqrt3$, $\\ \\left\\|\\cos\\dfrac{n\\pi x}{3}\\right\\|=\\sqrt{\\dfrac32}$",
    "sol": [
-    "$\\int_0^\\infty e^{-x}(1-x)\\,dx=0!-1!=0$ → 직교",
-    "$\\|L_1\\|^2=\\int_0^\\infty e^{-x}(1-2x+x^2)\\,dx=1-2+2=1$ → $\\|L_1\\|=1$"
+    "$\\left(1,\\cos\\frac{n\\pi x}3\\right)=\\int_0^3\\cos\\frac{n\\pi x}{3}\\,dx=\\frac{3}{n\\pi}\\sin n\\pi=0$",
+    "$m\\ne n$: $\\int_0^3\\cos\\frac{m\\pi x}3\\cos\\frac{n\\pi x}{3}\\,dx=\\frac12\\left[\\frac{3\\sin(m-n)\\pi}{(m-n)\\pi}+\\frac{3\\sin(m+n)\\pi}{(m+n)\\pi}\\right]=0$",
+    "$\\|1\\|^2=\\int_0^3dx=3$, $\\ \\left\\|\\cos\\frac{n\\pi x}{3}\\right\\|^2=\\int_0^3\\frac{1+\\cos\\frac{2n\\pi x}3}{2}\\,dx=\\frac32$"
    ]
   },
   {
@@ -3974,7 +3975,7 @@ window.CM_DATA = {
    "type": "19-indent",
    "src": "Zill 19.6 · 옛 개념 정리 참·거짓 TF-7",
    "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>이상적분 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{x^2 \\cos 3x}{(x-1)(x-2)(x-3)}\\,dx$는 복소적분(유수정리)을 이용해 계산할 수 있다.",
-   "hint": "분모와 분자의 차수 차이(조르당 보조정리)와, 실축 위 극점을 우회 경로로 처리할 수 있는지 봐요.",
+   "hint": "분모와 분자의 차수 차이($e^{i\\alpha z}$ 꼴은 분모 차수가 $1$ 만 높아도 큰 반원 위 적분이 $0$ 으로 가요)와, 실축 위 극점을 우회 경로로 처리할 수 있는지 봐요.",
    "ans": "참 (T)",
    "sol": [
     "분모 차수(3) $-$ 분자 차수(2) $\\ge 1$이므로 Jordan's Lemma가 성립하며, 실축 극점은 Indented contour로 계산 가능."
@@ -4222,7 +4223,7 @@ window.CM_DATA = {
    "ans": "$\\dfrac\\pi e$",
    "sol": [
     "$\\operatorname{Res}\\left(\\frac{e^{iz}}{z^2+1},i\\right)=\\frac{e^{-1}}{2i}$",
-    "$\\int_{-\\infty}^\\infty\\frac{e^{ix}}{x^2+1}dx=2\\pi i\\cdot\\frac{e^{-1}}{2i}=\\frac\\pi e$ (조르당 보조정리로 반원 위 적분은 $0$)",
+    "$\\int_{-\\infty}^\\infty\\frac{e^{ix}}{x^2+1}dx=2\\pi i\\cdot\\frac{e^{-1}}{2i}=\\frac\\pi e$ (분모 차수가 분자보다 $1$ 이상 높아 $R\\to\\infty$ 에서 반원 위 적분은 $0$)",
     "실수부: $\\int_{-\\infty}^\\infty\\frac{\\cos x}{x^2+1}dx=\\frac\\pi e$"
    ]
   },
@@ -4268,8 +4269,7 @@ window.CM_DATA = {
    "ans": "$c_1=0$, $\\ c_2=-\\dfrac13$ $\\ \\left(f_3=x^2-\\dfrac13\\right)$",
    "sol": [
     "$(f_3,1)=\\int_{-1}^1(x^2+c_2)\\,dx=\\frac23+2c_2=0$ → $c_2=-\\frac13$",
-    "$(f_3,x)=\\int_{-1}^1c_1x^2\\,dx=\\frac{2c_1}{3}=0$ → $c_1=0$",
-    "$f_3=x^2-\\frac13$ 은 르장드르 다항식 $P_2$ 의 상수배예요."
+    "$(f_3,x)=\\int_{-1}^1c_1x^2\\,dx=\\frac{2c_1}{3}=0$ → $c_1=0$"
    ]
   },
   {
@@ -4496,14 +4496,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.3",
    "type": "12-half",
-   "src": "Zill 12.3 개념 · 새 문제",
-   "q": "$f(x)=x\\ (0\\lt x\\lt \\pi)$ 의 코사인 급수 계수 $a_n$ 과 사인 급수 계수 $b_n$ 을 구해 $n\\to\\infty$ 에서 어느 쪽이 더 빨리 $0$ 으로 가는지 비교하고, 그 이유를 확장된 함수의 연속성으로 설명하시오.",
-   "hint": "$a_n=\\frac2\\pi\\int_0^\\pi x\\cos nx\\,dx$, $b_n=\\frac2\\pi\\int_0^\\pi x\\sin nx\\,dx$. 우함수 확장과 기함수 확장 중 어느 쪽이 끊기는지 봐요.",
-   "ans": "$a_n=\\dfrac{2((-1)^n-1)}{\\pi n^2}\\sim\\dfrac1{n^2}$, $\\ b_n=\\dfrac{2(-1)^{n+1}}{n}\\sim\\dfrac1n$ → 코사인 급수가 더 빨리 수렴",
+   "src": "숙제 12.3 #54 유형 · 새 문제",
+   "q": "$f(x)=x\\ (0\\lt x\\lt \\pi)$ 의 코사인 급수 계수 $a_n$ 과 사인 급수 계수 $b_n$ 을 구하고, 구간 $-\\pi\\lt x\\lt 0$ 에서 두 급수가 각각 어떤 함수로 수렴하는지 쓰시오.",
+   "hint": "코사인 급수는 $f$ 를 우함수로, 사인 급수는 기함수로 확장한 함수를 나타내요. $-\\pi\\lt x\\lt 0$ 에서 확장된 함수의 식을 써 봐요.",
+   "ans": "$a_0=\\pi$, $a_n=\\dfrac{2((-1)^n-1)}{\\pi n^2}$, $\\ b_n=\\dfrac{2(-1)^{n+1}}{n}$; $\\ -\\pi\\lt x\\lt 0$ 에서 코사인 급수는 $-x\\ (=|x|)$, 사인 급수는 $x$",
    "sol": [
-    "$a_n=\\frac{2((-1)^n-1)}{\\pi n^2}$: $\\frac{1}{n^2}$ 꼴로 감소",
-    "$b_n=\\frac{2(-1)^{n+1}}{n}$: $\\frac1n$ 꼴로 감소",
-    "우함수 확장 $|x|$ 는 연속(꺾이기만 함)이지만 기함수 확장은 $x=\\pm\\pi$ 에서 끊겨요. 불연속이 있으면 계수가 $\\frac1n$ 로만 줄어요."
+    "$a_0=\\frac2\\pi\\int_0^\\pi x\\,dx=\\pi$, $\\ a_n=\\frac2\\pi\\int_0^\\pi x\\cos nx\\,dx=\\frac{2((-1)^n-1)}{\\pi n^2}$",
+    "$b_n=\\frac2\\pi\\int_0^\\pi x\\sin nx\\,dx=\\frac{2(-1)^{n+1}}{n}$",
+    "우함수 확장: $f(-x)=f(x)$ → $-\\pi\\lt x\\lt 0$ 에서 $f(x)=-x$.&emsp;기함수 확장: $f(-x)=-f(x)$ → $-\\pi\\lt x\\lt 0$ 에서 $f(x)=x$",
+    "같은 함수 $x$ 라도 $0\\lt x\\lt \\pi$ 밖에서는 두 급수가 서로 다른 함수를 나타내요."
    ]
   },
   {
@@ -4653,13 +4654,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 연습문제 유형 (이동 성질) · 새 문제",
-   "q": "교재 정의 $\\mathcal F\\{f\\}=\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx$ 에서 $\\mathcal F\\{e^{-|x|}\\}=\\dfrac{2}{1+\\alpha^2}$ 이다. 치환으로 $\\mathcal F\\{f(x-a)\\}=e^{i\\alpha a}F(\\alpha)$ 임을 보이고 $\\mathcal F\\left\\{e^{-|x-3|}\\right\\}$ 를 구하시오.",
-   "hint": "$u=x-a$ 로 치환하면 $e^{i\\alpha x}=e^{i\\alpha a}e^{i\\alpha u}$ 예요.",
-   "ans": "$\\mathcal F\\{e^{-|x-3|}\\}=\\dfrac{2e^{3i\\alpha}}{1+\\alpha^2}$",
+   "src": "수업 15.4 연산 성질 · 새 문제",
+   "q": "$f(x)\\to0\\ (x\\to\\infty)$ 일 때 $\\mathcal F_s\\{f'(x)\\}=-\\alpha\\,\\mathcal F_c\\{f(x)\\}$ 임을 부분적분으로 보이고, $f(x)=e^{-3x}$ 로 양변을 각각 계산해 확인하시오.",
+   "hint": "$\\int_0^\\infty f'(x)\\sin\\alpha x\\,dx$ 에서 $u=\\sin\\alpha x$, $dv=f'(x)\\,dx$. 경계항은 $x=0$ 에서 $\\sin0=0$ 이라 사라져요.",
+   "ans": "$\\mathcal F_s\\{f'\\}=\\big[f(x)\\sin\\alpha x\\big]_0^\\infty-\\alpha\\displaystyle\\int_0^\\infty f(x)\\cos\\alpha x\\,dx=-\\alpha\\mathcal F_c\\{f\\}$; $\\ f=e^{-3x}$ 일 때 양변 모두 $-\\dfrac{3\\alpha}{9+\\alpha^2}$",
    "sol": [
-    "$\\int_{-\\infty}^\\infty f(x-a)e^{i\\alpha x}\\,dx=\\int_{-\\infty}^\\infty f(u)e^{i\\alpha(u+a)}\\,du=e^{i\\alpha a}F(\\alpha)$",
-    "$a=3$: $\\mathcal F\\{e^{-|x-3|}\\}=e^{3i\\alpha}\\cdot\\frac{2}{1+\\alpha^2}$ (크기는 그대로, 위상만 바뀌어요)"
+    "부분적분: $\\int_0^\\infty f'\\sin\\alpha x\\,dx=\\big[f\\sin\\alpha x\\big]_0^\\infty-\\alpha\\int_0^\\infty f\\cos\\alpha x\\,dx=0-\\alpha\\mathcal F_c\\{f\\}$",
+    "좌변: $\\mathcal F_s\\{-3e^{-3x}\\}=-3\\cdot\\frac{\\alpha}{9+\\alpha^2}$",
+    "우변: $-\\alpha\\cdot\\frac{3}{9+\\alpha^2}=-\\frac{3\\alpha}{9+\\alpha^2}$ — 좌변과 같아요. (코사인 쪽은 $\\mathcal F_c\\{f'\\}=\\alpha\\mathcal F_s\\{f\\}-f(0)$ 로 $f(0)$ 이 남아요.)"
    ]
   },
   {
@@ -4715,13 +4717,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 연산 성질 · 새 문제",
-   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>반무한 구간 $x>0$ 의 경계값 문제에서 $x=0$ 에서의 함숫값 $u(0,t)$ 가 주어지면 푸리에 사인 변환을, 도함수 값 $u_x(0,t)$ 가 주어지면 푸리에 코사인 변환을 쓰는 것이 알맞다.",
-   "hint": "$\\mathcal F_s\\{f''\\}=-\\alpha^2F(\\alpha)+\\alpha f(0)$, $\\ \\mathcal F_c\\{f''\\}=-\\alpha^2F(\\alpha)-f'(0)$ 에 어떤 경계값이 들어가는지 봐요.",
+   "src": "수업 15.4 정의 · 새 문제",
+   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>교재 정의 $\\mathcal F\\{f\\}=\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx$ 에서, 실함수 $f$ 가 우함수이면 $\\mathcal F\\{f\\}=2\\mathcal F_c\\{f\\}$ 로 실수값이고, 기함수이면 $\\mathcal F\\{f\\}=2i\\,\\mathcal F_s\\{f\\}$ 로 순허수값이다.",
+   "hint": "$e^{i\\alpha x}=\\cos\\alpha x+i\\sin\\alpha x$ 로 나눠요. (우함수)×(기함수) 를 대칭 구간에서 적분하면 $0$ 이에요.",
    "ans": "참 (T)",
    "sol": [
-    "$\\mathcal F_s\\{f''\\}=-\\alpha^2F(\\alpha)+\\alpha f(0)$ 에는 $f(0)$ 이 필요 → 함숫값(디리클레) 조건이면 사인 변환",
-    "$\\mathcal F_c\\{f''\\}=-\\alpha^2F(\\alpha)-f'(0)$ 에는 $f'(0)$ 이 필요 → 도함수(노이만) 조건이면 코사인 변환"
+    "$\\mathcal F\\{f\\}=\\int_{-\\infty}^\\infty f\\cos\\alpha x\\,dx+i\\int_{-\\infty}^\\infty f\\sin\\alpha x\\,dx$",
+    "우함수: 둘째 적분이 $0$, 첫째는 $2\\int_0^\\infty f\\cos\\alpha x\\,dx=2\\mathcal F_c\\{f\\}$ (실수)",
+    "기함수: 첫째 적분이 $0$, 둘째는 $2i\\int_0^\\infty f\\sin\\alpha x\\,dx=2i\\mathcal F_s\\{f\\}$ (순허수). 예: $\\mathcal F\\{e^{-|x|}\\}=\\frac{2}{1+\\alpha^2}$, $\\ \\mathcal F\\{xe^{-|x|}\\}=\\frac{4i\\alpha}{(1+\\alpha^2)^2}$"
    ]
   },
   {
@@ -5671,14 +5674,15 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 · 옛 개념 정리 실전 2번",
-   "q": "$\\int_{-\\infty}^\\infty e^{-x^2}\\,dx = \\sqrt\\pi$임을 이용하여 $f(x) = e^{-ax^2}$ ($a>0$)의 푸리에 변환 $\\mathcal{F}\\{f(x)\\} = \\int_{-\\infty}^\\infty e^{-ax^2}e^{i\\alpha x}\\,dx$를 구하시오.",
-   "hint": "지수를 완전제곱 $-a\\left(x-\\frac{i\\alpha}{2a}\\right)^2-\\frac{\\alpha^2}{4a}$ 로 묶고, 평행이동한 적분이 $\\sqrt{\\pi/a}$ 임을 써요.",
-   "ans": "$\\mathcal F\\{e^{-ax^2}\\}=\\sqrt{\\dfrac\\pi a}\\,e^{-\\alpha^2/(4a)}$",
+   "src": "수업 15.4 연산 성질 · 새 문제",
+   "q": "$\\mathcal F\\{e^{-|x|}\\}=\\dfrac{2}{1+\\alpha^2}$ (교재 정의 $\\mathcal F\\{f\\}=\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx$) 와 미분 성질 $\\mathcal F\\{f'(x)\\}=-i\\alpha F(\\alpha)$ 를 이용해 $g(x)=\\begin{cases}e^{-x},&amp;x>0\\\\-e^{x},&amp;x\\lt 0\\end{cases}$ 의 푸리에 변환을 구하고, 정의대로 직접 적분한 결과와 비교하시오.",
+   "hint": "$\\dfrac{d}{dx}e^{-|x|}$ 를 $x>0$, $x\\lt 0$ 으로 나눠 구하면 $-g(x)$ 예요. 직접 적분은 $\\int_0^\\infty e^{-x}e^{i\\alpha x}dx-\\int_{-\\infty}^0e^{x}e^{i\\alpha x}dx$.",
+   "ans": "$\\mathcal F\\{g\\}=\\dfrac{2i\\alpha}{1+\\alpha^2}$",
    "sol": [
-    "지수를 완전제곱식으로 묶으면 $-ax^2 + i\\alpha x = -a\\left(x - \\frac{i\\alpha}{2a}\\right)^2 - \\frac{\\alpha^2}{4a}$.",
-    "코시 정리에 의해 평행이동 적분값이 보존되므로 $\\int_{-\\infty}^\\infty e^{-au^2}\\,du = \\sqrt{\\frac{\\pi}{a}}$.",
-    "따라서 $\\mathcal{F}\\{e^{-ax^2}\\} = \\mathbf{\\sqrt{\\frac{\\pi}{a}}\\,e^{-\\alpha^2/(4a)}}$."
+    "$f(x)=e^{-|x|}$ 이면 $f'(x)=-e^{-x}\\ (x>0)$, $\\ e^{x}\\ (x\\lt 0)$ → $f'=-g$",
+    "성질: $\\mathcal F\\{g\\}=-\\mathcal F\\{f'\\}=i\\alpha\\cdot\\frac{2}{1+\\alpha^2}=\\frac{2i\\alpha}{1+\\alpha^2}$",
+    "직접: $\\int_0^\\infty e^{-(1-i\\alpha)x}dx-\\int_{-\\infty}^0e^{(1+i\\alpha)x}dx=\\frac{1}{1-i\\alpha}-\\frac{1}{1+i\\alpha}=\\frac{2i\\alpha}{1+\\alpha^2}$ — 같아요.",
+    "$g$ 는 기함수라 변환이 순허수로 나와요."
    ]
   },
   {
@@ -5790,13 +5794,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.2",
    "type": "12-fs",
-   "src": "Zill 12.2 심화 (파세발 항등식) · 새 문제",
-   "q": "$f(x)=x\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수 $x\\sim2\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n}\\sin nx$ 에 파세발 항등식 $\\dfrac1\\pi\\displaystyle\\int_{-\\pi}^{\\pi}f(x)^2dx=\\frac{a_0^2}{2}+\\sum_{n=1}^\\infty\\left(a_n^2+b_n^2\\right)$ 을 적용해 $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}$ 을 구하시오.",
-   "hint": "$a_0=a_n=0$, $b_n^2=\\frac4{n^2}$ 이에요. 왼쪽은 $\\frac1\\pi\\int_{-\\pi}^\\pi x^2dx$.",
-   "ans": "$\\dfrac{\\pi^2}6$",
+   "src": "수업 12.2 예제 1 · 새 문제",
+   "q": "$f(x)=\\begin{cases}0,&amp;-\\pi\\lt x\\lt 0\\\\\\pi-x,&amp;0\\le x\\lt \\pi\\end{cases}$ 의 푸리에 급수를 구하고, (a) $x=0$ 에서의 수렴값으로 $\\displaystyle\\sum_{k=0}^\\infty\\frac{1}{(2k+1)^2}$ 을, (b) $x=\\dfrac\\pi2$ 를 대입해 $\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^k}{2k+1}$ 을 구하시오.",
+   "hint": "$a_n=\\frac1\\pi\\int_0^\\pi(\\pi-x)\\cos nx\\,dx$, $b_n=\\frac1\\pi\\int_0^\\pi(\\pi-x)\\sin nx\\,dx$. $x=0$ 은 불연속점이라 급수는 $\\frac{f(0+)+f(0-)}{2}$ 로 수렴해요.",
+   "ans": "$f(x)\\sim\\dfrac\\pi4+\\displaystyle\\sum_{n=1}^\\infty\\left[\\frac{1-(-1)^n}{n^2\\pi}\\cos nx+\\frac1n\\sin nx\\right]$ $\\quad$ (a) $\\dfrac{\\pi^2}{8}$ $\\quad$ (b) $\\dfrac\\pi4$",
    "sol": [
-    "왼쪽: $\\frac1\\pi\\int_{-\\pi}^\\pi x^2dx=\\frac{2\\pi^2}3$",
-    "오른쪽: $\\sum b_n^2=\\sum\\frac4{n^2}$ → $\\frac{2\\pi^2}3=4\\sum\\frac1{n^2}$ → $\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}6$"
+    "$a_0=\\frac1\\pi\\int_0^\\pi(\\pi-x)\\,dx=\\frac\\pi2$, $\\ a_n=\\frac{1-(-1)^n}{n^2\\pi}$, $\\ b_n=\\frac1n$",
+    "(a) $x=0$: $\\frac{\\pi+0}{2}=\\frac\\pi4+\\frac2\\pi\\sum_{k=0}^\\infty\\frac{1}{(2k+1)^2}$ → $\\sum\\frac{1}{(2k+1)^2}=\\frac{\\pi^2}{8}$",
+    "(b) $x=\\frac\\pi2$ (연속, $f=\\frac\\pi2$): $a_n\\ne0$ 인 홀수 $n$ 에서 $\\cos\\frac{n\\pi}2=0$ 이라 코사인 항이 모두 사라짐",
+    "$\\frac\\pi2=\\frac\\pi4+\\sum_{n=1}^\\infty\\frac{\\sin\\frac{n\\pi}{2}}{n}=\\frac\\pi4+\\left(1-\\frac13+\\frac15-\\cdots\\right)$ → $\\frac\\pi4$"
    ]
   },
   {
@@ -5821,14 +5827,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.3",
    "type": "12-half",
-   "src": "Zill 12.3 심화 (반구간 전개 + 파세발 항등식) · 새 문제",
-   "q": "$f(x)=x\\ (0\\lt x\\lt 1)$ 의 푸리에 코사인 급수를 구하고, 파세발 항등식 $\\dfrac2L\\displaystyle\\int_0^Lf(x)^2dx=\\frac{a_0^2}2+\\sum_{n=1}^\\infty a_n^2$ 을 이용해 $\\displaystyle\\sum_{k=1}^\\infty\\frac{1}{(2k-1)^4}$ 을 구하시오.",
-   "hint": "$L=1$: $a_0=2\\int_0^1x\\,dx$, $a_n=2\\int_0^1x\\cos n\\pi x\\,dx$ — 짝수 $n$ 은 $0$, 홀수 $n$ 은 $-\\frac{4}{n^2\\pi^2}$.",
-   "ans": "$x\\sim\\dfrac12-\\dfrac4{\\pi^2}\\sum_{k=1}^\\infty\\dfrac{\\cos(2k-1)\\pi x}{(2k-1)^2}$, $\\ \\sum\\dfrac1{(2k-1)^4}=\\dfrac{\\pi^4}{96}$",
+   "src": "숙제 12.3 #54 유형 · 새 문제",
+   "q": "$f(x)=e^x\\ (0\\lt x\\lt \\pi)$ 를 푸리에 코사인 급수로 전개하시오. 또 이 급수가 (a) 구간 $-\\pi\\lt x\\lt 0$ 에서 나타내는 함수와 (b) $x=0$, $x=\\pi$ 에서 수렴하는 값을 쓰시오.",
+   "hint": "$\\int e^x\\cos nx\\,dx=\\frac{e^x(\\cos nx+n\\sin nx)}{1+n^2}$. 코사인 급수는 우함수 확장을 나타내고, 우함수 확장은 $x=0$, $x=\\pm\\pi$ 에서 연속이에요.",
+   "ans": "$e^x\\sim\\dfrac{e^\\pi-1}{\\pi}+\\dfrac2\\pi\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^ne^\\pi-1}{1+n^2}\\cos nx$ $\\quad$ (a) $e^{-x}$ $\\quad$ (b) $x=0$ 에서 $1$, $x=\\pi$ 에서 $e^\\pi$",
    "sol": [
-    "$a_0=1$, $\\ a_n=\\frac{2((-1)^n-1)}{n^2\\pi^2}$ → 홀수 $n$ 만 $-\\frac4{n^2\\pi^2}$",
-    "파세발: $2\\int_0^1x^2dx=\\frac23=\\frac12+\\sum_{n\\ \\text{홀수}}\\frac{16}{n^4\\pi^4}$",
-    "$\\frac16=\\frac{16}{\\pi^4}\\sum_{k=1}^\\infty\\frac1{(2k-1)^4}$ → $\\sum\\frac1{(2k-1)^4}=\\frac{\\pi^4}{96}$"
+    "$a_0=\\frac2\\pi\\int_0^\\pi e^x\\,dx=\\frac{2(e^\\pi-1)}{\\pi}$ → 상수항 $\\frac{e^\\pi-1}{\\pi}$",
+    "$a_n=\\frac2\\pi\\left[\\frac{e^x(\\cos nx+n\\sin nx)}{1+n^2}\\right]_0^\\pi=\\frac{2\\left((-1)^ne^\\pi-1\\right)}{\\pi(1+n^2)}$",
+    "(a) 우함수 확장: $-\\pi\\lt x\\lt 0$ 에서 $f(x)=f(-x)=e^{-x}$",
+    "(b) 우함수 확장 $e^{|x|}$ 는 $x=0$ 과 $x=\\pm\\pi$ 에서 연속 → $e^0=1$, $e^\\pi$"
    ]
   },
   {
@@ -5885,13 +5892,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 심화 · 새 문제",
-   "q": "교재 정의 $\\mathcal F\\{f\\}=\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx$ 와 $\\mathcal F\\{e^{-x^2}\\}=\\sqrt\\pi\\,e^{-\\alpha^2/4}$ 를 이용해 $\\mathcal F\\left\\{e^{-(x-1)^2}\\right\\}$ 를 구하시오.",
-   "hint": "$u=x-1$ 로 치환하면 $e^{i\\alpha x}=e^{i\\alpha}e^{i\\alpha u}$ — 평행이동 성질 $\\mathcal F\\{f(x-a)\\}=e^{i\\alpha a}F(\\alpha)$.",
-   "ans": "$\\sqrt\\pi\\,e^{i\\alpha-\\alpha^2/4}$",
+   "src": "수업 15.4 연산 성질 · 새 문제",
+   "q": "$\\mathcal F\\left\\{\\dfrac{1}{1+x^2}\\right\\}=\\pi e^{-|\\alpha|}$ (교재 정의 $\\mathcal F\\{f\\}=\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx$) 와 미분 성질 $\\mathcal F\\{f'(x)\\}=-i\\alpha F(\\alpha)$ 를 이용해 $\\mathcal F\\left\\{\\dfrac{x}{(1+x^2)^2}\\right\\}$ 를 구하시오.",
+   "hint": "$\\dfrac{d}{dx}\\dfrac{1}{1+x^2}=-\\dfrac{2x}{(1+x^2)^2}$ 이므로 구하는 함수는 $-\\frac12f'(x)$ 예요.",
+   "ans": "$\\mathcal F\\left\\{\\dfrac{x}{(1+x^2)^2}\\right\\}=\\dfrac{i\\pi\\alpha}{2}e^{-|\\alpha|}$",
    "sol": [
-    "$\\int_{-\\infty}^\\infty e^{-(x-1)^2}e^{i\\alpha x}dx\\overset{u=x-1}{=}e^{i\\alpha}\\int_{-\\infty}^\\infty e^{-u^2}e^{i\\alpha u}du$",
-    "$=e^{i\\alpha}\\sqrt\\pi\\,e^{-\\alpha^2/4}=\\sqrt\\pi\\,e^{i\\alpha-\\alpha^2/4}$"
+    "$f(x)=\\frac{1}{1+x^2}$, $\\ f'(x)=-\\frac{2x}{(1+x^2)^2}$ → $\\frac{x}{(1+x^2)^2}=-\\frac12f'(x)$",
+    "$\\mathcal F\\{f'\\}=-i\\alpha\\cdot\\pi e^{-|\\alpha|}$",
+    "$\\mathcal F\\left\\{\\frac{x}{(1+x^2)^2}\\right\\}=-\\frac12\\left(-i\\alpha\\pi e^{-|\\alpha|}\\right)=\\frac{i\\pi\\alpha}{2}e^{-|\\alpha|}$ (기함수라 순허수)"
    ]
   },
   {
@@ -5948,13 +5956,15 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-cr",
-   "src": "Zill 17.5 심화 (극좌표 코시-리만 방정식) · 새 문제",
-   "q": "$r>0,\\ -\\pi\\lt \\theta\\lt \\pi$ 에서 $f(z)=\\ln r+i\\theta$ 가 극좌표 코시-리만 방정식 $u_r=\\frac1rv_\\theta,\\ v_r=-\\frac1ru_\\theta$ 를 만족함을 보이고, $f'(z)=e^{-i\\theta}(u_r+iv_r)$ 를 $z$ 의 식으로 나타내시오.",
-   "hint": "$u=\\ln r$, $v=\\theta$. $re^{i\\theta}=z$ 예요.",
-   "ans": "$f'(z)=\\dfrac1z$",
+   "src": "수업 17.5 복습문제 유형 · 새 문제",
+   "q": "$f(z)=3x^2y^2-6ix^2y^2$ 이 미분가능한 점을 모두 구하고, 그 점에서 $f'(z)$ 의 값을 구하시오. 또 $f$ 가 해석적인 점이 있는지 판단하시오.",
+   "hint": "$u=3x^2y^2$, $v=-6x^2y^2$ 로 코시-리만 방정식 두 개를 인수분해해요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
+   "ans": "좌표축 위의 점 ($x=0$ 또는 $y=0$) 에서만 미분가능하고 거기서 $f'(z)=0$; 해석적인 점은 없음",
    "sol": [
-    "$u_r=\\frac1r=\\frac1r v_\\theta$ ($v_\\theta=1$), $\\ v_r=0=-\\frac1ru_\\theta$ ($u_\\theta=0$) → 성립하고 편도함수가 연속이라 해석적",
-    "$f'(z)=e^{-i\\theta}\\left(\\frac1r+0\\right)=\\frac{1}{re^{i\\theta}}=\\frac1z$"
+    "$u_x=6xy^2$, $v_y=-12x^2y$ → $u_x=v_y$: $6xy(y+2x)=0$",
+    "$u_y=6x^2y$, $-v_x=12xy^2$ → $u_y=-v_x$: $6xy(x-2y)=0$",
+    "두 식을 모두 만족: $xy=0$, 또는 $y=-2x$ 이고 $x=2y$ (원점뿐). 편도함수가 연속이므로 $x$ 축과 $y$ 축 위에서 미분가능",
+    "그 점에서 $f'=u_x+iv_x=6xy^2-12ixy^2=0$. 좌표축 위 어느 점의 근방에도 미분불가능한 점이 있으므로 해석적인 점은 없어요."
    ]
   },
   {
@@ -6104,11 +6114,11 @@ window.CM_DATA = {
    "type": "19-indent",
    "src": "Zill 19.6 심화 · 새 문제",
    "q": "유수 정리를 이용해 $\\displaystyle\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+9}\\,dx$ 를 구하시오.",
-   "hint": "$\\oint\\frac{ze^{iz}}{z^2+9}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 이라 조르당 보조정리가 필요해요.",
+   "hint": "$\\oint\\frac{ze^{iz}}{z^2+9}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 뿐이지만 $e^{iz}$ 가 곱해져 있어서 큰 반원 위 적분이 $0$ 으로 가요.",
    "ans": "$\\dfrac{\\pi}{e^3}$",
    "sol": [
     "상반평면 극점 $z=3i$: $\\operatorname{Res}=\\frac{3ie^{-3}}{6i}=\\frac{e^{-3}}2$",
-    "$\\int_{-\\infty}^\\infty\\frac{xe^{ix}}{x^2+9}dx=2\\pi i\\cdot\\frac{e^{-3}}2=\\pi ie^{-3}$ (조르당 보조정리로 큰 반원 위 적분은 $0$)",
+    "$\\int_{-\\infty}^\\infty\\frac{xe^{ix}}{x^2+9}dx=2\\pi i\\cdot\\frac{e^{-3}}2=\\pi ie^{-3}$ ($e^{iz}$ 꼴이고 분모 차수가 $1$ 높아 $R\\to\\infty$ 에서 큰 반원 위 적분은 $0$)",
     "허수부: $\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+9}dx=\\pi e^{-3}$"
    ]
   },
@@ -6118,14 +6128,14 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.1",
    "type": "12-ortho",
-   "src": "Zill 12.1 가중함수 · 새 문제",
-   "q": "$T_0=1$, $T_1=x$, $T_2=2x^2-1$ 이 구간 $[-1,1]$ 에서 가중함수 $w(x)=\\dfrac{1}{\\sqrt{1-x^2}}$ 에 대해 서로 직교함을 치환 $x=\\cos\\theta$ 로 보이고, 가중 노름 $\\|T_0\\|$, $\\|T_2\\|$ 를 구하시오.",
-   "hint": "$x=\\cos\\theta$ 이면 $\\frac{dx}{\\sqrt{1-x^2}}=-d\\theta$, $T_1=\\cos\\theta$, $T_2=\\cos2\\theta$ 가 돼요. 구간은 $\\theta:\\pi\\to0$.",
-   "ans": "가중 내적이 모두 $0$, $\\ \\|T_0\\|=\\sqrt\\pi$, $\\ \\|T_2\\|=\\sqrt{\\dfrac\\pi2}$",
+   "src": "숙제 12.1 #17 유형 · 새 문제",
+   "q": "$\\{\\phi_n(x)\\}$ 가 구간 $[a,b]$ 에서 직교집합일 때 $m\\ne n$ 이면 $\\|\\phi_m+\\phi_n\\|^2=\\|\\phi_m\\|^2+\\|\\phi_n\\|^2$ 임을 보이고, 이를 이용해 구간 $[0,\\pi]$ 에서 $\\|\\sin x+\\sin2x+\\sin3x\\|$ 를 구하시오.",
+   "hint": "$\\|f\\|^2=(f,f)$ 를 전개하면 교차항 $2(\\phi_m,\\phi_n)$ 이 직교성으로 사라져요. $\\|\\sin nx\\|^2=\\frac\\pi2$.",
+   "ans": "$\\|\\sin x+\\sin2x+\\sin3x\\|=\\sqrt{\\dfrac{3\\pi}{2}}$",
    "sol": [
-    "$\\int_{-1}^1\\frac{T_mT_n}{\\sqrt{1-x^2}}\\,dx=\\int_0^\\pi\\cos m\\theta\\cos n\\theta\\,d\\theta$ ($T_n(\\cos\\theta)=\\cos n\\theta$)",
-    "$m\\ne n$ 이면 $0$: $\\int_0^\\pi\\cos2\\theta\\,d\\theta=0$, $\\int_0^\\pi\\cos\\theta\\cos2\\theta\\,d\\theta=0$, $\\int_0^\\pi\\cos\\theta\\,d\\theta=0$",
-    "$\\|T_0\\|^2=\\int_0^\\pi d\\theta=\\pi$, $\\ \\|T_2\\|^2=\\int_0^\\pi\\cos^22\\theta\\,d\\theta=\\frac\\pi2$"
+    "$\\|\\phi_m+\\phi_n\\|^2=\\int_a^b(\\phi_m^2+2\\phi_m\\phi_n+\\phi_n^2)\\,dx=\\|\\phi_m\\|^2+2(\\phi_m,\\phi_n)+\\|\\phi_n\\|^2=\\|\\phi_m\\|^2+\\|\\phi_n\\|^2$",
+    "$\\{\\sin nx\\}$ 는 $[0,\\pi]$ 에서 직교집합이고 $\\|\\sin nx\\|^2=\\frac\\pi2$. 같은 계산을 세 항에 적용하면 교차항이 모두 $0$",
+    "$\\|\\sin x+\\sin2x+\\sin3x\\|^2=3\\cdot\\frac\\pi2$ → $\\sqrt{\\frac{3\\pi}2}$"
    ]
   },
   {
@@ -6134,14 +6144,14 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.1",
    "type": "12-ortho",
-   "src": "Zill 12.1 개념 (최소제곱 근사) · 새 문제",
-   "q": "구간 $[-\\pi,\\pi]$ 에서 제곱오차 $E(c)=\\displaystyle\\int_{-\\pi}^{\\pi}(x-c\\sin x)^2\\,dx$ 를 최소로 하는 상수 $c$ 와 그때의 최솟값을 구하고, $c$ 가 $f(x)=x$ 의 푸리에 계수 $b_1$ 과 같음을 확인하시오.",
-   "hint": "$E(c)$ 를 전개하면 $c$ 의 이차식이에요. $\\int_{-\\pi}^\\pi x\\sin x\\,dx=2\\pi$, $\\int_{-\\pi}^{\\pi}\\sin^2x\\,dx=\\pi$.",
-   "ans": "$c=2\\ (=b_1)$, 최솟값 $\\dfrac{2\\pi^3}{3}-4\\pi$",
+   "src": "수업 12.1 직교급수 전개 · 12장 복습문제 3 유형 · 새 문제",
+   "q": "$\\left\\{1,\\ x,\\ x^2-\\tfrac13\\right\\}$ 은 구간 $[-1,1]$ 에서 직교집합이다. $f(x)=|x|$ 를 $c_0\\cdot1+c_1x+c_2\\left(x^2-\\tfrac13\\right)$ 꼴로 나타낼 때의 계수 $c_0,\\ c_1,\\ c_2$ 를 직교급수 전개의 계수 공식으로 구하시오.",
+   "hint": "$c_n=\\dfrac{(f,\\phi_n)}{\\|\\phi_n\\|^2}$. $|x|$ 는 우함수라 $(|x|,x)=0$ 이고, 나머지는 $2\\int_0^1$ 로 계산해요. $\\left\\|x^2-\\frac13\\right\\|^2=\\frac{8}{45}$.",
+   "ans": "$c_0=\\dfrac12$, $\\ c_1=0$, $\\ c_2=\\dfrac{15}{16}$",
    "sol": [
-    "$E(c)=\\int x^2\\,dx-2c\\int x\\sin x\\,dx+c^2\\int\\sin^2x\\,dx=\\frac{2\\pi^3}{3}-4\\pi c+\\pi c^2$",
-    "$E'(c)=-4\\pi+2\\pi c=0$ → $c=2$, $\\ E(2)=\\frac{2\\pi^3}{3}-4\\pi$",
-    "$b_1=\\frac1\\pi\\int_{-\\pi}^\\pi x\\sin x\\,dx=2$: 푸리에 계수는 제곱오차를 최소로 하는 계수예요."
+    "$c_0=\\frac{(|x|,1)}{\\|1\\|^2}=\\frac{2\\int_0^1x\\,dx}{2}=\\frac12$, $\\ c_1=\\frac{(|x|,x)}{\\|x\\|^2}=0$ (우함수 × 기함수)",
+    "$\\left(|x|,x^2-\\frac13\\right)=2\\int_0^1\\left(x^3-\\frac x3\\right)dx=2\\left(\\frac14-\\frac16\\right)=\\frac16$",
+    "$\\left\\|x^2-\\frac13\\right\\|^2=\\int_{-1}^1\\left(x^4-\\frac23x^2+\\frac19\\right)dx=\\frac25-\\frac49+\\frac29=\\frac{8}{45}$ → $c_2=\\frac{1/6}{8/45}=\\frac{15}{16}$"
    ]
   },
   {
@@ -6150,14 +6160,14 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.1",
    "type": "12-ortho",
-   "src": "Zill 12.1 개념 (파세발) · 새 문제",
-   "q": "$\\phi_n(x)=\\sqrt{\\dfrac2\\pi}\\sin nx$ 는 $[0,\\pi]$ 에서 정규직교집합이다. $f(x)=1$ 의 계수 $c_n=(f,\\phi_n)$ 을 구하고, 파세발 등식 $\\|f\\|^2=\\displaystyle\\sum_{n=1}^\\infty c_n^2$ 을 이용해 $\\displaystyle\\sum_{k=1}^\\infty\\frac{1}{(2k-1)^2}$ 을 구하시오.",
-   "hint": "$c_n=\\sqrt{\\frac2\\pi}\\int_0^\\pi\\sin nx\\,dx$. $\\|f\\|^2=\\int_0^\\pi1\\,dx=\\pi$.",
-   "ans": "$c_n=\\sqrt{\\dfrac2\\pi}\\cdot\\dfrac{1-(-1)^n}{n}$, $\\ \\sum_{k=1}^\\infty\\dfrac{1}{(2k-1)^2}=\\dfrac{\\pi^2}{8}$",
+   "src": "수업 12.1 예제 1 유형 · 새 문제",
+   "q": "$f_1(x)=1$, $f_2(x)=\\cos x$, $f_3(x)=\\sin x$ 에 대하여 (a) 구간 $[-\\pi,\\pi]$ 에서 $\\{f_1,f_2,f_3\\}$ 가 직교집합임을 보이고, (b) 구간 $[0,\\pi]$ 에서는 직교집합이 아님을 직교하지 않는 쌍과 그 내적을 구해 보이시오.",
+   "hint": "세 쌍 $(f_1,f_2)$, $(f_1,f_3)$, $(f_2,f_3)$ 의 내적을 구간마다 계산해요. 직교집합은 모든 쌍이 직교해야 해요.",
+   "ans": "(a) 세 내적 모두 $0$ $\\quad$ (b) $(f_1,f_3)=\\displaystyle\\int_0^\\pi\\sin x\\,dx=2\\ne0$ 이라 직교집합이 아님",
    "sol": [
-    "$c_n=\\sqrt{\\frac2\\pi}\\cdot\\frac{1-(-1)^n}{n}$ → 홀수 $n$ 에서 $\\sqrt{\\frac2\\pi}\\cdot\\frac2n$, 짝수 $n$ 에서 $0$",
-    "$\\sum c_n^2=\\frac2\\pi\\sum_{k=1}^\\infty\\frac{4}{(2k-1)^2}=\\|f\\|^2=\\pi$",
-    "$\\sum_{k=1}^\\infty\\frac{1}{(2k-1)^2}=\\frac{\\pi^2}{8}$"
+    "(a) $\\int_{-\\pi}^\\pi\\cos x\\,dx=0$, $\\int_{-\\pi}^{\\pi}\\sin x\\,dx=0$, $\\int_{-\\pi}^{\\pi}\\sin x\\cos x\\,dx=0$ → 직교집합",
+    "(b) $[0,\\pi]$: $\\int_0^\\pi\\cos x\\,dx=0$, $\\int_0^\\pi\\sin x\\cos x\\,dx=0$ 이지만 $\\int_0^\\pi\\sin x\\,dx=2$",
+    "한 쌍이라도 내적이 $0$ 이 아니면 직교집합이 아니에요. 직교성은 구간과 함께 정해져요."
    ]
   },
   {
@@ -6179,16 +6189,17 @@ window.CM_DATA = {
    "id": "F4-35",
    "lv": 4,
    "ch": 12,
-   "sec": "12.2",
+   "sec": "12.3",
    "type": "12-fs",
-   "src": "Zill 12.2 연습문제 (파세발) 유형 · 새 문제",
-   "q": "$f(x)=x^2\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수 $x^2\\sim\\dfrac{\\pi^2}{3}+4\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^2}\\cos nx$ 에 파세발 항등식 $\\dfrac1\\pi\\displaystyle\\int_{-\\pi}^{\\pi}f^2dx=\\frac{a_0^2}{2}+\\sum_{n=1}^\\infty(a_n^2+b_n^2)$ 을 적용해 $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^4}$ 을 구하시오.",
-   "hint": "$a_0=\\frac{2\\pi^2}{3}$ (상수항의 두 배), $a_n=\\frac{4(-1)^n}{n^2}$, $b_n=0$.",
-   "ans": "$\\dfrac{\\pi^4}{90}$",
+   "src": "숙제 12.3 #35 유형 · 새 문제",
+   "q": "$f(x)=x^2\\ (0\\lt x\\lt 2\\pi)$ 를 주기 $2\\pi$ 인 푸리에 급수로 전개하고, 이 급수가 $x=0$ 에서 수렴하는 값을 이용해 $\\displaystyle\\sum_{n=1}^\\infty\\frac{1}{n^2}$ 을 구하시오.",
+   "hint": "한 주기 $(0,2\\pi)$ 에서 적분해요: $a_n=\\frac1\\pi\\int_0^{2\\pi}x^2\\cos nx\\,dx$, $b_n=\\frac1\\pi\\int_0^{2\\pi}x^2\\sin nx\\,dx$. $x=0$ 은 주기 확장의 불연속점이에요.",
+   "ans": "$f(x)\\sim\\dfrac{4\\pi^2}{3}+\\displaystyle\\sum_{n=1}^\\infty\\left(\\frac{4}{n^2}\\cos nx-\\frac{4\\pi}{n}\\sin nx\\right)$, $\\ \\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}{6}$",
    "sol": [
-    "좌변: $\\frac1\\pi\\int_{-\\pi}^\\pi x^4\\,dx=\\frac{2\\pi^4}{5}$",
-    "우변: $\\frac12\\left(\\frac{2\\pi^2}{3}\\right)^2+\\sum\\frac{16}{n^4}=\\frac{2\\pi^4}{9}+16\\sum\\frac{1}{n^4}$",
-    "$16\\sum\\frac1{n^4}=\\frac{2\\pi^4}{5}-\\frac{2\\pi^4}{9}=\\frac{8\\pi^4}{45}$ → $\\sum\\frac{1}{n^4}=\\frac{\\pi^4}{90}$"
+    "$a_0=\\frac1\\pi\\int_0^{2\\pi}x^2\\,dx=\\frac{8\\pi^2}{3}$ → 상수항 $\\frac{4\\pi^2}{3}$",
+    "$a_n=\\frac1\\pi\\left[\\frac{2x\\cos nx}{n^2}\\right]_0^{2\\pi}=\\frac{4}{n^2}$, $\\ b_n=\\frac1\\pi\\left[-\\frac{x^2\\cos nx}{n}\\right]_0^{2\\pi}=-\\frac{4\\pi}{n}$ (나머지 경계항은 $0$)",
+    "$x=0$: $f(0+)=0$, $f(0-)=f(2\\pi-)=4\\pi^2$ → 급수는 $2\\pi^2$ 로 수렴",
+    "$2\\pi^2=\\frac{4\\pi^2}{3}+4\\sum\\frac{1}{n^2}$ → $\\sum\\frac1{n^2}=\\frac{\\pi^2}{6}$"
    ]
   },
   {
@@ -6197,14 +6208,14 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.2",
    "type": "12-fs",
-   "src": "Zill 12.2 연습문제 (항별 미분) 유형 · 새 문제",
-   "q": "$x\\sin x=1-\\dfrac12\\cos x+2\\displaystyle\\sum_{n=2}^\\infty\\frac{(-1)^{n+1}}{n^2-1}\\cos nx\\ (-\\pi\\le x\\le\\pi)$ 를 항별로 미분해 $f(x)=x\\cos x\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수를 구하시오. 또 항별 미분이 허용되는 이유를 쓰시오.",
-   "hint": "$(x\\sin x)'=\\sin x+x\\cos x$. 우변을 미분한 뒤 $\\sin x$ 를 이항해요.",
-   "ans": "$x\\cos x\\sim-\\dfrac12\\sin x+2\\displaystyle\\sum_{n=2}^\\infty\\frac{(-1)^nn}{n^2-1}\\sin nx$",
+   "src": "수업 12.2 정의 · 새 문제",
+   "q": "$f(x)=\\sin^3x+\\cos^4x\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수를 구하시오. (계수 적분을 하지 않고 삼각함수 공식으로 구할 것)",
+   "hint": "$\\sin^3x=\\frac{3\\sin x-\\sin3x}{4}$, $\\ \\cos^4x=\\left(\\frac{1+\\cos2x}{2}\\right)^2$ 을 일차 코사인들의 합으로 바꿔요. 유한한 삼각급수는 그 자체가 푸리에 급수예요.",
+   "ans": "$f(x)=\\dfrac38+\\dfrac12\\cos2x+\\dfrac18\\cos4x+\\dfrac34\\sin x-\\dfrac14\\sin3x$ $\\ \\left(a_0=\\tfrac34,\\ a_2=\\tfrac12,\\ a_4=\\tfrac18,\\ b_1=\\tfrac34,\\ b_3=-\\tfrac14\\right)$",
    "sol": [
-    "우변 미분: $\\frac12\\sin x+2\\sum_{n=2}^\\infty\\frac{(-1)^nn}{n^2-1}\\sin nx$",
-    "좌변: $\\sin x+x\\cos x$ → $x\\cos x=-\\frac12\\sin x+2\\sum_{n=2}^\\infty\\frac{(-1)^nn}{n^2-1}\\sin nx$",
-    "$x\\sin x$ 의 주기 확장은 연속($\\pm\\pi$ 에서 값이 $0$ 으로 같음)이고 도함수가 조각마다 매끄러워 항별 미분이 허용돼요."
+    "$\\sin^3x=\\frac34\\sin x-\\frac14\\sin3x$ (3배각 공식)",
+    "$\\cos^4x=\\frac14\\left(1+2\\cos2x+\\cos^22x\\right)=\\frac14+\\frac12\\cos2x+\\frac18(1+\\cos4x)=\\frac38+\\frac12\\cos2x+\\frac18\\cos4x$",
+    "직교성 때문에 푸리에 계수는 하나로 정해지므로 위 식의 계수가 곧 푸리에 계수예요. 나머지 $a_n,\\ b_n$ 은 $0$"
    ]
   },
   {
@@ -6213,14 +6224,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.2",
    "type": "12-fs",
-   "src": "Zill 12.2 연습문제 (항별 적분) 유형 · 새 문제",
-   "q": "$x=2\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n}\\sin nx\\ (-\\pi\\lt x\\lt \\pi)$ 를 $0$ 부터 $x$ 까지 항별로 적분하고 $\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n^2}=\\frac{\\pi^2}{12}$ 를 이용해 $x^2$ 의 푸리에 급수를 구하시오.",
-   "hint": "$\\int_0^x\\sin nt\\,dt=\\frac{1-\\cos nx}{n}$. 상수 부분의 합을 주어진 급수의 값으로 바꿔요.",
-   "ans": "$x^2=\\dfrac{\\pi^2}{3}+4\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^2}\\cos nx$",
+   "src": "수업 12.2 예제 2 유형 · 새 문제",
+   "q": "$f(x)=\\begin{cases}1,&amp;|x|\\lt \\frac\\pi2\\\\0,&amp;\\frac\\pi2\\lt |x|\\lt \\pi\\end{cases}$ 의 푸리에 급수를 구하고, $x=\\dfrac\\pi4$ 를 대입해 $1+\\dfrac13-\\dfrac15-\\dfrac17+\\dfrac19+\\dfrac1{11}-\\cdots$ (부호가 $+,+,-,-$ 로 반복)의 값을 구하시오.",
+   "hint": "우함수: $a_n=\\frac2\\pi\\int_0^{\\pi/2}\\cos nx\\,dx=\\frac{2}{n\\pi}\\sin\\frac{n\\pi}{2}$. 홀수 $n$ 에서 $\\sin\\frac{n\\pi}2\\cos\\frac{n\\pi}{4}$ 의 부호를 차례로 써 봐요.",
+   "ans": "$f(x)\\sim\\dfrac12+\\dfrac2\\pi\\displaystyle\\sum_{n=1}^\\infty\\frac{\\sin\\frac{n\\pi}{2}}{n}\\cos nx$, 합 $\\dfrac{\\sqrt2\\,\\pi}{4}$",
    "sol": [
-    "$\\frac{x^2}{2}=2\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n}\\cdot\\frac{1-\\cos nx}{n}=2\\sum\\frac{(-1)^{n+1}}{n^2}-2\\sum\\frac{(-1)^{n+1}}{n^2}\\cos nx$",
-    "$\\frac{x^2}{2}=\\frac{\\pi^2}{6}+2\\sum\\frac{(-1)^n}{n^2}\\cos nx$",
-    "두 배 하면 $x^2=\\frac{\\pi^2}{3}+4\\sum\\frac{(-1)^n}{n^2}\\cos nx$ (푸리에 급수는 불연속이 있어도 항별 적분이 돼요)"
+    "$a_0=\\frac2\\pi\\cdot\\frac\\pi2=1$ → 상수항 $\\frac12$, $\\ a_n=\\frac{2}{n\\pi}\\sin\\frac{n\\pi}{2}$ (짝수 $n$ 은 $0$), $b_n=0$",
+    "$x=\\frac\\pi4$ (연속, $f=1$): $1=\\frac12+\\frac2\\pi\\sum_{n\\ \\text{홀수}}\\frac{\\sin\\frac{n\\pi}2\\cos\\frac{n\\pi}{4}}{n}$",
+    "$n=1,3,5,7,\\dots$ 에서 $\\sin\\frac{n\\pi}{2}\\cos\\frac{n\\pi}{4}=\\frac{\\sqrt2}{2}\\times(+,+,-,-,\\dots)$ → $\\frac12=\\frac2\\pi\\cdot\\frac{\\sqrt2}{2}S$",
+    "$S=1+\\frac13-\\frac15-\\frac17+\\cdots=\\frac{\\pi}{2\\sqrt2}=\\frac{\\sqrt2\\pi}{4}$"
    ]
   },
   {
@@ -6229,14 +6241,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.2",
    "type": "12-fs",
-   "src": "Zill 12.2 연습문제 (파세발) 유형 · 새 문제",
-   "q": "$f(x)=x^3-\\pi^2x\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 계수 $b_n$ 을 구하고, 파세발 항등식을 이용해 $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^6}$ 을 구하시오.",
-   "hint": "기함수. $b_n=\\frac2\\pi\\int_0^\\pi(x^3-\\pi^2x)\\sin nx\\,dx=\\frac{12(-1)^n}{n^3}$. $\\int_0^\\pi(x^3-\\pi^2x)^2dx=\\frac{8\\pi^7}{105}$.",
-   "ans": "$b_n=\\dfrac{12(-1)^n}{n^3}$, $\\ \\sum_{n=1}^\\infty\\dfrac{1}{n^6}=\\dfrac{\\pi^6}{945}$",
+   "src": "수업 12.2 예제 2 · 12장 복습문제 6 유형 · 새 문제",
+   "q": "$f(x)=x^4-2\\pi^2x^2\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수를 구하고, $x=\\pi$ 를 대입해 $\\displaystyle\\sum_{n=1}^\\infty\\frac1{n^4}$ 을 구하시오.",
+   "hint": "우함수. $\\int_0^\\pi x^4\\cos nx\\,dx=(-1)^n\\left(\\frac{4\\pi^3}{n^2}-\\frac{24\\pi}{n^4}\\right)$, $\\int_0^\\pi x^2\\cos nx\\,dx=\\frac{2\\pi(-1)^n}{n^2}$ — $\\frac{1}{n^2}$ 항이 서로 지워져요.",
+   "ans": "$f(x)\\sim-\\dfrac{7\\pi^4}{15}+48\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n^4}\\cos nx$, $\\ \\displaystyle\\sum_{n=1}^\\infty\\frac{1}{n^4}=\\frac{\\pi^4}{90}$",
    "sol": [
-    "부분적분(경계에서 $x^3-\\pi^2x=0$): $b_n=\\frac2\\pi\\cdot\\frac{6\\pi(-1)^n}{n^3}=\\frac{12(-1)^n}{n^3}$",
-    "$\\frac1\\pi\\int_{-\\pi}^{\\pi}f^2\\,dx=\\frac2\\pi\\cdot\\pi^7\\left(\\frac17-\\frac25+\\frac13\\right)=\\frac{16\\pi^6}{105}$",
-    "파세발: $\\frac{16\\pi^6}{105}=\\sum\\frac{144}{n^6}$ → $\\sum\\frac{1}{n^6}=\\frac{\\pi^6}{945}$"
+    "$a_0=\\frac2\\pi\\left(\\frac{\\pi^5}{5}-\\frac{2\\pi^5}{3}\\right)=-\\frac{14\\pi^4}{15}$ → 상수항 $-\\frac{7\\pi^4}{15}$, $\\ b_n=0$",
+    "$a_n=\\frac2\\pi(-1)^n\\left[\\frac{4\\pi^3}{n^2}-\\frac{24\\pi}{n^4}-\\frac{4\\pi^3}{n^2}\\right]=\\frac{48(-1)^{n+1}}{n^4}$",
+    "$x=\\pi$ (주기 확장이 연속, $f(\\pi)=-\\pi^4$): $-\\pi^4=-\\frac{7\\pi^4}{15}-48\\sum\\frac{1}{n^4}$",
+    "$\\sum\\frac{1}{n^4}=\\frac{1}{48}\\cdot\\frac{8\\pi^4}{15}=\\frac{\\pi^4}{90}$"
    ]
   },
   {
@@ -6261,23 +6274,24 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.3",
    "type": "12-half",
-   "src": "Zill 12.3 예제 (주기적 구동력) 유형 · 새 문제",
-   "q": "주기 $2\\pi$ 인 구동력 $f(t)=t\\ (-\\pi\\lt t\\lt \\pi)$ 의 푸리에 급수 $f(t)=2\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n}\\sin nt$ 를 이용해 $x''+2x=f(t)$ 의 특수해 $x_p(t)$ 를 급수로 구하시오.",
-   "hint": "$x_p=\\sum B_n\\sin nt$ 로 놓고 대입해 $\\sin nt$ 의 계수를 비교해요: $(2-n^2)B_n=b_n$.",
-   "ans": "$x_p(t)=2\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n(2-n^2)}\\sin nt$",
+   "src": "수업 12.3 반구간 전개 · 새 문제",
+   "q": "$f(x)=\\sin^2x\\ (0\\lt x\\lt \\pi)$ 를 푸리에 사인 급수로 전개하고, $x=\\dfrac\\pi2$ 를 대입해 $\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^k}{(2k-1)(2k+1)(2k+3)}$ 의 값을 구하시오.",
+   "hint": "$\\sin^2x=\\frac{1-\\cos2x}{2}$, $\\ \\cos2x\\sin nx=\\frac12[\\sin(n+2)x+\\sin(n-2)x]$. 짝수 $n$ 은 $0$, 홀수 $n$ 에서 $b_n=-\\frac{8}{\\pi n(n^2-4)}$.",
+   "ans": "$\\sin^2x\\sim-\\dfrac8\\pi\\displaystyle\\sum_{n\\ \\text{홀수}}\\frac{\\sin nx}{n(n^2-4)}=\\dfrac8\\pi\\left(\\dfrac{\\sin x}{3}-\\dfrac{\\sin3x}{15}-\\dfrac{\\sin5x}{105}-\\cdots\\right)$, 합 $-\\dfrac\\pi8$",
    "sol": [
-    "$x_p=\\sum B_n\\sin nt$ → $x_p''+2x_p=\\sum(2-n^2)B_n\\sin nt$",
-    "$(2-n^2)B_n=\\frac{2(-1)^{n+1}}{n}$ → $B_n=\\frac{2(-1)^{n+1}}{n(2-n^2)}$",
-    "고유진동수 $\\sqrt2$ 가 정수가 아니라 $2-n^2\\ne0$: 순수 공진이 없어요."
+    "홀수 $n$: $\\int_0^\\pi\\sin^2x\\sin nx\\,dx=\\frac1n-\\frac14\\left(\\frac{2}{n+2}+\\frac{2}{n-2}\\right)=\\frac1n-\\frac{n}{n^2-4}=-\\frac{4}{n(n^2-4)}$ (짝수 $n$ 은 $0$)",
+    "$b_n=\\frac2\\pi\\cdot\\left(-\\frac{4}{n(n^2-4)}\\right)=-\\frac{8}{\\pi n(n^2-4)}$",
+    "$x=\\frac\\pi2$ (연속, $f=1$), $n=2k+1$, $\\sin\\frac{n\\pi}{2}=(-1)^k$, $n^2-4=(2k-1)(2k+3)$: $1=-\\frac8\\pi\\sum_{k=0}^\\infty\\frac{(-1)^k}{(2k-1)(2k+1)(2k+3)}$",
+    "합 $=-\\frac\\pi8$"
    ]
   },
   {
    "id": "F4-41",
    "lv": 4,
    "ch": 12,
-   "sec": "12.2",
+   "sec": "12.3",
    "type": "12-fs",
-   "src": "Zill 12.2 연습문제 유형 · 새 문제",
+   "src": "숙제 12.3 #35 유형 · 새 문제",
    "q": "주기 $2\\pi$ 인 함수 $f(x)=x\\ (0\\lt x\\lt 2\\pi)$ 의 푸리에 급수를 구하시오. (계수 적분은 한 주기 $(0,2\\pi)$ 에서 해도 된다.) 또 이 급수가 $x=0$ 에서 수렴하는 값을 쓰시오.",
    "hint": "주기함수의 한 주기 적분은 시작점과 무관해요: $a_n=\\frac1\\pi\\int_0^{2\\pi}x\\cos nx\\,dx$, $b_n=\\frac1\\pi\\int_0^{2\\pi}x\\sin nx\\,dx$.",
    "ans": "$f(x)\\sim\\pi-2\\displaystyle\\sum_{n=1}^\\infty\\frac{\\sin nx}{n}$, $\\ x=0$ 에서 $\\pi$",
@@ -6309,14 +6323,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.3",
    "type": "12-half",
-   "src": "Zill 12.3 연습문제 (파세발) 유형 · 새 문제",
-   "q": "$x(\\pi-x)=\\dfrac8\\pi\\displaystyle\\sum_{k=1}^\\infty\\frac{\\sin(2k-1)x}{(2k-1)^3}\\ (0\\lt x\\lt \\pi)$ 에 사인 급수의 파세발 항등식 $\\dfrac2\\pi\\displaystyle\\int_0^\\pi f(x)^2dx=\\sum_{n=1}^\\infty b_n^2$ 을 적용해 $\\displaystyle\\sum_{k=1}^\\infty\\frac{1}{(2k-1)^6}$ 을 구하시오.",
-   "hint": "$\\int_0^\\pi x^2(\\pi-x)^2dx=\\pi^5\\left(\\frac13-\\frac12+\\frac15\\right)=\\frac{\\pi^5}{30}$. $b_n=\\frac{8}{\\pi n^3}$ (홀수 $n$).",
-   "ans": "$\\dfrac{\\pi^6}{960}$",
+   "src": "수업 12.3 반구간 전개 · 새 문제",
+   "q": "$f(x)=\\pi^2-x^2\\ (0\\lt x\\lt \\pi)$ 를 푸리에 사인 급수로 전개할 때 계수 $b_n$ 을 구하고, 이 급수가 $x=0$ 과 $x=\\pi$ 에서 수렴하는 값을 각각 이유와 함께 쓰시오.",
+   "hint": "$\\int_0^\\pi\\pi^2\\sin nx\\,dx$ 와 $\\int_0^\\pi x^2\\sin nx\\,dx$ 를 따로 구하면 $(-1)^n$ 이 붙은 $\\frac1n$ 항이 지워져요. 수렴값은 기함수 확장의 그래프로 판단해요.",
+   "ans": "$b_n=\\dfrac{2\\pi}{n}+\\dfrac{4\\left(1-(-1)^n\\right)}{\\pi n^3}$; $\\ x=0$ 에서 $0$, $x=\\pi$ 에서 $0$",
    "sol": [
-    "좌변: $\\frac2\\pi\\cdot\\frac{\\pi^5}{30}=\\frac{\\pi^4}{15}$",
-    "우변: $\\sum_{k=1}^\\infty\\frac{64}{\\pi^2(2k-1)^6}$",
-    "$\\sum_{k=1}^\\infty\\frac{1}{(2k-1)^6}=\\frac{\\pi^4}{15}\\cdot\\frac{\\pi^2}{64}=\\frac{\\pi^6}{960}$"
+    "$\\int_0^\\pi\\pi^2\\sin nx\\,dx=\\frac{\\pi^2(1-(-1)^n)}{n}$, $\\ \\int_0^\\pi x^2\\sin nx\\,dx=\\frac{\\pi^2(-1)^{n+1}}{n}+\\frac{2((-1)^n-1)}{n^3}$",
+    "빼면 $\\frac{\\pi^2}{n}+\\frac{2(1-(-1)^n)}{n^3}$ → $b_n=\\frac{2\\pi}{n}+\\frac{4(1-(-1)^n)}{\\pi n^3}$",
+    "$x=0$: 기함수 확장에서 $f(0+)=\\pi^2$, $f(0-)=-\\pi^2$ → 평균 $0$ (불연속)",
+    "$x=\\pi$: $f(\\pi-)=0$ 이고 기함수 확장의 $f(-\\pi+)=0$ 이라 연속 → $0$"
    ]
   },
   {
@@ -6388,14 +6403,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.3",
    "type": "12-half",
-   "src": "Zill 12.3 예제 (주기적 구동력·공진) 유형 · 새 문제",
-   "q": "주기 $2\\pi$ 인 구동력 $f(t)=t\\ (-\\pi\\lt t\\lt \\pi)$, $f(t)=2\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^{n+1}}{n}\\sin nt$ 에 대하여 $x''+9x=f(t)$ 를 생각한다. 급수의 몇 번째 항이 순수 공진을 일으키는지 말하고, 그 항에 대한 특수해를 구하시오.",
-   "hint": "$\\sin nt$ 의 진동수 $n$ 이 고유진동수 $\\omega=3$ 과 같을 때 공진이에요. $x''+\\omega^2x=F\\sin\\omega t$ 의 특수해는 $-\\frac{F}{2\\omega}t\\cos\\omega t$.",
-   "ans": "$n=3$ 항 $\\dfrac23\\sin3t$ 가 공진을 일으켜요. 그 특수해는 $x_p=-\\dfrac19t\\cos3t$ (진폭이 $t$ 에 비례해 커짐)",
+   "src": "수업 12.3 반구간 전개 (i)(ii)(iii) · 새 문제",
+   "q": "$f(x)=\\sin x\\ (0\\lt x\\lt \\pi)$ 를 (i) 사인 급수, (ii) 코사인 급수, (iii) 주기 $\\pi$ 인 푸리에 급수(그대로 반복하는 확장)로 각각 전개하고, (ii) 와 (iii) 이 같은 급수가 되는 이유를 쓰시오.",
+   "hint": "(iii) 은 $p=\\frac\\pi2$: $a_n=\\frac2\\pi\\int_0^\\pi\\sin x\\cos2nx\\,dx$, $b_n=\\frac2\\pi\\int_0^\\pi\\sin x\\sin2nx\\,dx$. 세 확장의 그래프를 그려 비교해요.",
+   "ans": "(i) $\\sin x$ (한 항) $\\quad$ (ii)·(iii) $\\dfrac2\\pi-\\dfrac4\\pi\\displaystyle\\sum_{n=1}^\\infty\\frac{\\cos2nx}{4n^2-1}$ — 우함수 확장 $|\\sin x|$ 가 이미 주기 $\\pi$ 라서 두 확장이 같은 함수예요.",
    "sol": [
-    "$x_p=\\sum B_n\\sin nt$ 로 두면 $(9-n^2)B_n=b_n$ 인데 $n=3$ 에서 $9-n^2=0$, $b_3=\\frac23\\ne0$ → 이 꼴로는 풀 수 없어요(공진).",
-    "$x''+9x=\\frac23\\sin3t$: $x_p=At\\cos3t$ 를 넣으면 $-6A\\sin3t=\\frac23\\sin3t$ → $A=-\\frac19$",
-    "$x_p=-\\frac19t\\cos3t$: 시간이 지날수록 진폭이 끝없이 커져요."
+    "(i) 기함수 확장은 $\\sin x$ 그대로 → $b_1=1$, 나머지 $0$",
+    "(ii) $a_0=\\frac4\\pi$, 홀수 차수 $a_{2n-1}=0$, 짝수 차수 $a_{2n}=\\frac2\\pi\\int_0^\\pi\\sin x\\cos2nx\\,dx=-\\frac{4}{\\pi(4n^2-1)}$",
+    "(iii) $a_0=\\frac4\\pi$, $a_n=-\\frac{4}{\\pi(4n^2-1)}$, $b_n=\\frac2\\pi\\int_0^\\pi\\sin x\\sin2nx\\,dx=0$",
+    "우함수 확장도, 주기 $\\pi$ 로 그대로 반복한 확장도 모두 $|\\sin x|$ 이므로 (ii) 와 (iii) 은 같은 급수예요."
    ]
   },
   {
@@ -6498,14 +6514,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.3",
    "type": "15-fint",
-   "src": "Zill 15.3·15.4 연습문제 유형 · 새 문제",
-   "q": "$\\displaystyle\\int_{-\\infty}^\\infty e^{-x^2}\\cos\\alpha x\\,dx=\\sqrt\\pi\\,e^{-\\alpha^2/4}$ 임을 이용해 $f(x)=e^{-x^2}$ 의 푸리에 적분 표현을 쓰고, $x=0$ 을 대입해 $\\displaystyle\\int_0^\\infty e^{-\\alpha^2/4}\\,d\\alpha$ 를 구하시오.",
-   "hint": "우함수라 $B=0$, $A(\\alpha)=\\sqrt\\pi e^{-\\alpha^2/4}$, $f(x)=\\frac1\\pi\\int_0^\\infty A(\\alpha)\\cos\\alpha x\\,d\\alpha$.",
-   "ans": "$e^{-x^2}=\\dfrac{1}{\\sqrt\\pi}\\displaystyle\\int_0^\\infty e^{-\\alpha^2/4}\\cos\\alpha x\\,d\\alpha$, $\\ \\displaystyle\\int_0^\\infty e^{-\\alpha^2/4}\\,d\\alpha=\\sqrt\\pi$",
+   "src": "수업 15.3 복소형식 · 새 문제",
+   "q": "$f(x)=\\begin{cases}0,&amp;x\\lt 0\\\\e^{-x},&amp;x>0\\end{cases}$ 의 푸리에 적분을 복소형식 $f(x)=\\dfrac{1}{2\\pi}\\displaystyle\\int_{-\\infty}^\\infty C(\\alpha)e^{-i\\alpha x}\\,d\\alpha$ 로 쓸 때 $C(\\alpha)$ 를 구하고, $C(\\alpha)=A(\\alpha)+iB(\\alpha)$ 임을 확인해 실수형 푸리에 적분 표현도 쓰시오.",
+   "hint": "$C(\\alpha)=\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx=\\int_0^\\infty e^{-(1-i\\alpha)x}dx$. 분모를 실수화하면 실수부가 $A(\\alpha)$, 허수부가 $B(\\alpha)$ 예요.",
+   "ans": "$C(\\alpha)=\\dfrac{1}{1-i\\alpha}=\\dfrac{1+i\\alpha}{1+\\alpha^2}$, $\\ f(x)=\\dfrac1\\pi\\displaystyle\\int_0^\\infty\\frac{\\cos\\alpha x+\\alpha\\sin\\alpha x}{1+\\alpha^2}\\,d\\alpha$",
    "sol": [
-    "$A(\\alpha)=\\sqrt\\pi e^{-\\alpha^2/4}$ → $f(x)=\\frac1\\pi\\int_0^\\infty\\sqrt\\pi e^{-\\alpha^2/4}\\cos\\alpha x\\,d\\alpha$",
-    "$x=0$: $1=\\frac{1}{\\sqrt\\pi}\\int_0^\\infty e^{-\\alpha^2/4}\\,d\\alpha$ → $\\sqrt\\pi$ (치환 $\\alpha=2u$ 로도 $2\\cdot\\frac{\\sqrt\\pi}{2}$)",
-    "가우스 함수는 푸리에 적분에서도 가우스 함수 꼴이 그대로 나와요."
+    "$C(\\alpha)=\\int_0^\\infty e^{-(1-i\\alpha)x}dx=\\frac{1}{1-i\\alpha}=\\frac{1+i\\alpha}{1+\\alpha^2}$",
+    "$A(\\alpha)=\\int_0^\\infty e^{-x}\\cos\\alpha x\\,dx=\\frac{1}{1+\\alpha^2}$, $\\ B(\\alpha)=\\int_0^\\infty e^{-x}\\sin\\alpha x\\,dx=\\frac{\\alpha}{1+\\alpha^2}$ → $C=A+iB$",
+    "실수형: $f(x)=\\frac1\\pi\\int_0^\\infty[A\\cos\\alpha x+B\\sin\\alpha x]\\,d\\alpha=\\frac1\\pi\\int_0^\\infty\\frac{\\cos\\alpha x+\\alpha\\sin\\alpha x}{1+\\alpha^2}\\,d\\alpha$"
    ]
   },
   {
@@ -6514,14 +6530,15 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 예제 (열방정식) 유형 · 새 문제",
-   "q": "$u_t=ku_{xx}\\ (-\\infty\\lt x\\lt \\infty,\\ t>0)$, $u(x,0)=e^{-x^2}$ 을 푸리에 변환으로 풀려고 한다. $U(\\alpha,t)=\\mathcal F\\{u\\}$ 가 만족하는 식을 풀고, $\\mathcal F\\{e^{-ax^2}\\}=\\sqrt{\\dfrac\\pi a}\\,e^{-\\alpha^2/(4a)}$ 를 이용해 $u(x,t)$ 를 구하시오.",
-   "hint": "$\\mathcal F\\{u_{xx}\\}=-\\alpha^2U$ → $U_t=-k\\alpha^2U$. 해 $U=\\sqrt\\pi e^{-\\alpha^2(1/4+kt)}$ 를 $\\frac{1}{4a}=\\frac14+kt$ 로 놓고 주어진 변환쌍과 맞춰요.",
-   "ans": "$u(x,t)=\\dfrac{1}{\\sqrt{1+4kt}}\\exp\\left(-\\dfrac{x^2}{1+4kt}\\right)$",
+   "src": "수업 15.4 연산 성질 · 새 문제",
+   "q": "$f(x)=xe^{-x}\\ (x>0)$ 에 대해 $f'(x)=e^{-x}-f(x)$ 이다. 성질 $\\mathcal F_c\\{f'\\}=\\alpha\\mathcal F_s\\{f\\}-f(0)$, $\\ \\mathcal F_s\\{f'\\}=-\\alpha\\mathcal F_c\\{f\\}$ 와 $\\mathcal F_c\\{e^{-x}\\}=\\dfrac{1}{1+\\alpha^2}$, $\\mathcal F_s\\{e^{-x}\\}=\\dfrac{\\alpha}{1+\\alpha^2}$ 를 이용해, 적분하지 않고 $\\mathcal F_s\\{f\\}$ 와 $\\mathcal F_c\\{f\\}$ 를 구하시오.",
+   "hint": "$f'=e^{-x}-f$ 의 양변에 코사인 변환, 사인 변환을 각각 취하면 $\\mathcal F_s\\{f\\}$, $\\mathcal F_c\\{f\\}$ 에 대한 연립방정식이 돼요. $f(0)=0$.",
+   "ans": "$\\mathcal F_s\\{xe^{-x}\\}=\\dfrac{2\\alpha}{(1+\\alpha^2)^2}$, $\\ \\mathcal F_c\\{xe^{-x}\\}=\\dfrac{1-\\alpha^2}{(1+\\alpha^2)^2}$",
    "sol": [
-    "$x$ 에 대해 변환: $U_t=-k\\alpha^2U$, $U(\\alpha,0)=\\sqrt\\pi e^{-\\alpha^2/4}$ → $U=\\sqrt\\pi e^{-\\alpha^2/4}e^{-k\\alpha^2t}=\\sqrt\\pi\\,e^{-\\alpha^2\\left(\\frac14+kt\\right)}$",
-    "$\\frac{1}{4a}=\\frac14+kt$ → $a=\\frac{1}{1+4kt}$. 이때 $\\sqrt\\pi\\,e^{-\\alpha^2/(4a)}=\\sqrt a\\cdot\\sqrt{\\frac\\pi a}e^{-\\alpha^2/(4a)}=\\sqrt a\\,\\mathcal F\\{e^{-ax^2}\\}$",
-    "$u=\\sqrt a\\,e^{-ax^2}=\\frac{1}{\\sqrt{1+4kt}}e^{-x^2/(1+4kt)}$ (시간이 지나며 낮고 넓게 퍼지는 가우스 함수)"
+    "$S=\\mathcal F_s\\{f\\}$, $C=\\mathcal F_c\\{f\\}$ 라 하면 코사인 변환: $\\frac{1}{1+\\alpha^2}-C=\\alpha S$",
+    "사인 변환: $\\frac{\\alpha}{1+\\alpha^2}-S=-\\alpha C$ → $S=\\frac{\\alpha}{1+\\alpha^2}+\\alpha C$",
+    "대입: $\\frac{1}{1+\\alpha^2}-C=\\frac{\\alpha^2}{1+\\alpha^2}+\\alpha^2C$ → $C=\\frac{1-\\alpha^2}{(1+\\alpha^2)^2}$",
+    "$S=\\frac{\\alpha}{1+\\alpha^2}+\\frac{\\alpha(1-\\alpha^2)}{(1+\\alpha^2)^2}=\\frac{2\\alpha}{(1+\\alpha^2)^2}$"
    ]
   },
   {
@@ -6530,14 +6547,15 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 연산 성질 · 새 문제",
-   "q": "교재 정의 $F(\\alpha)=\\displaystyle\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx$ 를 $\\alpha$ 로 미분해 $\\mathcal F\\{xf(x)\\}=-iF'(\\alpha)$ 임을 보이고, $\\mathcal F\\{e^{-x^2}\\}=\\sqrt\\pi e^{-\\alpha^2/4}$ 를 이용해 $\\mathcal F\\{xe^{-x^2}\\}$ 를 구하시오.",
-   "hint": "$\\frac{d}{d\\alpha}e^{i\\alpha x}=ixe^{i\\alpha x}$ 이므로 $F'(\\alpha)=i\\int xf(x)e^{i\\alpha x}dx$.",
-   "ans": "$\\mathcal F\\{xe^{-x^2}\\}=\\dfrac{i\\sqrt\\pi}{2}\\,\\alpha\\,e^{-\\alpha^2/4}$",
+   "src": "수업 15.4 연산 성질 · 새 문제",
+   "q": "$g(x)=e^{-x}\\sin x$, $h(x)=e^{-x}\\cos x\\ (x>0)$ 에 대해 $g''=-2h$, $h''=2g$ 임을 확인하고, 성질 $\\mathcal F_s\\{f''(x)\\}=-\\alpha^2\\mathcal F_s\\{f\\}+\\alpha f(0)$ 를 두 함수에 적용해 $\\mathcal F_s\\{g\\}$ 와 $\\mathcal F_s\\{h\\}$ 를 구하시오.",
+   "hint": "$G=\\mathcal F_s\\{g\\}$, $H=\\mathcal F_s\\{h\\}$ 로 놓으면 $-2H=-\\alpha^2G+\\alpha g(0)$, $\\ 2G=-\\alpha^2H+\\alpha h(0)$. $g(0)=0$, $h(0)=1$.",
+   "ans": "$\\mathcal F_s\\{e^{-x}\\sin x\\}=\\dfrac{2\\alpha}{\\alpha^4+4}$, $\\ \\mathcal F_s\\{e^{-x}\\cos x\\}=\\dfrac{\\alpha^3}{\\alpha^4+4}$",
    "sol": [
-    "$F'(\\alpha)=\\int_{-\\infty}^\\infty ixf(x)e^{i\\alpha x}dx=i\\mathcal F\\{xf\\}$ → $\\mathcal F\\{xf\\}=\\frac1iF'(\\alpha)=-iF'(\\alpha)$",
-    "$F(\\alpha)=\\sqrt\\pi e^{-\\alpha^2/4}$ → $F'(\\alpha)=-\\frac{\\sqrt\\pi}{2}\\alpha e^{-\\alpha^2/4}$",
-    "$\\mathcal F\\{xe^{-x^2}\\}=\\frac{i\\sqrt\\pi}{2}\\alpha e^{-\\alpha^2/4}$ (기함수의 변환이라 순허수)"
+    "$g'=h-g$, $h'=-h-g$ → $g''=h'-g'=-2h$, $\\ h''=-h'-g'=2g$",
+    "$g$ 에 적용: $-2H=-\\alpha^2G$ → $H=\\frac{\\alpha^2}{2}G$",
+    "$h$ 에 적용: $2G=-\\alpha^2H+\\alpha=-\\frac{\\alpha^4}{2}G+\\alpha$ → $G=\\frac{2\\alpha}{\\alpha^4+4}$",
+    "$H=\\frac{\\alpha^2}{2}\\cdot\\frac{2\\alpha}{\\alpha^4+4}=\\frac{\\alpha^3}{\\alpha^4+4}$"
    ]
   },
   {
@@ -6546,14 +6564,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 연습문제 유형 (변조) · 새 문제",
-   "q": "$\\mathcal F\\{e^{-|x|}\\}=\\dfrac{2}{1+\\alpha^2}$ (교재 정의) 와 $\\cos2x=\\dfrac{e^{2ix}+e^{-2ix}}{2}$ 를 이용해 $\\mathcal F\\{e^{-|x|}\\cos2x\\}$ 를 구하시오.",
-   "hint": "$\\mathcal F\\{f(x)e^{icx}\\}=\\int f(x)e^{i(\\alpha+c)x}dx=F(\\alpha+c)$ 예요.",
-   "ans": "$\\dfrac{1}{1+(\\alpha+2)^2}+\\dfrac{1}{1+(\\alpha-2)^2}$",
+   "src": "숙제 15.4 #28 유형 · 새 문제",
+   "q": "적분방정식 $\\displaystyle\\int_0^\\infty f(x)\\cos\\alpha x\\,dx=\\begin{cases}1-\\alpha,&amp;0\\le\\alpha\\le1\\\\0,&amp;\\alpha>1\\end{cases}$ 을 만족하는 $f(x)$ 를 구하고, 이 결과를 이용해 $\\displaystyle\\int_0^\\infty\\frac{\\sin^2x}{x^2}\\,dx=\\frac\\pi2$ 임을 보이시오.",
+   "hint": "좌변은 $\\mathcal F_c\\{f\\}$ 이므로 역변환 $f(x)=\\frac2\\pi\\int_0^\\infty F(\\alpha)\\cos\\alpha x\\,d\\alpha$ 를 써요. 그다음 주어진 식에 $\\alpha=0$ 을 대입하고 $1-\\cos x=2\\sin^2\\frac x2$.",
+   "ans": "$f(x)=\\dfrac{2(1-\\cos x)}{\\pi x^2}$",
    "sol": [
-    "$\\mathcal F\\{f(x)e^{\\pm2ix}\\}=F(\\alpha\\pm2)$",
-    "$\\mathcal F\\{e^{-|x|}\\cos2x\\}=\\frac12\\left[F(\\alpha+2)+F(\\alpha-2)\\right]=\\frac{1}{1+(\\alpha+2)^2}+\\frac{1}{1+(\\alpha-2)^2}$",
-    "코사인을 곱하면 스펙트럼이 $\\alpha=\\pm2$ 로 옮겨져요 (변조)."
+    "$f(x)=\\frac2\\pi\\int_0^1(1-\\alpha)\\cos\\alpha x\\,d\\alpha=\\frac2\\pi\\left[\\frac{(1-\\alpha)\\sin\\alpha x}{x}-\\frac{\\cos\\alpha x}{x^2}\\right]_0^1=\\frac{2(1-\\cos x)}{\\pi x^2}$",
+    "$\\alpha=0$ 대입: $\\int_0^\\infty\\frac{2(1-\\cos x)}{\\pi x^2}\\,dx=1$ → $\\int_0^\\infty\\frac{1-\\cos x}{x^2}\\,dx=\\frac\\pi2$",
+    "$1-\\cos x=2\\sin^2\\frac x2$, $x=2u$: $\\int_0^\\infty\\frac{2\\sin^2u}{4u^2}\\cdot2\\,du=\\int_0^\\infty\\frac{\\sin^2u}{u^2}\\,du=\\frac\\pi2$"
    ]
   },
   {
@@ -6562,14 +6580,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 연습문제 유형 · 새 문제",
-   "q": "$\\mathcal F\\{e^{-ax^2}\\}=\\displaystyle\\int_{-\\infty}^\\infty e^{-ax^2}e^{i\\alpha x}dx=\\sqrt{\\frac\\pi a}\\,e^{-\\alpha^2/(4a)}$ 를 이용해 $f(x)=e^{-x^2/2}$ 의 푸리에 코사인 변환을 구하고, $f$ 와 $\\mathcal F_c\\{f\\}$ 의 함수 꼴을 비교하시오.",
-   "hint": "우함수이면 $\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx=2\\int_0^\\infty f(x)\\cos\\alpha x\\,dx=2\\mathcal F_c\\{f\\}$. $a=\\frac12$ 을 넣어요.",
-   "ans": "$\\mathcal F_c\\{e^{-x^2/2}\\}=\\sqrt{\\dfrac\\pi2}\\,e^{-\\alpha^2/2}$ — 원래 함수와 같은 꼴(상수배)",
+   "src": "숙제 15.4 #28 유형 · 새 문제",
+   "q": "적분방정식 $\\displaystyle\\int_0^\\infty f(x)\\sin\\alpha x\\,dx=e^{-\\alpha}\\ (\\alpha>0)$ 을 만족하는 $f(x)$ 를 구하고, 이 결과를 이용해 $\\displaystyle\\int_0^\\infty\\frac{x\\sin2x}{1+x^2}\\,dx$ 를 구하시오.",
+   "hint": "좌변은 $\\mathcal F_s\\{f\\}$ 예요. 역변환 $f(x)=\\frac2\\pi\\int_0^\\infty e^{-\\alpha}\\sin\\alpha x\\,d\\alpha$ 를 계산하고, 구한 $f$ 를 주어진 식에 다시 넣어 $\\alpha=2$ 를 대입해요.",
+   "ans": "$f(x)=\\dfrac{2x}{\\pi(1+x^2)}$, $\\ \\displaystyle\\int_0^\\infty\\frac{x\\sin2x}{1+x^2}\\,dx=\\frac{\\pi}{2e^2}$",
    "sol": [
-    "$a=\\frac12$: $\\mathcal F\\{e^{-x^2/2}\\}=\\sqrt{2\\pi}\\,e^{-\\alpha^2/2}$",
-    "$\\mathcal F_c\\{f\\}=\\frac12\\mathcal F\\{f\\}=\\sqrt{\\frac\\pi2}e^{-\\alpha^2/2}$",
-    "$e^{-x^2/2}$ 은 코사인 변환을 해도 자기 자신의 상수배가 돼요."
+    "$f(x)=\\frac2\\pi\\int_0^\\infty e^{-\\alpha}\\sin\\alpha x\\,d\\alpha=\\frac2\\pi\\cdot\\frac{x}{1+x^2}$",
+    "주어진 식에 대입: $\\frac2\\pi\\int_0^\\infty\\frac{x\\sin\\alpha x}{1+x^2}\\,dx=e^{-\\alpha}$",
+    "$\\alpha=2$: $\\int_0^\\infty\\frac{x\\sin2x}{1+x^2}\\,dx=\\frac\\pi2e^{-2}$"
    ]
   },
   {
@@ -6593,14 +6611,15 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 예제 (사인 변환 응용) 유형 · 새 문제",
-   "q": "푸리에 사인 변환과 $\\mathcal F_s\\{y''\\}=-\\alpha^2Y(\\alpha)+\\alpha y(0)$ 을 이용해 $y''-y=-e^{-2x}\\ (x>0)$, $y(0)=0$, $y\\to0\\ (x\\to\\infty)$ 의 해를 구하시오.",
-   "hint": "양변을 사인 변환: $-\\alpha^2Y-Y=-\\frac{\\alpha}{\\alpha^2+4}$. $Y$ 를 부분분수로 나눠 $\\mathcal F_s\\{e^{-ax}\\}=\\frac{\\alpha}{\\alpha^2+a^2}$ 로 되돌려요.",
-   "ans": "$y=\\dfrac{e^{-x}-e^{-2x}}{3}$",
+   "src": "수업 15.4 변환쌍 · 새 문제",
+   "q": "$f(x)=\\begin{cases}e^{2x},&amp;x\\lt 0\\\\e^{-x},&amp;x>0\\end{cases}$ 의 푸리에 변환 $F(\\alpha)=\\displaystyle\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}dx$ 를 구하고, 역변환에 $x=0$ 을 대입해 $\\displaystyle\\int_{-\\infty}^\\infty\\left[\\frac{1}{1+\\alpha^2}+\\frac{2}{4+\\alpha^2}\\right]d\\alpha$ 의 값을 구하시오.",
+   "hint": "$x\\lt 0$, $x>0$ 으로 나눠 적분해요. 역변환 $f(0)=\\frac{1}{2\\pi}\\int_{-\\infty}^\\infty F(\\alpha)\\,d\\alpha$ 에서 $F$ 의 허수부는 기함수라 적분에 기여하지 않아요.",
+   "ans": "$F(\\alpha)=\\dfrac{1}{1-i\\alpha}+\\dfrac{1}{2+i\\alpha}$, 적분값 $2\\pi$",
    "sol": [
-    "$-(\\alpha^2+1)Y=-\\frac{\\alpha}{\\alpha^2+4}$ → $Y=\\frac{\\alpha}{(\\alpha^2+1)(\\alpha^2+4)}$",
-    "$\\frac{1}{(\\alpha^2+1)(\\alpha^2+4)}=\\frac13\\left[\\frac{1}{\\alpha^2+1}-\\frac{1}{\\alpha^2+4}\\right]$ → $Y=\\frac13\\left[\\frac{\\alpha}{\\alpha^2+1}-\\frac{\\alpha}{\\alpha^2+4}\\right]$",
-    "역변환: $y=\\frac13\\left(e^{-x}-e^{-2x}\\right)$ (검산: $y(0)=0$, $y''-y=-e^{-2x}$)"
+    "$\\int_0^\\infty e^{-(1-i\\alpha)x}dx=\\frac{1}{1-i\\alpha}$, $\\ \\int_{-\\infty}^0e^{(2+i\\alpha)x}dx=\\frac{1}{2+i\\alpha}$",
+    "$F(\\alpha)=\\frac{1+i\\alpha}{1+\\alpha^2}+\\frac{2-i\\alpha}{4+\\alpha^2}$ → 실수부 $\\frac{1}{1+\\alpha^2}+\\frac{2}{4+\\alpha^2}$, 허수부는 $\\alpha$ 의 기함수",
+    "$f$ 는 $x=0$ 에서 연속이고 $f(0)=1$: $1=\\frac{1}{2\\pi}\\int_{-\\infty}^\\infty\\left[\\frac{1}{1+\\alpha^2}+\\frac{2}{4+\\alpha^2}\\right]d\\alpha$",
+    "적분값 $=2\\pi$ (직접 계산해도 $\\pi+\\pi$)"
    ]
   },
   {
@@ -6609,14 +6628,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 예제 (코사인 변환 응용) 유형 · 새 문제",
-   "q": "푸리에 코사인 변환과 $\\mathcal F_c\\{y''\\}=-\\alpha^2Y(\\alpha)-y'(0)$ 을 이용해 $y''-4y=-e^{-x}\\ (x>0)$, $y'(0)=0$, $y\\to0\\ (x\\to\\infty)$ 의 해를 구하시오.",
-   "hint": "도함수 조건 $y'(0)$ 이 주어졌으니 코사인 변환이에요. $-(\\alpha^2+4)Y=-\\frac{1}{\\alpha^2+1}$, $\\ \\mathcal F_c\\{e^{-ax}\\}=\\frac{a}{\\alpha^2+a^2}$.",
-   "ans": "$y=\\dfrac13e^{-x}-\\dfrac16e^{-2x}$",
+   "src": "수업 15.4 변환쌍 · 새 문제",
+   "q": "$f(x)=\\begin{cases}\\sin x,&amp;0\\lt x\\lt \\pi\\\\0,&amp;x>\\pi\\end{cases}$ 의 푸리에 사인 변환을 구하고, 역변환에 $x=\\dfrac\\pi2$ 를 대입해 $\\displaystyle\\int_0^\\infty\\frac{\\sin\\alpha\\pi\\,\\sin\\frac{\\alpha\\pi}{2}}{1-\\alpha^2}\\,d\\alpha$ 의 값을 구하시오.",
+   "hint": "$\\sin x\\sin\\alpha x=\\frac12[\\cos(1-\\alpha)x-\\cos(1+\\alpha)x]$, $\\ \\sin(1\\mp\\alpha)\\pi=\\pm\\sin\\alpha\\pi$. 역변환은 $f(x)=\\frac2\\pi\\int_0^\\infty F(\\alpha)\\sin\\alpha x\\,d\\alpha$.",
+   "ans": "$\\mathcal F_s\\{f\\}=\\dfrac{\\sin\\alpha\\pi}{1-\\alpha^2}$, 적분값 $\\dfrac\\pi2$",
    "sol": [
-    "$-\\alpha^2Y-0-4Y=-\\frac{1}{\\alpha^2+1}$ → $Y=\\frac{1}{(\\alpha^2+1)(\\alpha^2+4)}=\\frac13\\left[\\frac{1}{\\alpha^2+1}-\\frac{1}{\\alpha^2+4}\\right]$",
-    "$\\frac{1}{\\alpha^2+1}=\\mathcal F_c\\{e^{-x}\\}$, $\\ \\frac{1}{\\alpha^2+4}=\\frac12\\mathcal F_c\\{e^{-2x}\\}$",
-    "$y=\\frac13e^{-x}-\\frac16e^{-2x}$ (검산: $y'(0)=-\\frac13+\\frac13=0$)"
+    "$\\mathcal F_s\\{f\\}=\\frac12\\left[\\frac{\\sin(1-\\alpha)\\pi}{1-\\alpha}-\\frac{\\sin(1+\\alpha)\\pi}{1+\\alpha}\\right]=\\frac{\\sin\\alpha\\pi}{2}\\left[\\frac{1}{1-\\alpha}+\\frac{1}{1+\\alpha}\\right]=\\frac{\\sin\\alpha\\pi}{1-\\alpha^2}$",
+    "역변환: $f(x)=\\frac2\\pi\\int_0^\\infty\\frac{\\sin\\alpha\\pi}{1-\\alpha^2}\\sin\\alpha x\\,d\\alpha$",
+    "$x=\\frac\\pi2$ (연속, $f=1$): $1=\\frac2\\pi\\int_0^\\infty\\frac{\\sin\\alpha\\pi\\sin\\frac{\\alpha\\pi}{2}}{1-\\alpha^2}\\,d\\alpha$ → $\\frac\\pi2$"
    ]
   },
   {
@@ -6625,14 +6644,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.4 연습문제 유형 (척도·이동) · 새 문제",
-   "q": "$F(\\alpha)=\\mathcal F\\{e^{-|x|}\\}=\\dfrac{2}{1+\\alpha^2}$ (교재 정의) 이다. 치환으로 $\\mathcal F\\{f(cx)\\}=\\dfrac1cF\\left(\\dfrac\\alpha c\\right)\\ (c>0)$ 와 $\\mathcal F\\{f(x-a)\\}=e^{i\\alpha a}F(\\alpha)$ 를 확인하고, 이를 써서 $\\mathcal F\\left\\{e^{-2|x-1|}\\right\\}$ 를 구하시오.",
-   "hint": "먼저 척도 $c=2$ 로 $\\mathcal F\\{e^{-2|x|}\\}$ 를 구한 뒤, $a=1$ 만큼 이동해요.",
-   "ans": "$\\mathcal F\\{e^{-2|x-1|}\\}=\\dfrac{4e^{i\\alpha}}{4+\\alpha^2}$",
+   "src": "수업 15.4 정의 (세 변환의 관계) · 새 문제",
+   "q": "$\\mathcal F_c\\{e^{-2x}\\}=\\dfrac{2}{4+\\alpha^2}$, $\\mathcal F_s\\{e^{-2x}\\}=\\dfrac{\\alpha}{4+\\alpha^2}$ 를 이용해 (a) 우함수 $g(x)=e^{-2|x|}$, (b) 기함수 $h(x)=\\begin{cases}e^{-2x},&amp;x>0\\\\-e^{2x},&amp;x\\lt 0\\end{cases}$, (c) $k(x)=\\begin{cases}e^{-2x},&amp;x>0\\\\0,&amp;x\\lt 0\\end{cases}$ 의 푸리에 변환 $\\mathcal F\\{\\cdot\\}=\\int_{-\\infty}^\\infty(\\cdot)\\,e^{i\\alpha x}dx$ 를 각각 구하시오.",
+   "hint": "우함수면 $\\mathcal F=2\\mathcal F_c$, 기함수면 $\\mathcal F=2i\\mathcal F_s$. 그리고 $k=\\frac{g+h}{2}$ 예요.",
+   "ans": "(a) $\\dfrac{4}{4+\\alpha^2}$ $\\quad$ (b) $\\dfrac{2i\\alpha}{4+\\alpha^2}$ $\\quad$ (c) $\\dfrac{2+i\\alpha}{4+\\alpha^2}=\\dfrac{1}{2-i\\alpha}$",
    "sol": [
-    "$u=cx$: $\\int f(cx)e^{i\\alpha x}dx=\\frac1c\\int f(u)e^{i(\\alpha/c)u}du=\\frac1cF\\left(\\frac\\alpha c\\right)$",
-    "$c=2$: $\\mathcal F\\{e^{-2|x|}\\}=\\frac12\\cdot\\frac{2}{1+\\alpha^2/4}=\\frac{4}{4+\\alpha^2}$",
-    "$a=1$ 이동: $\\mathcal F\\{e^{-2|x-1|}\\}=e^{i\\alpha}\\cdot\\frac{4}{4+\\alpha^2}$"
+    "(a) 우함수: $\\mathcal F\\{g\\}=2\\int_0^\\infty e^{-2x}\\cos\\alpha x\\,dx=2\\mathcal F_c\\{e^{-2x}\\}=\\frac{4}{4+\\alpha^2}$",
+    "(b) 기함수: $\\mathcal F\\{h\\}=2i\\int_0^\\infty e^{-2x}\\sin\\alpha x\\,dx=2i\\mathcal F_s\\{e^{-2x}\\}=\\frac{2i\\alpha}{4+\\alpha^2}$",
+    "(c) $k=\\frac{g+h}{2}$ → $\\mathcal F\\{k\\}=\\frac{2+i\\alpha}{4+\\alpha^2}=\\frac{1}{2-i\\alpha}$. 즉 $x\\lt 0$ 에서 $0$ 인 함수는 $\\mathcal F=\\mathcal F_c+i\\mathcal F_s$"
    ]
   },
   {
@@ -6737,14 +6756,15 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-cr",
-   "src": "Zill 17.5 연습문제 유형 (극형식 C-R) · 새 문제",
-   "q": "$r>0,\\ -\\pi\\lt \\theta\\lt \\pi$ 에서 $f(z)=\\sqrt r\\cos\\dfrac\\theta2+i\\sqrt r\\sin\\dfrac\\theta2$ (주가지 $z^{1/2}$) 가 극좌표 코시-리만 방정식 $u_r=\\frac1rv_\\theta$, $v_r=-\\frac1ru_\\theta$ 를 만족함을 보이고, $f'(z)=e^{-i\\theta}(u_r+iv_r)$ 를 $z$ 의 식으로 나타내시오.",
-   "hint": "$u_r=\\frac{1}{2\\sqrt r}\\cos\\frac\\theta2$, $v_\\theta=\\frac{\\sqrt r}{2}\\cos\\frac\\theta2$ 처럼 하나씩 계산해 비교해요.",
-   "ans": "$f'(z)=\\dfrac{1}{2\\sqrt r\\,e^{i\\theta/2}}=\\dfrac{1}{2z^{1/2}}$",
+   "src": "수업 17.5 예제 유형 · 새 문제",
+   "q": "$f(z)=e^{x^2-y^2}\\cos2xy+ie^{x^2-y^2}\\sin2xy$ 가 모든 점에서 코시-리만 방정식을 만족함을 보이고, $f(z)$ 와 $f'(z)$ 를 $z$ 의 식으로 나타내시오.",
+   "hint": "곱의 미분으로 $u_x,u_y,v_x,v_y$ 를 구해요. $x^2-y^2$ 과 $2xy$ 는 $z^2$ 의 실수부·허수부예요.",
+   "ans": "$f(z)=e^{z^2}$, $\\ f'(z)=2ze^{z^2}$",
    "sol": [
-    "$u_r=\\frac{\\cos(\\theta/2)}{2\\sqrt r}=\\frac1rv_\\theta$, $\\ v_r=\\frac{\\sin(\\theta/2)}{2\\sqrt r}=-\\frac1ru_\\theta$ → 성립",
-    "$f'(z)=e^{-i\\theta}\\cdot\\frac{\\cos\\frac\\theta2+i\\sin\\frac\\theta2}{2\\sqrt r}=\\frac{e^{-i\\theta}e^{i\\theta/2}}{2\\sqrt r}=\\frac{1}{2\\sqrt re^{i\\theta/2}}$",
-    "$=\\frac{1}{2z^{1/2}}$: 실함수의 $(\\sqrt x)'=\\frac{1}{2\\sqrt x}$ 와 같은 꼴이에요."
+    "$E=e^{x^2-y^2}$ 라 하면 $u_x=E(2x\\cos2xy-2y\\sin2xy)$, $\\ v_y=E(-2y\\sin2xy+2x\\cos2xy)$ → $u_x=v_y$",
+    "$u_y=E(-2y\\cos2xy-2x\\sin2xy)$, $\\ v_x=E(2x\\sin2xy+2y\\cos2xy)$ → $u_y=-v_x$",
+    "편도함수가 연속이고 C-R 을 만족하므로 전해석함수. $f=e^{x^2-y^2}e^{2ixy}=e^{z^2}$",
+    "$f'=u_x+iv_x=E(2x+2iy)(\\cos2xy+i\\sin2xy)=2ze^{z^2}$"
    ]
   },
   {
@@ -6801,14 +6821,15 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-harmonic",
-   "src": "Zill 17.5 연습문제 유형 (극좌표) · 새 문제",
-   "q": "극좌표 라플라스 방정식 $u_{rr}+\\dfrac1ru_r+\\dfrac{1}{r^2}u_{\\theta\\theta}=0$ 을 이용해 $u=r^3\\cos3\\theta$ 가 조화함수임을 보이고, 극좌표 C-R 방정식으로 조화켤레함수 $v$ 와 $f=u+iv$ 를 구하시오.",
-   "hint": "$v_\\theta=ru_r$, $v_r=-\\frac1ru_\\theta$. 결과를 $r^3e^{3i\\theta}$ 로 묶어요.",
-   "ans": "$v=r^3\\sin3\\theta$, $\\ f(z)=r^3e^{3i\\theta}=z^3$",
+   "src": "수업 17.5 예제 유형 · 새 문제",
+   "q": "$u(x,y)=ax^2y-y^3+2xy$ 가 조화함수가 되도록 실수 $a$ 를 정하고, $v(0,0)=0$ 인 조화켤레함수 $v$ 와 해석함수 $f=u+iv$ 를 $z$ 의 식으로 구하시오.",
+   "hint": "$u_{xx}+u_{yy}=0$ 에서 $a$ 를 정해요. $v_y=u_x$ 를 $y$ 로 적분한 뒤 $v_x=-u_y$ 로 $h(x)$ 를 정해요.",
+   "ans": "$a=3$, $\\ v=3xy^2+y^2-x^3-x^2$, $\\ f(z)=-i\\left(z^3+z^2\\right)$",
    "sol": [
-    "$u_{rr}=6r\\cos3\\theta$, $\\frac1ru_r=3r\\cos3\\theta$, $\\frac1{r^2}u_{\\theta\\theta}=-9r\\cos3\\theta$ → 합 $0$",
-    "$v_\\theta=ru_r=3r^3\\cos3\\theta$ → $v=r^3\\sin3\\theta+g(r)$, $\\ v_r=3r^2\\sin3\\theta+g'=-\\frac1ru_\\theta=3r^2\\sin3\\theta$ → $g$ 상수($0$)",
-    "$f=r^3(\\cos3\\theta+i\\sin3\\theta)=(re^{i\\theta})^3=z^3$"
+    "$u_{xx}+u_{yy}=2ay-6y=0$ → $a=3$",
+    "$v_y=u_x=6xy+2y$ → $v=3xy^2+y^2+h(x)$",
+    "$v_x=3y^2+h'(x)=-u_y=-3x^2+3y^2-2x$ → $h=-x^3-x^2$ ($v(0,0)=0$)",
+    "$-iz^3=(3x^2y-y^3)+i(3xy^2-x^3)$, $\\ -iz^2=2xy+i(y^2-x^2)$ → $f=-i(z^3+z^2)$"
    ]
   },
   {
@@ -7169,14 +7190,14 @@ window.CM_DATA = {
    "ch": 18,
    "sec": "18.4",
    "type": "18-cif",
-   "src": "Zill 18.4 연습문제 (평균값 성질) 유형 · 새 문제",
-   "q": "코시 적분 공식에 $z=z_0+re^{i\\theta}$ 를 대입해 평균값 성질 $f(z_0)=\\dfrac{1}{2\\pi}\\displaystyle\\int_0^{2\\pi}f\\left(z_0+re^{i\\theta}\\right)d\\theta$ 를 유도하고, 이를 이용해 $\\displaystyle\\int_0^{2\\pi}\\sin^2\\left(\\frac\\pi6+2e^{i\\theta}\\right)d\\theta$ 를 구하시오.",
-   "hint": "$\\frac{f(z)}{z-z_0}dz=\\frac{f(z_0+re^{i\\theta})}{re^{i\\theta}}\\cdot ire^{i\\theta}d\\theta$. 적분에서는 $f(z)=\\sin^2z$, $z_0=\\frac\\pi6$, $r=2$.",
-   "ans": "$\\dfrac\\pi2$",
+   "src": "수업 18장 복습문제 유형 · 새 문제",
+   "q": "$\\displaystyle\\oint_C\\frac{dz}{(z-2)^2(z-4)}$ 를 (a) $C:|z-2|=1$, (b) $C:|z-4|=1$, (c) $C:|z|=5$ 에 대하여 각각 구하시오. (모두 반시계 방향)",
+   "hint": "(a) 는 $f(z)=\\frac{1}{z-4}$ 로 도함수에 대한 코시 적분 공식, (b) 는 $f(z)=\\frac{1}{(z-2)^2}$ 로 코시 적분 공식. (c) 는 두 특이점을 각각 감싸는 작은 원으로 나눠요.",
+   "ans": "(a) $-\\dfrac{\\pi i}{2}$ $\\quad$ (b) $\\dfrac{\\pi i}{2}$ $\\quad$ (c) $0$",
    "sol": [
-    "$f(z_0)=\\frac{1}{2\\pi i}\\oint\\frac{f(z)}{z-z_0}dz=\\frac{1}{2\\pi i}\\int_0^{2\\pi}f(z_0+re^{i\\theta})\\,i\\,d\\theta=\\frac{1}{2\\pi}\\int_0^{2\\pi}f(z_0+re^{i\\theta})\\,d\\theta$",
-    "$f(z)=\\sin^2z$ 는 전해석함수 → $\\int_0^{2\\pi}\\sin^2\\left(\\frac\\pi6+2e^{i\\theta}\\right)d\\theta=2\\pi\\sin^2\\frac\\pi6=2\\pi\\cdot\\frac14=\\frac\\pi2$",
-    "해석함수의 원 위 평균은 중심에서의 값과 같아요."
+    "(a) $\\oint\\frac{f(z)}{(z-2)^2}dz=2\\pi if'(2)$, $f'(z)=-\\frac{1}{(z-4)^2}$ → $2\\pi i\\cdot\\left(-\\frac14\\right)=-\\frac{\\pi i}{2}$",
+    "(b) $\\oint\\frac{f(z)}{z-4}dz=2\\pi if(4)=2\\pi i\\cdot\\frac{1}{4}=\\frac{\\pi i}{2}$",
+    "(c) 다중연결 영역에 대한 코시-구르사 정리: $|z|=5$ 위의 적분 = (a) + (b) $=0$"
    ]
   },
   {
@@ -7523,7 +7544,7 @@ window.CM_DATA = {
    "hint": "실수축 위의 1차 극점은 유수의 절반만 기여해요: $\\text{P.V.}\\int=\\pi i\\operatorname{Res}(f,0)$ (상반평면에 다른 극점이 없을 때).",
    "ans": "$\\text{P.V.}\\displaystyle\\int_{-\\infty}^\\infty\\frac{e^{ix}}{x}dx=\\pi i$, $\\ \\displaystyle\\int_{-\\infty}^\\infty\\frac{\\sin x}{x}dx=\\pi$",
    "sol": [
-    "$f(z)=\\frac{e^{iz}}{z}$: 닫힌 경로 안에 극점이 없어 $\\oint f=0$. 큰 반원은 조르당 보조정리로 $0$",
+    "$f(z)=\\frac{e^{iz}}{z}$: 닫힌 경로 안에 극점이 없어 $\\oint f=0$. 큰 반원 위 적분은 $R\\to\\infty$ 에서 $0$ (분모 차수 $\\ge$ 분자 차수 $+1$)",
     "작은 반원(시계 방향)의 기여는 $-\\pi i\\operatorname{Res}(f,0)=-\\pi i$ → $\\text{P.V.}\\int_{-\\infty}^\\infty\\frac{e^{ix}}{x}dx=\\pi i$",
     "허수부: $\\int_{-\\infty}^\\infty\\frac{\\sin x}{x}dx=\\pi$ (실수부 $\\text{P.V.}\\int\\frac{\\cos x}{x}dx=0$ 은 기함수라 당연)"
    ]

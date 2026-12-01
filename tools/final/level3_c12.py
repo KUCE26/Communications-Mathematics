@@ -43,8 +43,7 @@ P(id="F3-33", ch=12, sec="12.1", type="12-ortho",
   hint=r"$(f_3,1)=0$, $(f_3,x)=0$ 두 식을 세워요. 기함수 항은 적분하면 사라져요.",
   ans=r"$c_1=0$, $\ c_2=-\dfrac13$ $\ \left(f_3=x^2-\dfrac13\right)$",
   sol=[r"$(f_3,1)=\int_{-1}^1(x^2+c_2)\,dx=\frac23+2c_2=0$ → $c_2=-\frac13$",
-       r"$(f_3,x)=\int_{-1}^1c_1x^2\,dx=\frac{2c_1}{3}=0$ → $c_1=0$",
-       r"$f_3=x^2-\frac13$ 은 르장드르 다항식 $P_2$ 의 상수배예요."],
+       r"$(f_3,x)=\int_{-1}^1c_1x^2\,dx=\frac{2c_1}{3}=0$ → $c_1=0$"],
   check=_c)
 
 
@@ -253,12 +252,18 @@ P(id="F3-47", ch=12, sec="12.3", type="12-half",
 def _c():
     assert EQ(2/pi*integrate(x*cos(nn*x), (x, 0, pi)), 2*((-1)**nn - 1)/(pi*nn**2))
     assert EQ(2/pi*integrate(x*sin(nn*x), (x, 0, pi)), 2*(-1)**(nn + 1)/nn)
+    x0 = -1.2                       # −π<x<0 의 한 점에서 두 급수의 부분합
+    cs = mp.pi/2 + mp.fsum(2*((-1)**j - 1)/(mp.pi*j*j)*mp.cos(j*x0) for j in range(1, 4001))
+    assert abs(cs - abs(x0)) < 1e-3
+    ss = mp.nsum(lambda j: 2*(-1)**(j + 1)/j*mp.sin(j*x0), [1, mp.inf])
+    assert abs(ss - x0) < 1e-6
 P(id="F3-48", ch=12, sec="12.3", type="12-half",
-  src=r"Zill 12.3 개념 · 새 문제",
-  q=r"$f(x)=x\ (0<x<\pi)$ 의 코사인 급수 계수 $a_n$ 과 사인 급수 계수 $b_n$ 을 구해 $n\to\infty$ 에서 어느 쪽이 더 빨리 $0$ 으로 가는지 비교하고, 그 이유를 확장된 함수의 연속성으로 설명하시오.",
-  hint=r"$a_n=\frac2\pi\int_0^\pi x\cos nx\,dx$, $b_n=\frac2\pi\int_0^\pi x\sin nx\,dx$. 우함수 확장과 기함수 확장 중 어느 쪽이 끊기는지 봐요.",
-  ans=r"$a_n=\dfrac{2((-1)^n-1)}{\pi n^2}\sim\dfrac1{n^2}$, $\ b_n=\dfrac{2(-1)^{n+1}}{n}\sim\dfrac1n$ → 코사인 급수가 더 빨리 수렴",
-  sol=[r"$a_n=\frac{2((-1)^n-1)}{\pi n^2}$: $\frac{1}{n^2}$ 꼴로 감소",
-       r"$b_n=\frac{2(-1)^{n+1}}{n}$: $\frac1n$ 꼴로 감소",
-       r"우함수 확장 $|x|$ 는 연속(꺾이기만 함)이지만 기함수 확장은 $x=\pm\pi$ 에서 끊겨요. 불연속이 있으면 계수가 $\frac1n$ 로만 줄어요."],
+  src=r"숙제 12.3 #54 유형 · 새 문제",
+  q=r"$f(x)=x\ (0<x<\pi)$ 의 코사인 급수 계수 $a_n$ 과 사인 급수 계수 $b_n$ 을 구하고, 구간 $-\pi<x<0$ 에서 두 급수가 각각 어떤 함수로 수렴하는지 쓰시오.",
+  hint=r"코사인 급수는 $f$ 를 우함수로, 사인 급수는 기함수로 확장한 함수를 나타내요. $-\pi<x<0$ 에서 확장된 함수의 식을 써 봐요.",
+  ans=r"$a_0=\pi$, $a_n=\dfrac{2((-1)^n-1)}{\pi n^2}$, $\ b_n=\dfrac{2(-1)^{n+1}}{n}$; $\ -\pi<x<0$ 에서 코사인 급수는 $-x\ (=|x|)$, 사인 급수는 $x$",
+  sol=[r"$a_0=\frac2\pi\int_0^\pi x\,dx=\pi$, $\ a_n=\frac2\pi\int_0^\pi x\cos nx\,dx=\frac{2((-1)^n-1)}{\pi n^2}$",
+       r"$b_n=\frac2\pi\int_0^\pi x\sin nx\,dx=\frac{2(-1)^{n+1}}{n}$",
+       r"우함수 확장: $f(-x)=f(x)$ → $-\pi<x<0$ 에서 $f(x)=-x$.  기함수 확장: $f(-x)=-f(x)$ → $-\pi<x<0$ 에서 $f(x)=x$",
+       r"같은 함수 $x$ 라도 $0<x<\pi$ 밖에서는 두 급수가 서로 다른 함수를 나타내요."],
   check=_c)
