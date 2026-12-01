@@ -11,9 +11,10 @@
       var list = D.problems.filter(function (p) { return p.type === key; });
       var box = types[i].querySelector('.practice');
       if (!box) continue;
-      if (!list.length) { box.remove(); continue; }
+      // 아직 문제가 없는 유형(기말은 단계별 문제를 만드는 중): 링크 대신 '문제 준비 중'
+      if (!list.length) box.innerHTML = '<span>연습 문제 준비 중</span>';
       // 단계별로 묶어서: "1단계 3 · 2단계 2/4 …" → bank.html?level=N&type=유형 (맞은 수/문제 수)
-      box.innerHTML = '<span>연습 ' + list.length + '문제</span>' + [1, 2, 3, 4].map(function (lv) {
+      else box.innerHTML = '<span>연습 ' + list.length + '문제</span>' + [1, 2, 3, 4].map(function (lv) {
         var items = list.filter(function (p) { return p.lv === lv; });
         if (!items.length) return '';
         var done = items.filter(function (p) { return progress[p.id] === 'ok'; }).length;
