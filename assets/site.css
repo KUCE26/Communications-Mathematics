@@ -471,7 +471,7 @@ noscript p { padding: 20px; text-align: center; color: var(--amber); }
   .pb-page.pb-compare.pb-missing .have, .pb-page.pb-compare.pb-missing .pb-g.all, .pb-page.pb-compare.pb-missing .pb-col.all, .pb-page.pb-compare.pb-missing .pb-sit.all { display: none !important; }
 }
 
-/* ═══ 책 양식: 풀이 행동강령을 종이 위에서 (book.css v1.0.0 기준 · 색은 book.css 토큰으로만) ═══ */
+/* ═══ 책 양식: 풀이 행동강령을 종이 위에서 (book.css v1.1.0 기준 · 색은 book.css 토큰으로만) ═══ */
 .bk-paper .pb-panel-in { border: 1px solid var(--paper-rule); border-left: 4px solid var(--paper-gold); border-radius: 3px; background: var(--paper-box); }
 .bk-paper .pb-panel-tx h2 { font-family: var(--serif); font-weight: 700; color: var(--paper-ink); }
 .bk-paper #pb-mode[aria-pressed="true"] { color: var(--paper); background: var(--ok); border-color: var(--ok); }
