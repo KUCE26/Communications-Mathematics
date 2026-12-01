@@ -230,13 +230,15 @@ def _c():
     assert EQ(Sum(1/(4*k**2 - 1), (k, 1, oo)).doit(), R(1, 2))
 Q(SB, id="q1", no="1", type=r"반구간 코사인 급수 · 급수 합", ref="12.3", mins=8, topics=[1, 2],
   types=['12-fs', '12-half'],
-  stem=r"구간 $0 < x < \pi$에서 $f(x) = \sin x$를 푸리에 코사인 급수(FCS)로 전개하고, 이를 이용해 $\displaystyle\sum_{k=1}^{\infty} \frac{1}{4k^2 - 1}$의 값을 구하시오.",
-  parts=[],
-  answer=[("", r"$\sin x = \frac{2}{\pi} - \frac{4}{\pi}\sum_{k=1}^{\infty} \frac{\cos(2kx)}{4k^2 - 1}$, $\quad$ 급수 합 $= \frac{1}{2}$")],
-  solution=[("", [r"$a_0 = \frac{2}{\pi}\int_0^\pi \sin x\,dx = \frac{4}{\pi} \implies \frac{a_0}{2} = \frac{2}{\pi}$.",
+  stem=r"구간 $0 < x < \pi$에서 $f(x) = \sin x$에 대하여",
+  parts=[("a", r"$f$를 푸리에 코사인 급수(FCS)로 전개하시오. [6점]"),
+         ("b", r"(a)를 이용해 $\displaystyle\sum_{k=1}^{\infty} \frac{1}{4k^2 - 1}$의 값을 구하시오. [4점]")],
+  answer=[("a", r"$\sin x = \frac{2}{\pi} - \frac{4}{\pi}\sum_{k=1}^{\infty} \frac{\cos(2kx)}{4k^2 - 1}$"),
+          ("b", r"급수 합 $= \frac{1}{2}$")],
+  solution=[("a", [r"$a_0 = \frac{2}{\pi}\int_0^\pi \sin x\,dx = \frac{4}{\pi} \implies \frac{a_0}{2} = \frac{2}{\pi}$.",
                    r"$a_n = \frac{2}{\pi}\int_0^\pi \sin x\cos(nx)\,dx = \frac{1}{\pi}\int_0^\pi [\sin((n+1)x) - \sin((n-1)x)]\,dx$.",
-                   r"$n=1$이면 $0$, $n \ge 2$일 때 $n=2k$(짝수)이면 $a_{2k} = \frac{1}{\pi}\left(\frac{2}{2k+1} - \frac{2}{2k-1}\right) = -\frac{4}{\pi(4k^2-1)}$.",
-                   r"$x=0$을 대입하면 $0 = \frac{2}{\pi} - \frac{4}{\pi}\sum_{k=1}^\infty \frac{1}{4k^2-1} \implies \sum_{k=1}^\infty \frac{1}{4k^2-1} = \frac{1}{2}$."])],
+                   r"$n=1$이면 $0$, $n \ge 2$일 때 $n=2k$(짝수)이면 $a_{2k} = \frac{1}{\pi}\left(\frac{2}{2k+1} - \frac{2}{2k-1}\right) = -\frac{4}{\pi(4k^2-1)}$."]),
+            ("b", [r"$x=0$을 대입하면 $0 = \frac{2}{\pi} - \frac{4}{\pi}\sum_{k=1}^\infty \frac{1}{4k^2-1} \implies \sum_{k=1}^\infty \frac{1}{4k^2-1} = \frac{1}{2}$."])],
   check=_c)
 
 
@@ -291,12 +293,14 @@ def _c():
     assert limit((hh*hh)/hh, hh, 0) == 0 and limit((I*hh)*0/(I*hh), hh, 0) == 0   # f(h)/h = Re h → 0
 Q(SB, id="q5", no="5", type=r"코시-리만 방정식 · 해석성 판별", ref="17.4", mins=8, topics=[6, 7],
   types=['17-cr', '17-harmonic'],
-  stem=r"복소함수 $f(z) = z\,\text{Re}(z)$가 미분가능한 점의 집합과 해석적인 점의 집합을 각각 구하고 그 이유를 서술하시오.",
-  parts=[],
-  answer=[("", r"원점 $z = 0$에서만 미분가능 ($f'(0) = 0$), 어디에서도 해석적이지 않음(nowhere analytic)")],
-  solution=[("", [r"$z = x + iy$로 두면 $f(z) = (x+iy)x = x^2 + ixy$, 즉 $u = x^2$, $v = xy$입니다.",
-                   r"코시-리만 방정식: $u_x = 2x = v_y = x \implies x = 0$, 그리고 $u_y = 0 = -v_x = -y \implies y = 0$.",
-                   r"편도함수들이 연속이므로 오직 한 점 $z = 0$에서만 미분가능하며, $z=0$의 어떤 열린 근방에서도 미분가능하지 않으므로 nowhere analytic입니다."])],
+  stem=r"복소함수 $f(z) = z\,\text{Re}(z)$에 대하여 다음을 구하고 그 이유를 서술하시오.",
+  parts=[("a", r"$f$가 미분가능한 점의 집합 [6점]"),
+         ("b", r"$f$가 해석적인 점의 집합 [4점]")],
+  answer=[("a", r"원점 $z = 0$에서만 미분가능 ($f'(0) = 0$)"),
+          ("b", r"어디에서도 해석적이지 않음(nowhere analytic)")],
+  solution=[("a", [r"$z = x + iy$로 두면 $f(z) = (x+iy)x = x^2 + ixy$, 즉 $u = x^2$, $v = xy$입니다.",
+                   r"코시-리만 방정식: $u_x = 2x = v_y = x \implies x = 0$, 그리고 $u_y = 0 = -v_x = -y \implies y = 0$."]),
+            ("b", [r"편도함수들이 연속이므로 오직 한 점 $z = 0$에서만 미분가능하며, $z=0$의 어떤 열린 근방에서도 미분가능하지 않으므로 nowhere analytic입니다."])],
   check=_c)
 
 
@@ -336,12 +340,14 @@ def _c():
     assert limit(f, z, pi) == -1/pi**2 and residue(f, z, pi) == 0        # z = π 는 제거가능
 Q(SB, id="q8", no="8", type=r"고립 특이점 분류 · 영점-극점 상쇄", ref="19.3–4", mins=8, topics=[12, 13],
   types=['19-res'],
-  stem=r"함수 $f(z) = \frac{\sin z}{z^3 - \pi z^2}$의 모든 고립 특이점을 찾고, 각각의 특이점 유형(제거가능 특이점, $m$차 극점 등)과 유수(Residue)를 구하시오.",
-  parts=[],
-  answer=[("", r"$z = 0$: 1차 극점, $\text{Res}(f,0) = -\frac{1}{\pi}$ / $z = \pi$: 제거가능 특이점, $\text{Res}(f,\pi) = 0$")],
-  solution=[("", [r"분모 $z^2(z-\pi) = 0$에서 후보점은 $z = 0, \pi$입니다.",
-                   r"① $z = 0$: 분자 $\sin z$가 $1$차 영점, 분모가 $2$차 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\text{Res}(f, 0) = \lim_{z\to 0}\frac{\sin z}{z(z-\pi)} = -\frac{1}{\pi}$.",
-                   r"② $z = \pi$: $\lim_{z\to\pi}\frac{\sin z}{z^2(z-\pi)} = \lim_{z\to\pi}\frac{\cos z}{3z^2 - 2\pi z} = -\frac{1}{\pi^2}$(유한)이므로 <b>제거가능 특이점(removable singularity)</b>이며 유수는 $0$입니다."])],
+  stem=r"함수 $f(z) = \frac{\sin z}{z^3 - \pi z^2}$의 고립 특이점(분모가 $0$이 되는 점)마다 특이점 유형(제거가능 특이점, $m$차 극점 등)과 유수(Residue)를 구하시오.",
+  parts=[("a", r"$z = 0$ [5점]"),
+         ("b", r"$z = \pi$ [5점]")],
+  answer=[("a", r"1차 극점, $\text{Res}(f,0) = -\frac{1}{\pi}$"),
+          ("b", r"제거가능 특이점, $\text{Res}(f,\pi) = 0$")],
+  solution=[("a", [r"분모 $z^2(z-\pi) = 0$에서 후보점은 $z = 0, \pi$입니다.",
+                   r"① $z = 0$: 분자 $\sin z$가 $1$차 영점, 분모가 $2$차 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\text{Res}(f, 0) = \lim_{z\to 0}\frac{\sin z}{z(z-\pi)} = -\frac{1}{\pi}$."]),
+            ("b", [r"② $z = \pi$: $\lim_{z\to\pi}\frac{\sin z}{z^2(z-\pi)} = \lim_{z\to\pi}\frac{\cos z}{3z^2 - 2\pi z} = -\frac{1}{\pi^2}$(유한)이므로 <b>제거가능 특이점(removable singularity)</b>이며 유수는 $0$입니다."])],
   check=_c)
 
 

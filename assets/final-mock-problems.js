@@ -649,21 +649,39 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 <span class=\"nw\">$0 \\lt  x \\lt  \\pi$에서</span> <span class=\"nw\">$f(x) = \\sin x$를</span> 푸리에 코사인 급수(FCS)로 전개하고, 이를 이용해 $\\displaystyle\\sum_{k=1}^{\\infty} \\frac{1}{4k^2 - 1}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "구간 <span class=\"nw\">$0 \\lt  x \\lt  \\pi$에서</span> <span class=\"nw\">$f(x) = \\sin x$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$를</span> 푸리에 코사인 급수(FCS)로 전개하시오. [6점]"
+      ],
+      [
+       "b",
+       "(a)를 이용해 $\\displaystyle\\sum_{k=1}^{\\infty} \\frac{1}{4k^2 - 1}$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$\\sin x = \\frac{2}{\\pi} - \\frac{4}{\\pi}\\sum_{k=1}^{\\infty} \\frac{\\cos(2kx)}{4k^2 - 1}\\text{,}$ $\\quad$ 급수 합 $= \\frac{1}{2}$"
+       "a",
+       "$\\sin x = \\frac{2}{\\pi} - \\frac{4}{\\pi}\\sum_{k=1}^{\\infty} \\frac{\\cos(2kx)}{4k^2 - 1}$"
+      ],
+      [
+       "b",
+       "급수 합 $= \\frac{1}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$a_0 = \\frac{2}{\\pi}\\int_0^\\pi \\sin x\\,dx = \\frac{4}{\\pi} \\implies \\frac{a_0}{2} = \\frac{2}{\\pi}\\text{.}$",
         "$a_n = \\frac{2}{\\pi}\\int_0^\\pi \\sin x\\cos(nx)\\,dx = \\frac{1}{\\pi}\\int_0^\\pi [\\sin((n+1)x) - \\sin((n-1)x)]\\,dx\\text{.}$",
-        "<span class=\"nw\">$n=1$이면</span> <span class=\"nw\">$0$,</span> <span class=\"nw\">$n \\ge 2$일</span> 때 <span class=\"nw\">$n=2k$(짝수)이면</span> $a_{2k} = \\frac{1}{\\pi}\\left(\\frac{2}{2k+1} - \\frac{2}{2k-1}\\right) = -\\frac{4}{\\pi(4k^2-1)}\\text{.}$",
+        "<span class=\"nw\">$n=1$이면</span> <span class=\"nw\">$0$,</span> <span class=\"nw\">$n \\ge 2$일</span> 때 <span class=\"nw\">$n=2k$(짝수)이면</span> $a_{2k} = \\frac{1}{\\pi}\\left(\\frac{2}{2k+1} - \\frac{2}{2k-1}\\right) = -\\frac{4}{\\pi(4k^2-1)}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x=0$을</span> 대입하면 $0 = \\frac{2}{\\pi} - \\frac{4}{\\pi}\\sum_{k=1}^\\infty \\frac{1}{4k^2-1} \\implies \\sum_{k=1}^\\infty \\frac{1}{4k^2-1} = \\frac{1}{2}\\text{.}$"
        ]
       ]
@@ -826,20 +844,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "복소함수 $f(z) = z\\,\\text{Re}(z)$가 미분가능한 점의 집합과 해석적인 점의 집합을 각각 구하고 그 이유를 서술하시오.",
-     "parts": [],
+     "stem": "복소함수 $f(z) = z\\,\\text{Re}(z)$에 대하여 다음을 구하고 그 이유를 서술하시오.",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$가</span> 미분가능한 점의 집합 [6점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$f$가</span> 해석적인 점의 집합 [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "원점 <span class=\"nw\">$z = 0$에서만</span> 미분가능 (<span class=\"nw\">$f'(0) = 0$),</span> 어디에서도 해석적이지 않음(nowhere analytic)"
+       "a",
+       "원점 <span class=\"nw\">$z = 0$에서만</span> 미분가능 (<span class=\"nw\">$f'(0) = 0$)</span>"
+      ],
+      [
+       "b",
+       "어디에서도 해석적이지 않음(nowhere analytic)"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "<span class=\"nw\">$z = x + iy$로</span> 두면 $f(z) = (x+iy)x = x^2 + ixy\\text{,}$ 즉 <span class=\"nw\">$u = x^2$,</span> <span class=\"nw\">$v = xy$입니다.</span>",
-        "코시-리만 방정식: $u_x = 2x = v_y = x \\implies x = 0\\text{,}$ 그리고 $u_y = 0 = -v_x = -y \\implies y = 0\\text{.}$",
+        "코시-리만 방정식: $u_x = 2x = v_y = x \\implies x = 0\\text{,}$ 그리고 $u_y = 0 = -v_x = -y \\implies y = 0\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "편도함수들이 연속이므로 오직 한 점 <span class=\"nw\">$z = 0$에서만</span> 미분가능하며, <span class=\"nw\">$z=0$의</span> 어떤 열린 근방에서도 미분가능하지 않으므로 nowhere analytic입니다."
        ]
       ]
@@ -955,20 +991,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "함수 $f(z) = \\frac{\\sin z}{z^3 - \\pi z^2}$의 모든 고립 특이점을 찾고, 각각의 특이점 유형(제거가능 특이점, <span class=\"nw\">$m$차</span> 극점 등)과 유수(Residue)를 구하시오.",
-     "parts": [],
+     "stem": "함수 $f(z) = \\frac{\\sin z}{z^3 - \\pi z^2}$의 고립 특이점(분모가 <span class=\"nw\">$0$이</span> 되는 점)마다 특이점 유형(제거가능 특이점, <span class=\"nw\">$m$차</span> 극점 등)과 유수(Residue)를 구하시오.",
+     "parts": [
+      [
+       "a",
+       "$z = 0$ [5점]"
+      ],
+      [
+       "b",
+       "$z = \\pi$ [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "<span class=\"nw\">$z = 0$:</span> 1차 극점, $\\text{Res}(f,0) = -\\frac{1}{\\pi}$ / <span class=\"nw\">$z = \\pi$:</span> 제거가능 특이점, $\\text{Res}(f,\\pi) = 0$"
+       "a",
+       "1차 극점, $\\text{Res}(f,0) = -\\frac{1}{\\pi}$"
+      ],
+      [
+       "b",
+       "제거가능 특이점, $\\text{Res}(f,\\pi) = 0$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "분모 <span class=\"nw\">$z^2(z-\\pi) = 0$에서</span> 후보점은 <span class=\"nw\">$z = 0, \\pi$입니다.</span>",
-        "① <span class=\"nw\">$z = 0$:</span> 분자 <span class=\"nw\">$\\sin z$가</span> <span class=\"nw\">$1$차</span> 영점, 분모가 <span class=\"nw\">$2$차</span> 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\\text{Res}(f, 0) = \\lim_{z\\to 0}\\frac{\\sin z}{z(z-\\pi)} = -\\frac{1}{\\pi}\\text{.}$",
+        "① <span class=\"nw\">$z = 0$:</span> 분자 <span class=\"nw\">$\\sin z$가</span> <span class=\"nw\">$1$차</span> 영점, 분모가 <span class=\"nw\">$2$차</span> 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\\text{Res}(f, 0) = \\lim_{z\\to 0}\\frac{\\sin z}{z(z-\\pi)} = -\\frac{1}{\\pi}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "② <span class=\"nw\">$z = \\pi$:</span> $\\lim_{z\\to\\pi}\\frac{\\sin z}{z^2(z-\\pi)} = \\lim_{z\\to\\pi}\\frac{\\cos z}{3z^2 - 2\\pi z} = -\\frac{1}{\\pi^2}$(유한)이므로 <b>제거가능 특이점(removable singularity)</b>이며 유수는 <span class=\"nw\">$0$입니다.</span>"
        ]
       ]
