@@ -188,8 +188,8 @@ P(id="F1-13", ch=15, sec="15.4", type="15-ftrans",
 
 def _c():
     assert expand((1 + sqrt(3)*I)**6) == 64
-P(id="F1-14", ch=17, sec="17.1", type="17-roots",
-  src=r"Zill 17.1–17.2 기본 공식 · 새 문제",
+P(id="F1-14", ch=17, sec="17.2", type="17-roots",
+  src=r"Zill 17.2 기본 공식 · 새 문제",
   q=r"$(1+\sqrt3\,i)^6$ 을 극형식을 이용해 계산하시오.",
   hint=r"$1+\sqrt3 i=2\left(\cos\frac\pi3+i\sin\frac\pi3\right)$ 로 바꾸고 드 무아브르 정리를 써요.",
   ans=r"$64$",
