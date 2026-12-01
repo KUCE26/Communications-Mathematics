@@ -49,6 +49,7 @@
   var chGroup = document.getElementById('f-ch');
   chGroup.innerHTML = '<button class="chip" type="button" data-ch="all" aria-pressed="true">전체<span class="cnt">' + total + '</span></button>' +
     chapters.map(function (c, i) {
+      if (!perCh[i]) return '';   // 이 단계에 문제가 없는 단원은 칩을 빼요 (기말은 단계별 문제를 만드는 중)
       return '<button class="chip" type="button" data-ch="' + c + '" aria-pressed="false" title="' + esc(D.chapters[c].name) + '">Ch.' + c + '<span class="cnt">' + perCh[i] + '</span></button>';
     }).join('');
   var secGroup = document.getElementById('f-sec');
