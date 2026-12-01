@@ -140,7 +140,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       2
+       3
       ]
      ],
      "stem": "함수 $f(x) = \\begin{cases} 1, &amp; |x| \\lt  1 \\\\ 0, &amp; |x| > 1 \\end{cases}$를 푸리에 적분으로 나타내고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{\\sin\\alpha \\cos(\\alpha/2)}{\\alpha}\\,d\\alpha$의 값을 구하시오.",
@@ -216,7 +216,7 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       2
+       3
       ]
      ],
      "stem": "복소수 <span class=\"nw\">$z = -8i$의</span> 세제곱근을 모두 구하여 직교형식(<span class=\"nw\">$a + bi$)으로</span> 나타내시오.",
@@ -581,7 +581,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       2
+       3
       ],
       [
        "15-ftrans",
@@ -663,7 +663,7 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       2
+       3
       ],
       [
        "17-trans",
@@ -1026,7 +1026,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       2
+       3
       ],
       [
        "15-ftrans",
@@ -1109,7 +1109,7 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       2
+       3
       ],
       [
        "17-harmonic",
@@ -1452,7 +1452,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       2
+       3
       ]
      ],
      "stem": "$f(x) = \\begin{cases} 1 - x, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$의 푸리에 코사인 적분 표현을 구하고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{1 - \\cos\\alpha}{\\alpha^2}\\,d\\alpha$의 값을 구하시오.",
@@ -1526,7 +1526,7 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       2
+       3
       ]
      ],
      "stem": "복소수 <span class=\"nw\">$z = -4$의</span> 네제곱근을 모두 구하여 직교형식으로 나타내시오.",
@@ -1922,7 +1922,7 @@ window.CM_MOCK = {
       [
        "15-fint",
        "푸리에 적분 표현·특이적분 계산",
-       2
+       3
       ],
       [
        "15-ftrans",
@@ -1968,7 +1968,7 @@ window.CM_MOCK = {
       [
        "17-roots",
        "복소수 거듭제곱·n제곱근",
-       2
+       3
       ],
       [
        "17-trans",
