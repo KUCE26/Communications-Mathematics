@@ -1684,20 +1684,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 <span class=\"nw\">$0 \\lt  x \\lt  L$에서</span> 상수함수 <span class=\"nw\">$f(x) = 1$을</span> 푸리에 사인 급수(FSS)로 전개하고, <span class=\"nw\">$x = \\frac{L}{2}$를</span> 대입해 $\\displaystyle\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{2k+1}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "구간 <span class=\"nw\">$0 \\lt  x \\lt  L$에서</span> 상수함수 <span class=\"nw\">$f(x) = 1$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$를</span> 푸리에 사인 급수(FSS)로 전개하시오. [6점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$x = \\frac{L}{2}$를</span> 대입해 $\\displaystyle\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{2k+1}$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$1 = \\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{1}{2k+1}\\sin\\frac{(2k+1)\\pi x}{L}\\text{,}$ $\\quad$ 급수 합 $= \\frac{\\pi}{4}$"
+       "a",
+       "$1 = \\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{1}{2k+1}\\sin\\frac{(2k+1)\\pi x}{L}$"
+      ],
+      [
+       "b",
+       "급수 합 $= \\frac{\\pi}{4}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$b_n = \\frac{2}{L}\\int_0^L \\sin\\frac{n\\pi x}{L}\\,dx = \\frac{2(1 - (-1)^n)}{n\\pi}$이므로 홀수항(<span class=\"nw\">$n=2k+1$)만</span> 남습니다.",
-        "$1 = \\frac{4}{\\pi}\\sum_{k=0}^\\infty \\frac{1}{2k+1}\\sin\\frac{(2k+1)\\pi x}{L}\\text{.}$",
+        "$1 = \\frac{4}{\\pi}\\sum_{k=0}^\\infty \\frac{1}{2k+1}\\sin\\frac{(2k+1)\\pi x}{L}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x = L/2$를</span> 대입하면 $\\sin\\frac{(2k+1)\\pi}{2} = (-1)^k$이므로 $\\sum_{k=0}^\\infty \\frac{(-1)^k}{2k+1} = \\frac{\\pi}{4}\\text{.}$"
        ]
       ]
@@ -1722,19 +1740,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "$f(x) = \\begin{cases} 1 - x, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$의 푸리에 코사인 적분 표현을 구하고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{1 - \\cos\\alpha}{\\alpha^2}\\,d\\alpha$의 값을 구하시오.",
-     "parts": [],
+     "stem": "$f(x) = \\begin{cases} 1 - x, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "푸리에 코사인 적분 표현을 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "(a)를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{1 - \\cos\\alpha}{\\alpha^2}\\,d\\alpha$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$f(x) = \\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha^2}\\cos(\\alpha x)\\,d\\alpha\\text{,}$ $\\quad$ 적분값 $= \\frac{\\pi}{2}$"
+       "a",
+       "$f(x) = \\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha^2}\\cos(\\alpha x)\\,d\\alpha$"
+      ],
+      [
+       "b",
+       "적분값 $= \\frac{\\pi}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "$A_1(\\alpha) = \\int_0^1 (1-x)\\cos(\\alpha x)\\,dx = \\left[\\frac{(1-x)\\sin(\\alpha x)}{\\alpha}\\right]_0^1 + \\frac{1}{\\alpha}\\int_0^1 \\sin(\\alpha x)\\,dx = \\frac{1 - \\cos\\alpha}{\\alpha^2}\\text{.}$",
+        "$A_1(\\alpha) = \\int_0^1 (1-x)\\cos(\\alpha x)\\,dx = \\left[\\frac{(1-x)\\sin(\\alpha x)}{\\alpha}\\right]_0^1 + \\frac{1}{\\alpha}\\int_0^1 \\sin(\\alpha x)\\,dx = \\frac{1 - \\cos\\alpha}{\\alpha^2}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "우함수 확장은 <span class=\"nw\">$x=0$에서</span> 연속(<span class=\"nw\">$f(0)=1$)이므로</span> $1 = \\frac{2}{\\pi}\\int_0^\\infty \\frac{1-\\cos\\alpha}{\\alpha^2}\\,d\\alpha \\implies \\frac{\\pi}{2}\\text{.}$"
        ]
       ]
@@ -1842,20 +1878,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "함수 <span class=\"nw\">$f(z) = |z|^2$가</span> 미분가능한 점을 모두 찾고, 이 함수가 복소평면의 어느 영역에서도 해석적이지 않음을 코시-리만 방정식을 이용해 증명하시오.",
-     "parts": [],
+     "stem": "함수 <span class=\"nw\">$f(z) = |z|^2$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "미분가능한 점을 모두 찾으시오. [5점]"
+      ],
+      [
+       "b",
+       "이 함수가 복소평면의 어느 영역에서도 해석적이지 않음을 코시-리만 방정식을 이용해 증명하시오. [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "<span class=\"nw\">$z = 0$에서만</span> 미분가능하며, 열린 근방을 포함하지 않으므로 nowhere analytic"
+       "a",
+       "<span class=\"nw\">$z = 0$에서만</span> 미분가능"
+      ],
+      [
+       "b",
+       "열린 근방을 포함하지 않으므로 nowhere analytic"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$f(z) = x^2 + y^2 + i(0)$에서 $u = x^2 + y^2, v = 0\\text{.}$",
-        "C-R 방정식: $u_x = 2x = v_y = 0 \\implies x=0\\text{,}$ $u_y = 2y = -v_x = 0 \\implies y=0\\text{.}$",
+        "C-R 방정식: $u_x = 2x = v_y = 0 \\implies x=0\\text{,}$ $u_y = 2y = -v_x = 0 \\implies y=0\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "따라서 $z=0$ 한 점에서만 미분가능하며, 어떤 열린 원판 위에서도 미분가능하지 않으므로 nowhere analytic입니다."
        ]
       ]

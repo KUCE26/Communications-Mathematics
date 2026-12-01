@@ -570,12 +570,14 @@ def _c():
     assert EQ(Sum((-1)**k/(2*k + 1), (k, 0, oo)).doit(), pi/4)
 Q(SD, id="q1", no="1", type=r"반구간 사인 급수 · 라이프니츠 급수", ref="12.3", mins=7, topics=[1, 2],
   types=['12-fs', '12-half'],
-  stem=r"구간 $0 < x < L$에서 상수함수 $f(x) = 1$을 푸리에 사인 급수(FSS)로 전개하고, $x = \frac{L}{2}$를 대입해 $\displaystyle\sum_{k=0}^{\infty} \frac{(-1)^k}{2k+1}$의 값을 구하시오.",
-  parts=[],
-  answer=[("", r"$1 = \frac{4}{\pi}\sum_{k=0}^{\infty} \frac{1}{2k+1}\sin\frac{(2k+1)\pi x}{L}$, $\quad$ 급수 합 $= \frac{\pi}{4}$")],
-  solution=[("", [r"$b_n = \frac{2}{L}\int_0^L \sin\frac{n\pi x}{L}\,dx = \frac{2(1 - (-1)^n)}{n\pi}$이므로 홀수항($n=2k+1$)만 남습니다.",
-                   r"$1 = \frac{4}{\pi}\sum_{k=0}^\infty \frac{1}{2k+1}\sin\frac{(2k+1)\pi x}{L}$.",
-                   r"$x = L/2$를 대입하면 $\sin\frac{(2k+1)\pi}{2} = (-1)^k$이므로 $\sum_{k=0}^\infty \frac{(-1)^k}{2k+1} = \frac{\pi}{4}$."])],
+  stem=r"구간 $0 < x < L$에서 상수함수 $f(x) = 1$에 대하여",
+  parts=[("a", r"$f$를 푸리에 사인 급수(FSS)로 전개하시오. [6점]"),
+         ("b", r"$x = \frac{L}{2}$를 대입해 $\displaystyle\sum_{k=0}^{\infty} \frac{(-1)^k}{2k+1}$의 값을 구하시오. [4점]")],
+  answer=[("a", r"$1 = \frac{4}{\pi}\sum_{k=0}^{\infty} \frac{1}{2k+1}\sin\frac{(2k+1)\pi x}{L}$"),
+          ("b", r"급수 합 $= \frac{\pi}{4}$")],
+  solution=[("a", [r"$b_n = \frac{2}{L}\int_0^L \sin\frac{n\pi x}{L}\,dx = \frac{2(1 - (-1)^n)}{n\pi}$이므로 홀수항($n=2k+1$)만 남습니다.",
+                   r"$1 = \frac{4}{\pi}\sum_{k=0}^\infty \frac{1}{2k+1}\sin\frac{(2k+1)\pi x}{L}$."]),
+            ("b", [r"$x = L/2$를 대입하면 $\sin\frac{(2k+1)\pi}{2} = (-1)^k$이므로 $\sum_{k=0}^\infty \frac{(-1)^k}{2k+1} = \frac{\pi}{4}$."])],
   check=_c)
 
 
@@ -585,11 +587,13 @@ def _c():
     assert EQ(integrate((1 - cos(x))/x**2, (x, 0, oo)), pi/2)
 Q(SD, id="q2", no="2", type=r"푸리에 코사인 적분 · 특이적분", ref="15.3", mins=8, topics=[3],
   types=['15-fint'],
-  stem=r"$f(x) = \begin{cases} 1 - x, & 0 < x < 1 \\ 0, & x > 1 \end{cases}$의 푸리에 코사인 적분 표현을 구하고, 이를 이용하여 $\displaystyle\int_0^{\infty} \frac{1 - \cos\alpha}{\alpha^2}\,d\alpha$의 값을 구하시오.",
-  parts=[],
-  answer=[("", r"$f(x) = \frac{2}{\pi}\int_0^\infty \frac{1 - \cos\alpha}{\alpha^2}\cos(\alpha x)\,d\alpha$, $\quad$ 적분값 $= \frac{\pi}{2}$")],
-  solution=[("", [r"$A_1(\alpha) = \int_0^1 (1-x)\cos(\alpha x)\,dx = \left[\frac{(1-x)\sin(\alpha x)}{\alpha}\right]_0^1 + \frac{1}{\alpha}\int_0^1 \sin(\alpha x)\,dx = \frac{1 - \cos\alpha}{\alpha^2}$.",
-                   r"우함수 확장은 $x=0$에서 연속($f(0)=1$)이므로 $1 = \frac{2}{\pi}\int_0^\infty \frac{1-\cos\alpha}{\alpha^2}\,d\alpha \implies \frac{\pi}{2}$."])],
+  stem=r"$f(x) = \begin{cases} 1 - x, & 0 < x < 1 \\ 0, & x > 1 \end{cases}$에 대하여",
+  parts=[("a", r"푸리에 코사인 적분 표현을 구하시오. [6점]"),
+         ("b", r"(a)를 이용하여 $\displaystyle\int_0^{\infty} \frac{1 - \cos\alpha}{\alpha^2}\,d\alpha$의 값을 구하시오. [4점]")],
+  answer=[("a", r"$f(x) = \frac{2}{\pi}\int_0^\infty \frac{1 - \cos\alpha}{\alpha^2}\cos(\alpha x)\,d\alpha$"),
+          ("b", r"적분값 $= \frac{\pi}{2}$")],
+  solution=[("a", [r"$A_1(\alpha) = \int_0^1 (1-x)\cos(\alpha x)\,dx = \left[\frac{(1-x)\sin(\alpha x)}{\alpha}\right]_0^1 + \frac{1}{\alpha}\int_0^1 \sin(\alpha x)\,dx = \frac{1 - \cos\alpha}{\alpha^2}$."]),
+            ("b", [r"우함수 확장은 $x=0$에서 연속($f(0)=1$)이므로 $1 = \frac{2}{\pi}\int_0^\infty \frac{1-\cos\alpha}{\alpha^2}\,d\alpha \implies \frac{\pi}{2}$."])],
   check=_c)
 
 
@@ -625,12 +629,14 @@ def _c():
     assert sol == [{xr: 0, yr: 0}]
 Q(SD, id="q5", no="5", type=r"절댓값 제곱 함수의 해석성 증명", ref="17.4", mins=8, topics=[6, 7],
   types=['17-cr', '17-harmonic'],
-  stem=r"함수 $f(z) = |z|^2$가 미분가능한 점을 모두 찾고, 이 함수가 복소평면의 어느 영역에서도 해석적이지 않음을 코시-리만 방정식을 이용해 증명하시오.",
-  parts=[],
-  answer=[("", r"$z = 0$에서만 미분가능하며, 열린 근방을 포함하지 않으므로 nowhere analytic")],
-  solution=[("", [r"$f(z) = x^2 + y^2 + i(0)$에서 $u = x^2 + y^2, v = 0$.",
-                   r"C-R 방정식: $u_x = 2x = v_y = 0 \implies x=0$, $u_y = 2y = -v_x = 0 \implies y=0$.",
-                   r"따라서 $z=0$ 한 점에서만 미분가능하며, 어떤 열린 원판 위에서도 미분가능하지 않으므로 nowhere analytic입니다."])],
+  stem=r"함수 $f(z) = |z|^2$에 대하여",
+  parts=[("a", r"미분가능한 점을 모두 찾으시오. [5점]"),
+         ("b", r"이 함수가 복소평면의 어느 영역에서도 해석적이지 않음을 코시-리만 방정식을 이용해 증명하시오. [5점]")],
+  answer=[("a", r"$z = 0$에서만 미분가능"),
+          ("b", r"열린 근방을 포함하지 않으므로 nowhere analytic")],
+  solution=[("a", [r"$f(z) = x^2 + y^2 + i(0)$에서 $u = x^2 + y^2, v = 0$.",
+                   r"C-R 방정식: $u_x = 2x = v_y = 0 \implies x=0$, $u_y = 2y = -v_x = 0 \implies y=0$."]),
+            ("b", [r"따라서 $z=0$ 한 점에서만 미분가능하며, 어떤 열린 원판 위에서도 미분가능하지 않으므로 nowhere analytic입니다."])],
   check=_c)
 
 
