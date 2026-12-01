@@ -4,7 +4,8 @@
 옛 final/mock.html 의 5세트 50문항을 옮겼어요(문제·정답·풀이는 그대로). 세트마다 기말 범위 15개 주제(TOPICS)를
 10문항(각 10점)에 빠짐없이 담았고, 권장 시간 합이 75–90분이에요. 중간고사 tools/mock_sets.py 와 같은 형식이에요.
 문항마다 id, no, type(유형 이름), ref(교재 절), mins(권장 시간), topics(주제 번호), stem, parts, answer, solution,
-types(문제 은행 유형 키 — '비슷한 문제' 링크), check(검산 함수) 를 가져요. 소문항이 없는 문항은 parts=[] 이고 10점이에요.
+types(문제 은행 유형 키 — '비슷한 문제' 링크), check(검산 함수) 를 가져요. 원래 문항이 단계를 나눠 묻는 경우에만
+(a)(b) 소문항으로 나누고 소문항마다 [N점] 배점(합 10점)을 적었어요. 한 번에 묻는 문항은 parts=[] 이고 10점이에요.
 """
 from lib import *  # noqa: F401,F403
 
@@ -48,14 +49,16 @@ def _c():
     assert EQ(Sum(1/(2*k + 1)**2, (k, 0, oo)).doit(), pi**2/8)
 Q(SA, id="q1", no="1", type=r"푸리에 급수 · 무한급수 합", ref="12.2", mins=8, topics=[1, 2],
   types=['12-fs', '12-half'],
-  stem=r"구간 $-\pi < x < \pi$에서 정의된 함수 $f(x) = |x|$의 푸리에 급수를 구하고, 이를 이용하여 무한급수 $\displaystyle\sum_{k=0}^{\infty} \frac{1}{(2k+1)^2}$의 값을 구하시오.",
-  parts=[],
-  answer=[("", r"$f(x) = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=0}^{\infty} \frac{\cos((2k+1)x)}{(2k+1)^2}$, $\quad$ 급수 합 $= \frac{\pi^2}{8}$")],
-  solution=[("", [r"$f(x)=|x|$는 우함수이므로 $b_n = 0$입니다.",
+  stem=r"구간 $-\pi < x < \pi$에서 정의된 함수 $f(x) = |x|$에 대하여",
+  parts=[("a", r"$f(x)$의 푸리에 급수를 구하시오. [6점]"),
+         ("b", r"(a)를 이용하여 무한급수 $\displaystyle\sum_{k=0}^{\infty} \frac{1}{(2k+1)^2}$의 값을 구하시오. [4점]")],
+  answer=[("a", r"$f(x) = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=0}^{\infty} \frac{\cos((2k+1)x)}{(2k+1)^2}$"),
+          ("b", r"급수 합 $= \frac{\pi^2}{8}$")],
+  solution=[("a", [r"$f(x)=|x|$는 우함수이므로 $b_n = 0$입니다.",
                    r"① $a_0 = \frac{2}{\pi}\int_0^\pi x\,dx = \pi \implies \frac{a_0}{2} = \frac{\pi}{2}$.",
                    r"② $a_n = \frac{2}{\pi}\int_0^\pi x\cos(nx)\,dx = \frac{2}{\pi}\left[\frac{x\sin nx}{n} + \frac{\cos nx}{n^2}\right]_0^\pi = \frac{2((-1)^n - 1)}{\pi n^2}$.",
-                   r"짝수항은 $0$이고 $n=2k+1$일 때 $a_{2k+1} = -\frac{4}{\pi(2k+1)^2}$입니다.",
-                   r"③ 연속점 $x=0$을 대입하면 $0 = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=0}^{\infty}\frac{1}{(2k+1)^2} \implies \sum_{k=0}^{\infty}\frac{1}{(2k+1)^2} = \frac{\pi^2}{8}$."])],
+                   r"짝수항은 $0$이고 $n=2k+1$일 때 $a_{2k+1} = -\frac{4}{\pi(2k+1)^2}$입니다."]),
+            ("b", [r"③ 연속점 $x=0$을 대입하면 $0 = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=0}^{\infty}\frac{1}{(2k+1)^2} \implies \sum_{k=0}^{\infty}\frac{1}{(2k+1)^2} = \frac{\pi^2}{8}$."])],
   check=_c)
 
 
@@ -66,12 +69,14 @@ def _c():
     assert abs(v - mp.pi/2) < 1e-9
 Q(SA, id="q2", no="2", type=r"푸리에 적분 · 특이적분 계산", ref="15.3", mins=7, topics=[3],
   types=['15-fint'],
-  stem=r"함수 $f(x) = \begin{cases} 1, & |x| < 1 \\ 0, & |x| > 1 \end{cases}$를 푸리에 적분으로 나타내고, 이를 이용하여 $\displaystyle\int_0^{\infty} \frac{\sin\alpha \cos(\alpha/2)}{\alpha}\,d\alpha$의 값을 구하시오.",
-  parts=[],
-  answer=[("", r"$f(x) \sim \frac{2}{\pi}\int_0^\infty \frac{\sin\alpha\cos(\alpha x)}{\alpha}\,d\alpha$, $\quad$ 적분값 $= \frac{\pi}{2}$")],
-  solution=[("", [r"$f(x)$는 우함수이므로 $B(\alpha)=0$이고, $A(\alpha) = 2\int_0^1 \cos(\alpha t)\,dt = \frac{2\sin\alpha}{\alpha}$입니다.",
-                   r"따라서 $f(x) \sim \frac{2}{\pi}\int_0^\infty \frac{\sin\alpha\cos(\alpha x)}{\alpha}\,d\alpha$.",
-                   r"$x = \frac{1}{2}$에서 $f$는 연속이고 함숫값이 $1$이므로 $1 = \frac{2}{\pi}\int_0^\infty \frac{\sin\alpha\cos(\alpha/2)}{\alpha}\,d\alpha \implies \frac{\pi}{2}$."])],
+  stem=r"함수 $f(x) = \begin{cases} 1, & |x| < 1 \\ 0, & |x| > 1 \end{cases}$에 대하여",
+  parts=[("a", r"$f(x)$를 푸리에 적분으로 나타내시오. [6점]"),
+         ("b", r"(a)를 이용하여 $\displaystyle\int_0^{\infty} \frac{\sin\alpha \cos(\alpha/2)}{\alpha}\,d\alpha$의 값을 구하시오. [4점]")],
+  answer=[("a", r"$f(x) \sim \frac{2}{\pi}\int_0^\infty \frac{\sin\alpha\cos(\alpha x)}{\alpha}\,d\alpha$"),
+          ("b", r"적분값 $= \frac{\pi}{2}$")],
+  solution=[("a", [r"$f(x)$는 우함수이므로 $B(\alpha)=0$이고, $A(\alpha) = 2\int_0^1 \cos(\alpha t)\,dt = \frac{2\sin\alpha}{\alpha}$입니다.",
+                   r"따라서 $f(x) \sim \frac{2}{\pi}\int_0^\infty \frac{\sin\alpha\cos(\alpha x)}{\alpha}\,d\alpha$."]),
+            ("b", [r"$x = \frac{1}{2}$에서 $f$는 연속이고 함숫값이 $1$이므로 $1 = \frac{2}{\pi}\int_0^\infty \frac{\sin\alpha\cos(\alpha/2)}{\alpha}\,d\alpha \implies \frac{\pi}{2}$."])],
   check=_c)
 
 
@@ -83,11 +88,13 @@ def _c():
         assert abs(v - mp.pi/2*mp.e**(-2*x0)) < 1e-8
 Q(SA, id="q3", no="3", type=r"푸리에 사인 변환 역산", ref="15.4", mins=7, topics=[4],
   types=['15-ftrans'],
-  stem=r"$x > 0$에서 정의된 함수 $f(x) = e^{-2x}$의 푸리에 사인 변환 $\mathcal{F}_s\{f(x)\}$를 구하고, 역변환 공식을 이용하여 $\displaystyle\int_0^{\infty} \frac{\alpha\sin(\alpha x)}{\alpha^2 + 4}\,d\alpha$ ($x > 0$)를 계산하시오.",
-  parts=[],
-  answer=[("", r"$\mathcal{F}_s\{e^{-2x}\} = \frac{\alpha}{\alpha^2 + 4}$, $\quad$ 적분값 $= \frac{\pi}{2}e^{-2x}$")],
-  solution=[("", [r"부분적분 공식에 의해 $\mathcal{F}_s\{e^{-2x}\} = \int_0^\infty e^{-2x}\sin(\alpha x)\,dx = \frac{\alpha}{\alpha^2 + 4}$입니다.",
-                   r"사인 역변환 공식 $f(x) = \frac{2}{\pi}\int_0^\infty \mathcal{F}_s\{f\}\sin(\alpha x)\,d\alpha$에 대입하면:",
+  stem=r"$x > 0$에서 정의된 함수 $f(x) = e^{-2x}$에 대하여",
+  parts=[("a", r"푸리에 사인 변환 $\mathcal{F}_s\{f(x)\}$를 구하시오. [5점]"),
+         ("b", r"역변환 공식을 이용하여 $\displaystyle\int_0^{\infty} \frac{\alpha\sin(\alpha x)}{\alpha^2 + 4}\,d\alpha$ ($x > 0$)를 계산하시오. [5점]")],
+  answer=[("a", r"$\mathcal{F}_s\{e^{-2x}\} = \frac{\alpha}{\alpha^2 + 4}$"),
+          ("b", r"적분값 $= \frac{\pi}{2}e^{-2x}$")],
+  solution=[("a", [r"부분적분 공식에 의해 $\mathcal{F}_s\{e^{-2x}\} = \int_0^\infty e^{-2x}\sin(\alpha x)\,dx = \frac{\alpha}{\alpha^2 + 4}$입니다."]),
+            ("b", [r"사인 역변환 공식 $f(x) = \frac{2}{\pi}\int_0^\infty \mathcal{F}_s\{f\}\sin(\alpha x)\,d\alpha$에 대입하면:",
                    r"$e^{-2x} = \frac{2}{\pi}\int_0^\infty \frac{\alpha}{\alpha^2 + 4}\sin(\alpha x)\,d\alpha \implies \int_0^\infty \frac{\alpha\sin(\alpha x)}{\alpha^2 + 4}\,d\alpha = \frac{\pi}{2}e^{-2x}$."])],
   check=_c)
 
@@ -115,11 +122,13 @@ def _c():
     assert EQ(diff(u, xr) - diff(v, yr), 0) and EQ(diff(u, yr) + diff(v, xr), 0) and v.subs({xr: 0, yr: 0}) == 1
 Q(SA, id="q5", no="5", type=r"조화함수 · 조화켤레함수 복원", ref="17.5", mins=8, topics=[6, 7],
   types=['17-cr', '17-harmonic'],
-  stem=r"실함수 $u(x,y) = x^3 - 3xy^2 + 2y$가 조화함수(harmonic function)임을 보이고, $v(0,0) = 1$을 만족하는 조화켤레함수 $v(x,y)$를 구하시오.",
-  parts=[],
-  answer=[("", r"$v(x,y) = 3x^2y - y^3 - 2x + 1$")],
-  solution=[("", [r"① $u_{xx} = 6x$, $u_{yy} = -6x \implies u_{xx} + u_{yy} = 0$이므로 조화함수입니다.",
-                   r"② 코시-리만 방정식 $v_y = u_x = 3x^2 - 3y^2$을 $y$로 적분하면 $v(x,y) = 3x^2y - y^3 + h(x)$.",
+  stem=r"실함수 $u(x,y) = x^3 - 3xy^2 + 2y$에 대하여",
+  parts=[("a", r"$u$가 조화함수(harmonic function)임을 보이시오. [3점]"),
+         ("b", r"$v(0,0) = 1$을 만족하는 조화켤레함수 $v(x,y)$를 구하시오. [7점]")],
+  answer=[("a", r"$u_{xx} + u_{yy} = 6x - 6x = 0$이므로 조화함수"),
+          ("b", r"$v(x,y) = 3x^2y - y^3 - 2x + 1$")],
+  solution=[("a", [r"① $u_{xx} = 6x$, $u_{yy} = -6x \implies u_{xx} + u_{yy} = 0$이므로 조화함수입니다."]),
+            ("b", [r"② 코시-리만 방정식 $v_y = u_x = 3x^2 - 3y^2$을 $y$로 적분하면 $v(x,y) = 3x^2y - y^3 + h(x)$.",
                    r"③ $v_x = 6xy + h'(x) = -u_y = 6xy - 2 \implies h'(x) = -2 \implies h(x) = -2x + C$.",
                    r"④ $v(0,0) = C = 1$이므로 $v(x,y) = 3x^2y - y^3 - 2x + 1$."])],
   check=_c)
@@ -131,11 +140,13 @@ def _c():
     assert EQ(log(-exp(2)), 2 + pi*I)
 Q(SA, id="q6", no="6", type=r"복소 지수·로그 방정식", ref="17.6", mins=8, topics=[8],
   types=['17-trans'],
-  stem=r"(a) 복소 방정식 $e^{2z} = -1 + \sqrt{3}i$의 모든 해 $z$를 구하시오.<br>(b) 주분지 로그 $\text{Ln}(-e^2)$의 값을 구하시오.",
-  parts=[],
-  answer=[("", r"(a) $z = \frac{1}{2}\ln 2 + i\left(\frac{\pi}{3} + n\pi\right)$ ($n \in \mathbb{Z}$), $\quad$ (b) $2 + \pi i$")],
-  solution=[("", [r"(a) $|-1+\sqrt{3}i| = 2$, $\text{Arg}(-1+\sqrt{3}i) = \frac{2\pi}{3}$이므로 $2z = \ln(-1+\sqrt{3}i) = \ln 2 + i\left(\frac{2\pi}{3} + 2n\pi\right)$. 양변을 $2$로 나누면 $z = \frac{1}{2}\ln 2 + i\left(\frac{\pi}{3} + n\pi\right)$.",
-                   r"(b) $|-e^2| = e^2$, $\text{Arg}(-e^2) = \pi$이므로 $\text{Ln}(-e^2) = \ln(e^2) + i\pi = 2 + \pi i$."])],
+  stem=r"다음 물음에 답하시오.",
+  parts=[("a", r"복소 방정식 $e^{2z} = -1 + \sqrt{3}i$의 모든 해 $z$를 구하시오. [6점]"),
+         ("b", r"주분지 로그 $\text{Ln}(-e^2)$의 값을 구하시오. [4점]")],
+  answer=[("a", r"$z = \frac{1}{2}\ln 2 + i\left(\frac{\pi}{3} + n\pi\right)$ ($n \in \mathbb{Z}$)"),
+          ("b", r"$2 + \pi i$")],
+  solution=[("a", [r"$|-1+\sqrt{3}i| = 2$, $\text{Arg}(-1+\sqrt{3}i) = \frac{2\pi}{3}$이므로 $2z = \ln(-1+\sqrt{3}i) = \ln 2 + i\left(\frac{2\pi}{3} + 2n\pi\right)$. 양변을 $2$로 나누면 $z = \frac{1}{2}\ln 2 + i\left(\frac{\pi}{3} + n\pi\right)$."]),
+            ("b", [r"$|-e^2| = e^2$, $\text{Arg}(-e^2) = \pi$이므로 $\text{Ln}(-e^2) = \ln(e^2) + i\pi = 2 + \pi i$."])],
   check=_c)
 
 
@@ -146,11 +157,13 @@ def _c():
     assert NEAR(contour(lambda w: mp.cos(mp.pi*w)/(w*w - 1), 0, 2), 0)
 Q(SA, id="q7", no="7", type=r"경로 무관성 · 코시 적분 공식", ref="18.3–4", mins=8, topics=[9, 10],
   types=['18-path', '18-cif'],
-  stem=r"다음 두 복소 선적분을 계산하시오. (단, 닫힌 경로는 양의 방향이다.)<br>$$\text{(a) } \int_{i}^{1+i} z e^{z^2}\,dz, \qquad \text{(b) } \oint_{|z|=2} \frac{\cos(\pi z)}{z^2 - 1}\,dz$$",
-  parts=[],
-  answer=[("", r"(a) $\frac{1}{2}(e^{2i} - e^{-1})$, $\quad$ (b) $0$")],
-  solution=[("", [r"(a) $z e^{z^2}$는 전해석함수이므로 역도함수 $F(z) = \frac{1}{2}e^{z^2}$을 대입하면 $\frac{1}{2}\big(e^{(1+i)^2} - e^{i^2}\big) = \frac{1}{2}(e^{2i} - e^{-1})$.",
-                   r"(b) 특이점 $z = 1, -1$ 모두 원 $|z|=2$ 내부에 있습니다. 유수정리(또는 부분분수 CIF)에 의해:",
+  stem=r"다음 두 복소 선적분을 계산하시오. (단, 닫힌 경로는 양의 방향이다.)",
+  parts=[("a", r"$\displaystyle\int_{i}^{1+i} z e^{z^2}\,dz$ [4점]"),
+         ("b", r"$\displaystyle\oint_{|z|=2} \frac{\cos(\pi z)}{z^2 - 1}\,dz$ [6점]")],
+  answer=[("a", r"$\frac{1}{2}(e^{2i} - e^{-1})$"),
+          ("b", r"$0$")],
+  solution=[("a", [r"$z e^{z^2}$는 전해석함수이므로 역도함수 $F(z) = \frac{1}{2}e^{z^2}$을 대입하면 $\frac{1}{2}\big(e^{(1+i)^2} - e^{i^2}\big) = \frac{1}{2}(e^{2i} - e^{-1})$."]),
+            ("b", [r"특이점 $z = 1, -1$ 모두 원 $|z|=2$ 내부에 있습니다. 유수정리(또는 부분분수 CIF)에 의해:",
                    r"$\text{Res}(f, 1) = \frac{\cos\pi}{2} = -\frac{1}{2}$, $\text{Res}(f, -1) = \frac{\cos(-\pi)}{-2} = \frac{1}{2}$.",
                    r"합이 $0$이므로 적분값은 $2\pi i(-\frac{1}{2} + \frac{1}{2}) = 0$."])],
   check=_c)

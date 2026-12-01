@@ -192,7 +192,12 @@ def build_mock(bank):
             for tn in q["topics"]:
                 assert tn in topics, f"{pid}: 모르는 주제 번호 {tn}"
             pts = [int(m) for _, txt in q["parts"] for m in re.findall(r"\[(\d+)점\]", txt)]
-            assert len(pts) == len(q["parts"]) and (sum(pts) == 10 or not pts), f"{pid}: 소문항 배점 {pts}"
+            assert len(pts) == len(q["parts"]) and (sum(pts) == 10 or not pts), f"{pid}: 소문항 배점 {pts} (합이 10점이어야 해요)"
+            labels = [lab for lab, _ in q["parts"]] or [""]   # 소문항이 없으면 10점 한 문항
+            assert labels in (["a", "b", "c", "d"][:len(labels)], [""]), f"{pid}: 소문항 이름 {labels}"
+            assert [lab for lab, _ in q["answer"]] == labels, f"{pid}: 정답 칸 {[lab for lab, _ in q['answer']]} ≠ 소문항 {labels}"
+            assert [lab for lab, _ in q["solution"]] == labels, f"{pid}: 풀이 칸 ≠ 소문항 {labels}"
+            q["_pts"] = sum(pts) or 10
             probs.append({
                 "id": q["id"], "no": q["no"], "type": q["type"], "ref": q["ref"], "mins": q["mins"],
                 "topics": [[tn, topics[tn]] for tn in q["topics"]],
@@ -206,6 +211,8 @@ def build_mock(bank):
         assert pids == [f"q{i}" for i in range(1, 11)], f"{S['id']} 문항 번호 {pids}"
         covered = sorted({tn for q in S["problems"] for tn in q["topics"]})
         assert covered == sorted(topics), f"{S['id']} 세트에 빠진 주제: {sorted(set(topics) - set(covered))}"
+        total = sum(q["_pts"] for q in S["problems"])
+        assert total == 100, f"{S['id']} 세트 배점 합 {total}점 (100점이어야 해요)"
         mins = sum(q["mins"] for q in S["problems"])
         assert MOCK_MINUTES[0] <= mins <= MOCK_MINUTES[1], f"{S['id']} 세트 권장 시간 합 {mins}분"
         sets.append({"id": S["id"], "no": S["no"], "label": S["label"], "title": S["title"], "focus": S["focus"],
@@ -221,6 +228,8 @@ def build_mock(bank):
     with open(MOCK_OUT, "w", encoding="utf-8") as fh:
         fh.write(js)
     n = sum(len(S["problems"]) for S in sets)
+    nparts = {S["label"]: sum(1 for q in S["problems"] if q["parts"]) for S in sets}
+    print(f"  소문항으로 나눈 문항 수 {nparts} · 세트마다 배점 합 100점")
     print(f"기말 모의고사 {len(sets)}세트 · {n}문항: 정답 확인 {n - len(skipped)}문항 통과 · check 생략 {len(skipped)}문항 "
           f"(권장 {', '.join(str(S['mins']) + '분' for S in sets)}) · {os.path.relpath(MOCK_OUT, ROOT)} 작성")
     for name, why in skipped:
