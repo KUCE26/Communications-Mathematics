@@ -1,162 +1,107 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>유형별 풀이 행동강령 — 공학수학2 기말고사 (Ch.12, 15, 17–19)</title>
-<link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<style>
-  .pb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:16px}
-  .pb-card{
-    border:1px solid rgba(255,255,255,.12);border-radius:16px;
-    padding:18px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:10px;
-  }
-  .pb-tag{
-    display:inline-block;width:fit-content;font-size:.78rem;padding:3px 10px;border-radius:999px;
-    background:rgba(240,192,80,.15);border:1px solid rgba(240,192,80,.35);color:#f5d07a;font-weight:700;
-  }
-  .pb-card h3{margin:0;font-size:1.08rem}
-  .pb-steps{margin:0;padding-left:18px;line-height:1.6}
-  .pb-steps li{margin-bottom:5px}
-  .pb-trap{
-    padding:10px 12px;border-radius:10px;
-    background:rgba(155,28,49,.18);border-left:3px solid #e0526a;font-size:.9rem;line-height:1.55;
-  }
-  .pb-trap strong{color:#ff9dad}
-  .pb-check-row{margin-top:auto;padding-top:8px;border-top:1px solid rgba(255,255,255,.08)}
-  .pb-check-row label{display:inline-flex;align-items:center;gap:6px;font-size:.86rem;cursor:pointer}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>풀이 행동강령 · 기초통신수학 II 기말고사</title>
+  <meta name="description" content="기초통신수학 II 기말고사 범위(교재 Zill Ch.12 · 15 · 17–19) 유형별 풀이 행동강령 6가지 — 순서대로 할 행동, 세부 체크, 신호 → 첫 행동 표, 모의고사 문항 연결. 내 강령과 비교 체크">
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../assets/site.css?v=1796060644">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
+  <link rel="stylesheet" href="../assets/book.css?v=1796060644">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script defer src="../assets/common.js"></script>
+  <script defer src="../assets/final-migrate.js?v=1796090924"></script>
+  <script defer src="../assets/playbook.js?v=1796090924"></script>
+  <script defer src="../assets/pages.js?v=1796060644"></script>
 </head>
-<body>
-<header class="site-hd">
-  <div class="inner">
-    <a class="brand" href="index.html">공학수학2 기말고사 <small>Ch.12 · Ch.15 · Ch.17–19</small></a>
-    <nav class="top-nav" aria-label="주요 메뉴">
-      <a href="index.html">홈</a>
-      <a href="concepts.html">개념 · 유형</a>
-      <a href="bank.html">문제 은행</a>
-      <a href="mock.html?set=1">모의고사</a>
-      <a href="playbook.html" aria-current="page">풀이 행동강령</a>
+<!-- 자동 생성 파일 — tools/final/playbook_content.py 를 고친 뒤 python3 tools/make_playbook.py --final 로 다시 만드세요. -->
+<body class="pb-page bk-desk" data-pb-scope="f">
+  <header class="top bk-bar">
+    <nav class="bk-crumbs" aria-label="위치">
+      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
+      <span class="bk-sep" aria-hidden="true">›</span>
+      <a class="brand" href="../index.html#final"><span><b>기초통신수학 II</b>기말 풀이 행동강령</span></a>
     </nav>
-  </div>
-</header>
+    <nav class="top-links" aria-label="페이지">
+      <a href="concepts.html">개념 정리</a>
+      <a href="../index.html#final">대시보드</a>
+    </nav>
+  </header>
 
-<main class="wrap">
-  <section class="chapter">
-    <h2><span class="n">PLAY</span>유형별 풀이 행동강령<small>시험장에서 막혔을 때 꺼내 쓰는 의사결정 루틴</small></h2>
-    <p class="lead">각 문제 유형을 마주했을 때 **어떤 정리·공식·순서로 진입해야 하는지**와 **자주 걸리는 함정**을 행동강령 형태로 정리했습니다.</p>
+  <div class="bk-sheet bk-paper">
+  <div class="bk-runhead" data-book="cm" aria-hidden="true"><span><b>02</b>기초통신수학 II</span><span>기말고사 · 04 풀이 행동강령</span></div>
 
-    <div class="pb-grid" id="pb-grid">
-      <article class="pb-card">
-        <span class="pb-tag">행동강령 01 · Ch.12</span>
-        <h3>푸리에 급수(FS) · 반구간 전개(FCS/FSS)</h3>
-        <ol class="pb-steps">
-          <li>구간이 $[-p, p]$ 이면 우함수·기함수 판별로 $a_n$ 또는 $b_n$ 을 먼저 $0$ 으로 날립니다.</li>
-          <li>$(0, L)$ 반구간 문제에서 코사인 요구 시 우함수 확장, 사인 요구 시 기함수 확장 후 계수를 구합니다.</li>
-          <li>급수 합 문제에서는 급수를 완성한 뒤 특정 $x$ 값($0, L, \pm p$ 등)을 대입하고, 불연속점에서는 $\frac{f(x^+)+f(x^-)}{2}$ 를 적용합니다.</li>
-        </ol>
-        <div class="pb-trap"><strong>실수 방지:</strong> 기함수 적분을 $2\int_0^p$ 로 쓰거나, 우함수 적분을 $0$ 으로 두는 부호·대칭 착오를 먼저 검산하세요.</div>
-        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb1"> 루틴 숙지 완료</label></div>
-      </article>
-
-      <article class="pb-card">
-        <span class="pb-tag">행동강령 02 · Ch.15</span>
-        <h3>푸리에 변환·역변환 & 이상적분</h3>
-        <ol class="pb-steps">
-          <li>Zill 교재 기준 계수($\frac{1}{2\pi}$, $\frac{2}{\pi}$)와 지수 부호($e^{i\alpha x}$ vs $e^{-i\alpha x}$)를 먼저 확인합니다.</li>
-          <li>$e^{-ax}\cos(\alpha x)$, $e^{-ax}\sin(\alpha x)$ 적분표를 활용해 $\mathcal{F}_c$, $\mathcal{F}_s$ 변환 쌍을 확보합니다.</li>
-          <li>역변환 공식에 $x$ 값을 대입하여 원하는 실수 이상적분 형태를 뽑아냅니다.</li>
-        </ol>
-        <div class="pb-trap"><strong>실수 방지:</strong> 코사인/사인 변환 정의식 앞에 $\frac{2}{\pi}$ 가 붙는지, 역변환 식 앞에 붙는지 혼동하지 마세요.</div>
-        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb2"> 루틴 숙지 완료</label></div>
-      </article>
-
-      <article class="pb-card">
-        <span class="pb-tag">행동강령 03 · Ch.17</span>
-        <h3>해석성 판별 & 복소 초월방정식</h3>
-        <ol class="pb-steps">
-          <li>$f(z) = u(x,y) + iv(x,y)$ 로 나눈 뒤 코시-리만 방정식 $u_x = v_y$, $u_y = -v_x$ 를 세웁니다.</li>
-          <li>C-R 성립 집합이 **열린 원판(근방)**을 포함하는지 확인합니다. 점이나 직선 위에서만 성립하면 **nowhere analytic**입니다.</li>
-          <li>조화켤레 $v$ 는 $v_y = u_x$ 적분 후 $v_x = -u_y$ 로 $h'(x)$ 를 맞춰 구합니다.</li>
-        </ol>
-        <div class="pb-trap"><strong>실수 방지:</strong> 한 점에서 미분가능하다고 해서 곧바로 해석적(analytic)이라고 단정하지 마세요.</div>
-        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb3"> 루틴 숙지 완료</label></div>
-      </article>
-
-      <article class="pb-card">
-        <span class="pb-tag">행동강령 04 · Ch.18</span>
-        <h3>복소 선적분 3초 판별법</h3>
-        <ol class="pb-steps">
-          <li><strong>열린 경로:</strong> 단순연결영역에서 해석적이면 역도함수 $F(z_1)-F(z_0)$ 로 바로 계산합니다.</li>
-          <li><strong>닫힌 경로 + 내부 무특이점:</strong> 코시-구르사 정리에 의해 즉시 **$0$** 입니다.</li>
-          <li><strong>닫힌 경로 + 내부 특이점:</strong> $\frac{f(z)}{(z-z_0)^{n+1}}$ 꼴로 정리해 $\frac{2\pi i}{n!}f^{(n)}(z_0)$ 를 적용하고, 경로 밖 특이점은 $f(z)$ 에 포함시킵니다.</li>
-        </ol>
-        <div class="pb-trap"><strong>실수 방지:</strong> 분모 $(z-z_0)^3$ 이면 $n=2$ 이므로 $2!$ 로 나누고 **2차 도함수** $f''(z_0)$ 를 구해야 합니다.</div>
-        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb4"> 루틴 숙지 완료</label></div>
-      </article>
-
-      <article class="pb-card">
-        <span class="pb-tag">행동강령 05 · Ch.19</span>
-        <h3>로랑 급수 & 특이점 분류</h3>
-        <ol class="pb-steps">
-          <li>유리함수를 부분분수로 쪼갠 뒤 주어진 반경 조건($|z|<R$ 또는 $|z|>R$)에 맞게 공비 $|r|<1$ 로 급수를 만듭니다.</li>
-          <li>특이점을 분류하기 전 **분자·분모의 공통 인수(영점 차수)를 반드시 약분·상쇄**합니다.</li>
-          <li>음의 거듭제곱항(주부)이 없으면 제거가능, 유한 차수면 극점, 무한이면 본질적 특이점입니다.</li>
-        </ol>
-        <div class="pb-trap"><strong>실수 방지:</strong> $|z|>1$ 영역에서 $\frac{1}{1-z}$ 를 $\sum z^n$ 으로 전개하면 수렴하지 않습니다. 반드시 $-\frac{1/z}{1-1/z}$ 형태로 바꾸세요.</div>
-        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb5"> 루틴 숙지 완료</label></div>
-      </article>
-
-      <article class="pb-card">
-        <span class="pb-tag">행동강령 06 · Ch.19</span>
-        <h3>유수 정리 & 실수 이상적분</h3>
-        <ol class="pb-steps">
-          <li>닫힌 경로 $C$ 내부에 있는 특이점 $z_k$ 들만 골라 $\oint_C f(z)\,dz = 2\pi i \sum \text{Res}(f, z_k)$ 를 계산합니다.</li>
-          <li>실수 이상적분 $\int_{-\infty}^{\infty} f(x)\,dx$ 에서는 반원 경로 $C_R$ 의 상반평면($\text{Im}\,z > 0$) 극점 유수만 합산합니다.</li>
-          <li>삼각함수 포함 적분($\cos, \sin$)은 $e^{iz}$ 를 피적분함수에 곱한 뒤 $\text{Re}$ 또는 $\text{Im}$ 을 취합니다.</li>
-        </ol>
-        <div class="pb-trap"><strong>실수 방지:</strong> 경로 $C$ 바깥에 있는 특이점의 유수를 더하지 않도록 경계 조건($|z_k| < R$ 또는 $\text{Im}\,z_k > 0$)을 꼭 확인하세요.</div>
-        <div class="pb-check-row"><label><input type="checkbox" class="js-pb" data-id="pb6"> 루틴 숙지 완료</label></div>
-      </article>
+  <section class="hero wrap">
+    <p class="eyebrow ko">기말 시험 범위 Ch.12 · 15 · 17 – 19 · 유형별</p>
+    <h1>풀이 행동강령</h1>
+    <p class="lead">문제를 보고 <b>무엇부터, 어떤 순서로</b> 할지 유형마다 정리했어요. 대칭성으로 계수 줄이기, 변환 계수 확인, 경로 안 특이점 고르기처럼 놓치기 쉬운 세부 체크와, 그 유형이 나온 모의고사 문항까지 담았어요.</p>
+    <div class="facts">
+      <span><b>6</b>개 유형 카드</span>
+      <span><b>18</b>개 행동</span>
+      <span><b>6</b>개 세부 체크</span>
+      <span><b>9</b>개 신호 → 첫 행동</span>
     </div>
   </section>
-</main>
 
-<script>
-(function(){
-  const KEY = 'engmath2_final_playbook_v1';
-  let done = new Set();
-  try {
-    const arr = JSON.parse(localStorage.getItem(KEY) || '[]');
-    if (Array.isArray(arr)) done = new Set(arr);
-  } catch (e) {}
+  <section class="wrap pb-panel" aria-labelledby="h-compare">
+    <div class="pb-panel-in">
+      <div class="pb-panel-tx">
+        <h2 id="h-compare">내 행동강령과 비교하기</h2>
+        <p><b>비교 모드</b>를 켜면 항목마다 체크 칸이 생겨요. 내 강령에도 있는 항목을 체크하고 <b>빠진 것만 보기</b>를 누르면 내 강령에 없는 항목만 남아요. 카드 아래 <b>내 메모</b>에는 내 강령에만 있는 것을 적어 두세요. 체크와 메모는 이 브라우저에만 저장돼요.</p>
+      </div>
+      <div class="pb-panel-act">
+        <button class="btn" type="button" id="pb-mode" aria-pressed="false">비교 모드 켜기</button>
+        <button class="chip" type="button" data-act="missing" aria-pressed="false" disabled>빠진 것만 보기</button>
+        <span class="pb-total" aria-live="polite"><b data-total-have>0</b> / <span data-total-all>33</span> 체크</span>
+        <span class="tools">
+          <button class="tool" type="button" id="pb-reset" disabled>체크·메모 지우기</button>
+          <button class="tool" type="button" id="pb-print">인쇄</button>
+        </span>
+      </div>
+    </div>
+  </section>
 
-  document.querySelectorAll('input.js-pb').forEach(cb => {
-    cb.checked = done.has(cb.dataset.id);
-    cb.addEventListener('change', () => {
-      if (cb.checked) done.add(cb.dataset.id);
-      else done.delete(cb.dataset.id);
-      try { localStorage.setItem(KEY, JSON.stringify([...done])); } catch (e) {}
-    });
-  });
+  <nav class="toc" aria-label="단원 목차">
+    <div class="wrap"><a href="#p-start">첫 행동</a><a href="#fu12"><span class=n>12</span>푸리에 급수</a><a href="#fu15"><span class=n>15</span>푸리에 변환</a><a href="#fu17"><span class=n>17</span>복소함수</a><a href="#fu18"><span class=n>18</span>복소 선적분</a><a href="#fu19"><span class=n>19</span>로랑 급수·유수</a></div>
+  </nav>
 
-  document.addEventListener('DOMContentLoaded', () => {
-    if (window.renderMathInElement) {
-      renderMathInElement(document.body, {
-        delimiters: [
-          {left: '$$', right: '$$', display: true},
-          {left: '\\[', right: '\\]', display: true},
-          {left: '$', right: '$', display: false},
-          {left: '\\(', right: '\\)', display: false}
-        ],
-        throwOnError: false
-      });
-    }
-  });
-})();
-</script>
+  <main class="wrap" data-bk-pages="playbook">
+    <section class="sec pb-unit" id="p-start" aria-labelledby="h-start">
+      <div class="sec-h">
+        <p class="k">시험장</p>
+        <h2 id="h-start">신호 → 첫 행동</h2>
+        <p>문제에서 아래 신호가 보이면 첫 행동이 정해져요 — 오른쪽 링크로 그 유형 카드로 가요.</p>
+      </div>
+      
+      <div class="pb-signal"><div class="tw"><table><thead><tr><th>이런 신호가 보이면</th><th>첫 행동</th><th>카드</th></tr></thead><tbody><tr data-item="fsig.1"><td><span class="tx">구간 $[-p,p]$ 에서 정의된 함수의 푸리에 급수</span></td><td>$f(-x)$ 로 우함수·기함수부터 판별</td><td class="c"><a href="#f-12-fourier">카드 →</a></td></tr><tr data-item="fsig.2"><td><span class="tx">$(0,L)$ 에서만 정의된 함수의 코사인·사인 급수</span></td><td>우함수(FCS)·기함수(FSS)로 확장</td><td class="c"><a href="#f-12-fourier">카드 →</a></td></tr><tr data-item="fsig.3"><td><span class="tx">푸리에 (사인·코사인) 변환으로 이상적분 구하기</span></td><td>교재(Zill)의 계수 $\frac{1}{2\pi}$, $\frac{2}{\pi}$ 와 지수 부호 확인</td><td class="c"><a href="#f-15-transform">카드 →</a></td></tr><tr data-item="fsig.4"><td><span class="tx">“미분가능한 점·해석적인 점을 구하시오”</span></td><td>$u,\ v$ 로 나눠 코시-리만 방정식</td><td class="c"><a href="#f-17-analytic">카드 →</a></td></tr><tr data-item="fsig.5"><td><span class="tx">열린 경로의 복소 선적분</span></td><td>단순연결영역에서 해석적이면 역도함수 $F(z_1)-F(z_0)$</td><td class="c"><a href="#f-18-contour">카드 →</a></td></tr><tr data-item="fsig.6"><td><span class="tx">닫힌 경로, 안에 특이점이 없음</span></td><td>코시-구르사 정리 → $0$</td><td class="c"><a href="#f-18-contour">카드 →</a></td></tr><tr data-item="fsig.7"><td><span class="tx">닫힌 경로, 안에 극점</span></td><td>코시 적분 공식 또는 유수 정리</td><td class="c"><a href="#f-18-contour">카드 →</a></td></tr><tr data-item="fsig.8"><td><span class="tx">$e^{a/z}$, $\sin\frac1z$ 같은 본질적 특이점</span></td><td>로랑 급수로 $\frac1z$ 의 계수 $a_{-1}$</td><td class="c"><a href="#f-19-laurent">카드 →</a></td></tr><tr data-item="fsig.9"><td><span class="tx">$\int_{-\infty}^{\infty}$ 에 $\cos\alpha x$, $\sin\alpha x$</span></td><td>$e^{i\alpha z}$ 로 바꾸고 상반평면 유수</td><td class="c"><a href="#f-19-residue">카드 →</a></td></tr></tbody></table></div></div>
+    </section>
+    <section class="sec pb-unit" id="fu12" aria-labelledby="h-fu12"><div class="sec-h"><p class="k">12.1 – 12.3</p><h2 id="h-fu12">직교함수와 푸리에 급수</h2><p>대칭성으로 계수를 줄이고, 급수에 특정 점을 넣어 무한급수의 합을 구하는 단원이에요.</p></div><nav class="pb-mini" aria-label="직교함수와 푸리에 급수 유형"><a href="#f-12-fourier">푸리에 급수</a></nav><article class="pb-card" id="f-12-fourier" data-card><header class="pb-h"><h3>푸리에 급수(FS) · 반구간 전개(FCS·FSS)</h3><span class="pb-cnt" aria-live="polite"></span><span class="sec-tag">12.2 – 12.3</span></header><p class="pb-when"><span class="lbl">이런 문제</span><span>구간 $[-p,p]$ 나 $(0,L)$ 에서 정의된 함수의 푸리에 급수, 그 급수로 구하는 무한급수의 합</span></p><div class="pb-cols"><div class="pb-col"><h4>행동강령</h4><div class="pb-g"><ol><li data-item="f-12-fourier.s1"><span class="tx">구간이 $[-p, p]$ 이면 우함수·기함수 판별로 $a_n$ 또는 $b_n$ 을 먼저 $0$ 으로 날려요.</span></li><li data-item="f-12-fourier.s2"><span class="tx">$(0, L)$ 반구간 문제에서 코사인 급수를 구하면 우함수 확장, 사인 급수를 구하면 기함수 확장 후 계수를 구해요.</span></li><li data-item="f-12-fourier.s3"><span class="tx">급수 합 문제에서는 급수를 완성한 뒤 특정 $x$ 값($0, L, \pm p$ 등)을 대입하고, 불연속점에서는 $\frac{f(x^+)+f(x^-)}{2}$ 를 적용해요.</span></li></ol></div></div><div class="pb-col pb-chk"><h4>세부 체크</h4><ul class="pb-ul"><li data-item="f-12-fourier.c1"><span class="tx">기함수 적분을 $2\int_0^p$ 로 쓰거나, 우함수 적분을 $0$ 으로 두는 부호·대칭 착오를 먼저 검산하세요.</span></li></ul></div></div><footer class="pb-foot"><div class="practice pb-practice"><span class="lbl">연습 4문제</span><span class="pt"><span class="pt-n">푸리에 급수 전개 (대칭성 활용)</span><a href="bank.html?level=1&amp;type=12-fs" data-ids="F1-01" title="1단계에서 '푸리에 급수 전개 (대칭성 활용)' 1문제만 보기">1단계 <span>1</span></a><a href="bank.html?level=3&amp;type=12-fs" data-ids="F3-02" title="3단계에서 '푸리에 급수 전개 (대칭성 활용)' 1문제만 보기">3단계 <span>1</span></a></span><span class="pt"><span class="pt-n">반구간 전개 (FCS·FSS)·무한급수 합</span><a href="bank.html?level=2&amp;type=12-half" data-ids="F2-01" title="2단계에서 '반구간 전개 (FCS·FSS)·무한급수 합' 1문제만 보기">2단계 <span>1</span></a><a href="bank.html?level=4&amp;type=12-half" data-ids="F4-01" title="4단계에서 '반구간 전개 (FCS·FSS)·무한급수 합' 1문제만 보기">4단계 <span>1</span></a></span></div><div class="similar pb-mock"><span class="lbl">모의고사</span><a class="mk" href="mock.html?set=1#q1" title="모의고사 A세트 1번">모의 A1</a><a class="mk" href="mock.html?set=2#q1" title="모의고사 B세트 1번">모의 B1</a><a class="mk" href="mock.html?set=3#q1" title="모의고사 C세트 1번">모의 C1</a><a class="mk" href="mock.html?set=4#q1" title="모의고사 D세트 1번">모의 D1</a><a class="mk" href="mock.html?set=5#q1" title="모의고사 E세트 1번">모의 E1</a></div></footer><p class="pb-donemsg">이 카드의 항목은 모두 내 강령에 있어요.</p><div class="pb-memo"><label for="m-f-12-fourier">내 메모 <small>내 강령에만 있는 것, 헷갈렸던 것</small></label><textarea id="m-f-12-fourier" data-memo="f-12-fourier" rows="2" placeholder="예: 경계가 원이면 매개화보다 라그랑주가 빨랐음"></textarea><p class="pb-memo-print" aria-hidden="true"></p></div></article></section><section class="sec pb-unit" id="fu15" aria-labelledby="h-fu15"><div class="sec-h"><p class="k">15.3 – 15.4</p><h2 id="h-fu15">푸리에 적분과 푸리에 변환</h2><p>변환 쌍을 구하고, 역변환 식에 값을 넣어 실수 이상적분을 구하는 단원이에요.</p></div><nav class="pb-mini" aria-label="푸리에 적분과 푸리에 변환 유형"><a href="#f-15-transform">푸리에 변환</a></nav><article class="pb-card" id="f-15-transform" data-card><header class="pb-h"><h3>푸리에 변환·역변환과 이상적분</h3><span class="pb-cnt" aria-live="polite"></span><span class="sec-tag">15.3 – 15.4</span></header><p class="pb-when"><span class="lbl">이런 문제</span><span>푸리에 적분·변환(사인·코사인 변환 포함)을 구하고, 역변환 식으로 실수 이상적분을 구하는 문제</span></p><div class="pb-cols"><div class="pb-col"><h4>행동강령</h4><div class="pb-g"><ol><li data-item="f-15-transform.s1"><span class="tx">교재(Zill) 기준 계수($\frac{1}{2\pi}$, $\frac{2}{\pi}$)와 지수 부호($e^{i\alpha x}$ vs $e^{-i\alpha x}$)를 먼저 확인해요.</span></li><li data-item="f-15-transform.s2"><span class="tx">$e^{-ax}\cos(\alpha x)$, $e^{-ax}\sin(\alpha x)$ 적분표를 활용해 $\mathcal{F}_c$, $\mathcal{F}_s$ 변환 쌍을 확보해요.</span></li><li data-item="f-15-transform.s3"><span class="tx">역변환 공식에 $x$ 값을 대입하여 원하는 실수 이상적분 형태를 뽑아내요.</span></li></ol></div></div><div class="pb-col pb-chk"><h4>세부 체크</h4><ul class="pb-ul"><li data-item="f-15-transform.c1"><span class="tx">코사인/사인 변환 정의식 앞에 $\frac{2}{\pi}$ 가 붙는지, 역변환 식 앞에 붙는지 혼동하지 마세요.</span></li></ul></div></div><footer class="pb-foot"><div class="practice pb-practice"><span class="lbl">연습 4문제</span><span class="pt"><span class="pt-n">푸리에 변환·사인/코사인 변환 역산</span><a href="bank.html?level=2&amp;type=15-ftrans" data-ids="F2-02" title="2단계에서 '푸리에 변환·사인/코사인 변환 역산' 1문제만 보기">2단계 <span>1</span></a><a href="bank.html?level=3&amp;type=15-ftrans" data-ids="F3-03" title="3단계에서 '푸리에 변환·사인/코사인 변환 역산' 1문제만 보기">3단계 <span>1</span></a><a href="bank.html?level=4&amp;type=15-ftrans" data-ids="F4-02 F4-03" title="4단계에서 '푸리에 변환·사인/코사인 변환 역산' 2문제만 보기">4단계 <span>2</span></a></span></div><div class="similar pb-mock"><span class="lbl">모의고사</span><a class="mk" href="mock.html?set=1#q2" title="모의고사 A세트 2번">모의 A2</a><a class="mk" href="mock.html?set=1#q3" title="모의고사 A세트 3번">모의 A3</a><a class="mk" href="mock.html?set=2#q2" title="모의고사 B세트 2번">모의 B2</a><a class="mk" href="mock.html?set=2#q3" title="모의고사 B세트 3번">모의 B3</a><a class="mk" href="mock.html?set=3#q2" title="모의고사 C세트 2번">모의 C2</a><a class="mk" href="mock.html?set=3#q3" title="모의고사 C세트 3번">모의 C3</a><a class="mk" href="mock.html?set=4#q2" title="모의고사 D세트 2번">모의 D2</a><a class="mk" href="mock.html?set=4#q3" title="모의고사 D세트 3번">모의 D3</a><a class="mk" href="mock.html?set=5#q2" title="모의고사 E세트 2번">모의 E2</a><a class="mk" href="mock.html?set=5#q3" title="모의고사 E세트 3번">모의 E3</a></div></footer><p class="pb-donemsg">이 카드의 항목은 모두 내 강령에 있어요.</p><div class="pb-memo"><label for="m-f-15-transform">내 메모 <small>내 강령에만 있는 것, 헷갈렸던 것</small></label><textarea id="m-f-15-transform" data-memo="f-15-transform" rows="2" placeholder="예: 경계가 원이면 매개화보다 라그랑주가 빨랐음"></textarea><p class="pb-memo-print" aria-hidden="true"></p></div></article></section><section class="sec pb-unit" id="fu17" aria-labelledby="h-fu17"><div class="sec-h"><p class="k">17.1 – 17.8</p><h2 id="h-fu17">복소함수</h2><p>코시-리만 방정식으로 미분가능성과 해석성을 가르고, 조화켤레함수로 해석함수를 복원하는 단원이에요.</p></div><nav class="pb-mini" aria-label="복소함수 유형"><a href="#f-17-analytic">해석성</a></nav><article class="pb-card" id="f-17-analytic" data-card><header class="pb-h"><h3>해석성 판별 · 복소 초월방정식</h3><span class="pb-cnt" aria-live="polite"></span><span class="sec-tag">17.4 – 17.7</span></header><p class="pb-when"><span class="lbl">이런 문제</span><span>미분가능한 점·해석적인 점을 구하는 문제, 조화함수 $u$ 로 해석함수 $f=u+iv$ 를 만드는 문제</span></p><div class="pb-cols"><div class="pb-col"><h4>행동강령</h4><div class="pb-g"><ol><li data-item="f-17-analytic.s1"><span class="tx">$f(z) = u(x,y) + iv(x,y)$ 로 나눈 뒤 코시-리만 방정식 $u_x = v_y$, $u_y = -v_x$ 를 세워요.</span></li><li data-item="f-17-analytic.s2"><span class="tx">C-R 성립 집합이 <b>열린 원판(근방)</b>을 포함하는지 확인해요. 점이나 직선 위에서만 성립하면 <b>nowhere analytic</b>이에요.</span></li><li data-item="f-17-analytic.s3"><span class="tx">조화켤레 $v$ 는 $v_y = u_x$ 적분 후 $v_x = -u_y$ 로 $h'(x)$ 를 맞춰 구해요.</span></li></ol></div></div><div class="pb-col pb-chk"><h4>세부 체크</h4><ul class="pb-ul"><li data-item="f-17-analytic.c1"><span class="tx">한 점에서 미분가능하다고 해서 곧바로 해석적(analytic)이라고 단정하지 마세요.</span></li></ul></div></div><footer class="pb-foot"><div class="practice pb-practice"><span class="lbl">연습 4문제</span><span class="pt"><span class="pt-n">코시-리만 방정식·해석성 판별</span><a href="bank.html?level=2&amp;type=17-cr" data-ids="F2-03" title="2단계에서 '코시-리만 방정식·해석성 판별' 1문제만 보기">2단계 <span>1</span></a><a href="bank.html?level=3&amp;type=17-cr" data-ids="F3-04" title="3단계에서 '코시-리만 방정식·해석성 판별' 1문제만 보기">3단계 <span>1</span></a></span><span class="pt"><span class="pt-n">조화함수·조화켤레함수</span><a href="bank.html?level=3&amp;type=17-harmonic" data-ids="F3-05 F3-06" title="3단계에서 '조화함수·조화켤레함수' 2문제만 보기">3단계 <span>2</span></a></span></div><div class="similar pb-mock"><span class="lbl">모의고사</span><a class="mk" href="mock.html?set=1#q5" title="모의고사 A세트 5번">모의 A5</a><a class="mk" href="mock.html?set=2#q5" title="모의고사 B세트 5번">모의 B5</a><a class="mk" href="mock.html?set=3#q4" title="모의고사 C세트 4번">모의 C4</a><a class="mk" href="mock.html?set=3#q6" title="모의고사 C세트 6번">모의 C6</a><a class="mk" href="mock.html?set=4#q5" title="모의고사 D세트 5번">모의 D5</a><a class="mk" href="mock.html?set=5#q5" title="모의고사 E세트 5번">모의 E5</a></div></footer><p class="pb-donemsg">이 카드의 항목은 모두 내 강령에 있어요.</p><div class="pb-memo"><label for="m-f-17-analytic">내 메모 <small>내 강령에만 있는 것, 헷갈렸던 것</small></label><textarea id="m-f-17-analytic" data-memo="f-17-analytic" rows="2" placeholder="예: 경계가 원이면 매개화보다 라그랑주가 빨랐음"></textarea><p class="pb-memo-print" aria-hidden="true"></p></div></article></section><section class="sec pb-unit" id="fu18" aria-labelledby="h-fu18"><div class="sec-h"><p class="k">18.1 – 18.4</p><h2 id="h-fu18">복소 적분</h2><p>경로가 열렸는지 닫혔는지, 닫힌 경로 안에 특이점이 있는지로 방법이 정해지는 단원이에요.</p></div><nav class="pb-mini" aria-label="복소 적분 유형"><a href="#f-18-contour">복소 선적분</a></nav><article class="pb-card" id="f-18-contour" data-card><header class="pb-h"><h3>복소 선적분 판별법</h3><span class="pb-cnt" aria-live="polite"></span><span class="sec-tag">18.1 – 18.4</span></header><p class="pb-when"><span class="lbl">이런 문제</span><span>$\int_C f(z)\,dz$ — 열린 경로의 적분, 닫힌 경로 안에 특이점이 있거나 없는 적분</span></p><div class="pb-cols"><div class="pb-col"><h4>행동강령</h4><div class="pb-g"><ol><li data-item="f-18-contour.s1"><span class="tx"><b>열린 경로:</b> 단순연결영역에서 해석적이면 역도함수 $F(z_1)-F(z_0)$ 로 바로 계산해요.</span></li><li data-item="f-18-contour.s2"><span class="tx"><b>닫힌 경로 + 내부 무특이점:</b> 코시-구르사 정리에 의해 바로 <b>$0$</b> 이에요.</span></li><li data-item="f-18-contour.s3"><span class="tx"><b>닫힌 경로 + 내부 특이점:</b> $\frac{f(z)}{(z-z_0)^{n+1}}$ 꼴로 정리해 $\frac{2\pi i}{n!}f^{(n)}(z_0)$ 를 적용하고, 경로 밖 특이점은 $f(z)$ 에 포함시켜요.</span></li></ol></div></div><div class="pb-col pb-chk"><h4>세부 체크</h4><ul class="pb-ul"><li data-item="f-18-contour.c1"><span class="tx">분모 $(z-z_0)^3$ 이면 $n=2$ 이므로 $2!$ 로 나누고 <b>2차 도함수</b> $f''(z_0)$ 를 구해야 해요.</span></li></ul></div></div><footer class="pb-foot"><div class="practice pb-practice"><span class="lbl">연습 6문제</span><span class="pt"><span class="pt-n">경로 무관성·역도함수 적분</span><a href="bank.html?level=3&amp;type=18-path" data-ids="F3-09" title="3단계에서 '경로 무관성·역도함수 적분' 1문제만 보기">3단계 <span>1</span></a></span><span class="pt"><span class="pt-n">코시 적분 공식 적용</span><a href="bank.html?level=1&amp;type=18-cif" data-ids="F1-03" title="1단계에서 '코시 적분 공식 적용' 1문제만 보기">1단계 <span>1</span></a><a href="bank.html?level=2&amp;type=18-cif" data-ids="F2-04 F2-05" title="2단계에서 '코시 적분 공식 적용' 2문제만 보기">2단계 <span>2</span></a><a href="bank.html?level=3&amp;type=18-cif" data-ids="F3-10" title="3단계에서 '코시 적분 공식 적용' 1문제만 보기">3단계 <span>1</span></a><a href="bank.html?level=4&amp;type=18-cif" data-ids="F4-04" title="4단계에서 '코시 적분 공식 적용' 1문제만 보기">4단계 <span>1</span></a></span></div><div class="similar pb-mock"><span class="lbl">모의고사</span><a class="mk" href="mock.html?set=1#q7" title="모의고사 A세트 7번">모의 A7</a><a class="mk" href="mock.html?set=2#q7" title="모의고사 B세트 7번">모의 B7</a><a class="mk" href="mock.html?set=3#q6" title="모의고사 C세트 6번">모의 C6</a><a class="mk" href="mock.html?set=3#q7" title="모의고사 C세트 7번">모의 C7</a><a class="mk" href="mock.html?set=4#q7" title="모의고사 D세트 7번">모의 D7</a><a class="mk" href="mock.html?set=5#q6" title="모의고사 E세트 6번">모의 E6</a></div></footer><p class="pb-donemsg">이 카드의 항목은 모두 내 강령에 있어요.</p><div class="pb-memo"><label for="m-f-18-contour">내 메모 <small>내 강령에만 있는 것, 헷갈렸던 것</small></label><textarea id="m-f-18-contour" data-memo="f-18-contour" rows="2" placeholder="예: 경계가 원이면 매개화보다 라그랑주가 빨랐음"></textarea><p class="pb-memo-print" aria-hidden="true"></p></div></article></section><section class="sec pb-unit" id="fu19" aria-labelledby="h-fu19"><div class="sec-h"><p class="k">19.1 – 19.6</p><h2 id="h-fu19">급수와 유수</h2><p>환형 영역의 로랑 급수로 특이점을 가르고, 유수 정리로 닫힌 경로 적분과 실수 이상적분을 구하는 단원이에요.</p></div><nav class="pb-mini" aria-label="급수와 유수 유형"><a href="#f-19-laurent">로랑 급수</a><a href="#f-19-residue">유수·이상적분</a></nav><article class="pb-card" id="f-19-laurent" data-card><header class="pb-h"><h3>로랑 급수 · 특이점 분류</h3><span class="pb-cnt" aria-live="polite"></span><span class="sec-tag">19.2 – 19.4</span></header><p class="pb-when"><span class="lbl">이런 문제</span><span>주어진 환형 영역에서 로랑 급수 전개, 특이점의 종류와 극점의 차수</span></p><div class="pb-cols"><div class="pb-col"><h4>행동강령</h4><div class="pb-g"><ol><li data-item="f-19-laurent.s1"><span class="tx">유리함수를 부분분수로 쪼갠 뒤 주어진 반경 조건($|z|&lt;R$ 또는 $|z|&gt;R$)에 맞게 공비 $|r|&lt;1$ 로 급수를 만들어요.</span></li><li data-item="f-19-laurent.s2"><span class="tx">특이점을 분류하기 전 <b>분자·분모의 공통 인수(영점 차수)를 반드시 약분·상쇄</b>해요.</span></li><li data-item="f-19-laurent.s3"><span class="tx">음의 거듭제곱항(주부)이 없으면 제거가능, 유한 차수면 극점, 무한이면 본질적 특이점이에요.</span></li></ol></div></div><div class="pb-col pb-chk"><h4>세부 체크</h4><ul class="pb-ul"><li data-item="f-19-laurent.c1"><span class="tx">$|z|&gt;1$ 영역에서 $\frac{1}{1-z}$ 를 $\sum z^n$ 으로 전개하면 수렴하지 않아요. 반드시 $-\frac{1/z}{1-1/z}$ 형태로 바꾸세요.</span></li></ul></div></div><footer class="pb-foot"><div class="practice pb-practice"><span class="lbl">연습 2문제</span><span class="pt"><a href="bank.html?level=2&amp;type=19-laurent" data-ids="F2-06" title="2단계에서 '환형 영역별 로랑 급수 전개' 1문제만 보기">2단계 <span>1</span></a><a href="bank.html?level=3&amp;type=19-laurent" data-ids="F3-11" title="3단계에서 '환형 영역별 로랑 급수 전개' 1문제만 보기">3단계 <span>1</span></a></span></div><div class="similar pb-mock"><span class="lbl">모의고사</span><a class="mk" href="mock.html?set=1#q8" title="모의고사 A세트 8번">모의 A8</a><a class="mk" href="mock.html?set=2#q9" title="모의고사 B세트 9번">모의 B9</a><a class="mk" href="mock.html?set=3#q8" title="모의고사 C세트 8번">모의 C8</a><a class="mk" href="mock.html?set=4#q8" title="모의고사 D세트 8번">모의 D8</a><a class="mk" href="mock.html?set=5#q8" title="모의고사 E세트 8번">모의 E8</a></div></footer><p class="pb-donemsg">이 카드의 항목은 모두 내 강령에 있어요.</p><div class="pb-memo"><label for="m-f-19-laurent">내 메모 <small>내 강령에만 있는 것, 헷갈렸던 것</small></label><textarea id="m-f-19-laurent" data-memo="f-19-laurent" rows="2" placeholder="예: 경계가 원이면 매개화보다 라그랑주가 빨랐음"></textarea><p class="pb-memo-print" aria-hidden="true"></p></div></article><article class="pb-card" id="f-19-residue" data-card><header class="pb-h"><h3>유수 정리 · 실수 이상적분</h3><span class="pb-cnt" aria-live="polite"></span><span class="sec-tag">19.5 – 19.6</span></header><p class="pb-when"><span class="lbl">이런 문제</span><span>$\oint_C f(z)\,dz$ 를 유수로, $\int_{-\infty}^{\infty}$ 나 $\int_0^{2\pi}$ 실수 적분을 복소적분으로 구하는 문제</span></p><div class="pb-cols"><div class="pb-col"><h4>행동강령</h4><div class="pb-g"><ol><li data-item="f-19-residue.s1"><span class="tx">닫힌 경로 $C$ 내부에 있는 특이점 $z_k$ 들만 골라 $\oint_C f(z)\,dz = 2\pi i \sum \text{Res}(f, z_k)$ 를 계산해요.</span></li><li data-item="f-19-residue.s2"><span class="tx">실수 이상적분 $\int_{-\infty}^{\infty} f(x)\,dx$ 에서는 반원 경로 $C_R$ 의 상반평면($\text{Im}\,z &gt; 0$) 극점 유수만 합산해요.</span></li><li data-item="f-19-residue.s3"><span class="tx">삼각함수 포함 적분($\cos, \sin$)은 $e^{iz}$ 를 피적분함수에 곱한 뒤 $\text{Re}$ 또는 $\text{Im}$ 을 취해요.</span></li></ol></div></div><div class="pb-col pb-chk"><h4>세부 체크</h4><ul class="pb-ul"><li data-item="f-19-residue.c1"><span class="tx">경로 $C$ 바깥에 있는 특이점의 유수를 더하지 않도록 경계 조건($|z_k| &lt; R$ 또는 $\text{Im}\,z_k &gt; 0$)을 꼭 확인하세요.</span></li></ul></div></div><footer class="pb-foot"><div class="practice pb-practice"><span class="lbl">연습 7문제</span><span class="pt"><span class="pt-n">유수 계산·본질적 특이점 적분</span><a href="bank.html?level=3&amp;type=19-res" data-ids="F3-12 F3-13" title="3단계에서 '유수 계산·본질적 특이점 적분' 2문제만 보기">3단계 <span>2</span></a><a href="bank.html?level=4&amp;type=19-res" data-ids="F4-05" title="4단계에서 '유수 계산·본질적 특이점 적분' 1문제만 보기">4단계 <span>1</span></a></span><span class="pt"><span class="pt-n">실수 이상적분·우회 경로(P.V.)</span><a href="bank.html?level=3&amp;type=19-indent" data-ids="F3-14" title="3단계에서 '실수 이상적분·우회 경로(P.V.)' 1문제만 보기">3단계 <span>1</span></a><a href="bank.html?level=4&amp;type=19-indent" data-ids="F4-06 F4-07 F4-08" title="4단계에서 '실수 이상적분·우회 경로(P.V.)' 3문제만 보기">4단계 <span>3</span></a></span></div><div class="similar pb-mock"><span class="lbl">모의고사</span><a class="mk" href="mock.html?set=1#q8" title="모의고사 A세트 8번">모의 A8</a><a class="mk" href="mock.html?set=1#q9" title="모의고사 A세트 9번">모의 A9</a><a class="mk" href="mock.html?set=1#q10" title="모의고사 A세트 10번">모의 A10</a><a class="mk" href="mock.html?set=2#q8" title="모의고사 B세트 8번">모의 B8</a><a class="mk" href="mock.html?set=2#q10" title="모의고사 B세트 10번">모의 B10</a><a class="mk" href="mock.html?set=3#q9" title="모의고사 C세트 9번">모의 C9</a><a class="mk" href="mock.html?set=3#q10" title="모의고사 C세트 10번">모의 C10</a><a class="mk" href="mock.html?set=4#q9" title="모의고사 D세트 9번">모의 D9</a><a class="mk" href="mock.html?set=4#q10" title="모의고사 D세트 10번">모의 D10</a><a class="mk" href="mock.html?set=5#q7" title="모의고사 E세트 7번">모의 E7</a><a class="mk" href="mock.html?set=5#q9" title="모의고사 E세트 9번">모의 E9</a><a class="mk" href="mock.html?set=5#q10" title="모의고사 E세트 10번">모의 E10</a></div></footer><p class="pb-donemsg">이 카드의 항목은 모두 내 강령에 있어요.</p><div class="pb-memo"><label for="m-f-19-residue">내 메모 <small>내 강령에만 있는 것, 헷갈렸던 것</small></label><textarea id="m-f-19-residue" data-memo="f-19-residue" rows="2" placeholder="예: 경계가 원이면 매개화보다 라그랑주가 빨랐음"></textarea><p class="pb-memo-print" aria-hidden="true"></p></div></article></section>
+    <nav class="next" aria-label="다음으로">
+      <a href="concepts.html" class="ghost">← 개념 정리</a>
+      <a href="mock.html">모의고사로 확인하기 →</a>
+    </nav>
+  </main>
+
+  <div class="pb-float" hidden>
+    <span class="pb-total"><b data-total-have>0</b> / 33</span>
+    <button class="chip" type="button" data-act="missing" aria-pressed="false">빠진 것만</button>
+    <button class="chip" type="button" data-act="off">비교 끄기</button>
+  </div>
+
+  <div class="bk-folio">
+  <footer class="foot">교재(Zill)와 이 사이트의 기말 문제 은행 31문제 · 모의고사 50문항을 보고 정리한 개인 학습용 자료예요.<br>
+    <a href="../index.html#final">대시보드</a> · <a href="concepts.html">개념 정리</a> · <a href="bank.html?level=1">문제 은행</a> · <a href="mock.html">모의고사</a></footer>
+    <nav class="bk-folio-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><span class="bk-folio-no">04</span><a href="/">서가로 돌아가기 →</a></nav>
+  </div>
+  </div>
+  <noscript><p>체크·메모 기능과 수식 표시는 JavaScript가 필요해요.</p></noscript>
 </body>
 </html>

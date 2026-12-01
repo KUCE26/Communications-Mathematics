@@ -53,9 +53,17 @@
     host.insertBefore(b, host.firstChild);
   });
 
+  /* 중간고사(playbook.html)와 기말(final/playbook.html, data-pb-scope="f")이 같은 저장값을 나눠 써요.
+     기말 카드·항목 id 는 f 로 시작해요. 지우기·메모 확인은 이 페이지 쪽 id 만 */
+  var SCOPE = body.getAttribute('data-pb-scope') || '';
+  function mine(k) { return SCOPE ? k.indexOf(SCOPE) === 0 : k.charAt(0) !== 'f'; }
+  function clearMine(o) {
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k) && mine(k)) delete o[k];
+  }
+
   function hasMemo() {
     for (var k in state.memo) {
-      if (Object.prototype.hasOwnProperty.call(state.memo, k) && state.memo[k]) return true;
+      if (Object.prototype.hasOwnProperty.call(state.memo, k) && state.memo[k] && mine(k)) return true;
     }
     return false;
   }
@@ -173,8 +181,8 @@
       clearTimeout(armTimer);
       resetBtn.classList.remove('armed');
       resetBtn.textContent = label;
-      state.have = {};
-      state.memo = {};
+      clearMine(state.have);
+      clearMine(state.memo);
       state.missing = false;
       memos.forEach(function (ta) { ta.value = ''; syncMemoBox(ta); });
       write();
