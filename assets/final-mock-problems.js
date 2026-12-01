@@ -103,22 +103,40 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 정의된 함수 <span class=\"nw\">$f(x) = |x|$의</span> 푸리에 급수를 구하고, 이를 이용하여 무한급수 $\\displaystyle\\sum_{k=0}^{\\infty} \\frac{1}{(2k+1)^2}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 정의된 함수 <span class=\"nw\">$f(x) = |x|$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f(x)$의</span> 푸리에 급수를 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "(a)를 이용하여 무한급수 $\\displaystyle\\sum_{k=0}^{\\infty} \\frac{1}{(2k+1)^2}$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$f(x) = \\frac{\\pi}{2} - \\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{\\cos((2k+1)x)}{(2k+1)^2}\\text{,}$ $\\quad$ 급수 합 $= \\frac{\\pi^2}{8}$"
+       "a",
+       "$f(x) = \\frac{\\pi}{2} - \\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{\\cos((2k+1)x)}{(2k+1)^2}$"
+      ],
+      [
+       "b",
+       "급수 합 $= \\frac{\\pi^2}{8}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "<span class=\"nw\">$f(x)=|x|$는</span> 우함수이므로 <span class=\"nw\">$b_n = 0$입니다.</span>",
         "① $a_0 = \\frac{2}{\\pi}\\int_0^\\pi x\\,dx = \\pi \\implies \\frac{a_0}{2} = \\frac{\\pi}{2}\\text{.}$",
         "② $a_n = \\frac{2}{\\pi}\\int_0^\\pi x\\cos(nx)\\,dx = \\frac{2}{\\pi}\\left[\\frac{x\\sin nx}{n} + \\frac{\\cos nx}{n^2}\\right]_0^\\pi = \\frac{2((-1)^n - 1)}{\\pi n^2}\\text{.}$",
-        "짝수항은 <span class=\"nw\">$0$이고</span> <span class=\"nw\">$n=2k+1$일</span> 때 $a_{2k+1} = -\\frac{4}{\\pi(2k+1)^2}$입니다.",
+        "짝수항은 <span class=\"nw\">$0$이고</span> <span class=\"nw\">$n=2k+1$일</span> 때 $a_{2k+1} = -\\frac{4}{\\pi(2k+1)^2}$입니다."
+       ]
+      ],
+      [
+       "b",
+       [
         "③ 연속점 <span class=\"nw\">$x=0$을</span> 대입하면 $0 = \\frac{\\pi}{2} - \\frac{4}{\\pi}\\sum_{k=0}^{\\infty}\\frac{1}{(2k+1)^2} \\implies \\sum_{k=0}^{\\infty}\\frac{1}{(2k+1)^2} = \\frac{\\pi^2}{8}\\text{.}$"
        ]
       ]
@@ -143,20 +161,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "함수 $f(x) = \\begin{cases} 1, &amp; |x| \\lt  1 \\\\ 0, &amp; |x| > 1 \\end{cases}$를 푸리에 적분으로 나타내고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{\\sin\\alpha \\cos(\\alpha/2)}{\\alpha}\\,d\\alpha$의 값을 구하시오.",
-     "parts": [],
+     "stem": "함수 $f(x) = \\begin{cases} 1, &amp; |x| \\lt  1 \\\\ 0, &amp; |x| > 1 \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f(x)$를</span> 푸리에 적분으로 나타내시오. [6점]"
+      ],
+      [
+       "b",
+       "(a)를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{\\sin\\alpha \\cos(\\alpha/2)}{\\alpha}\\,d\\alpha$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$f(x) \\sim \\frac{2}{\\pi}\\int_0^\\infty \\frac{\\sin\\alpha\\cos(\\alpha x)}{\\alpha}\\,d\\alpha\\text{,}$ $\\quad$ 적분값 $= \\frac{\\pi}{2}$"
+       "a",
+       "$f(x) \\sim \\frac{2}{\\pi}\\int_0^\\infty \\frac{\\sin\\alpha\\cos(\\alpha x)}{\\alpha}\\,d\\alpha$"
+      ],
+      [
+       "b",
+       "적분값 $= \\frac{\\pi}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "<span class=\"nw\">$f(x)$는</span> 우함수이므로 <span class=\"nw\">$B(\\alpha)=0$이고,</span> $A(\\alpha) = 2\\int_0^1 \\cos(\\alpha t)\\,dt = \\frac{2\\sin\\alpha}{\\alpha}$입니다.",
-        "따라서 $f(x) \\sim \\frac{2}{\\pi}\\int_0^\\infty \\frac{\\sin\\alpha\\cos(\\alpha x)}{\\alpha}\\,d\\alpha\\text{.}$",
+        "따라서 $f(x) \\sim \\frac{2}{\\pi}\\int_0^\\infty \\frac{\\sin\\alpha\\cos(\\alpha x)}{\\alpha}\\,d\\alpha\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x = \\frac{1}{2}$에서</span> <span class=\"nw\">$f$는</span> 연속이고 함숫값이 <span class=\"nw\">$1$이므로</span> $1 = \\frac{2}{\\pi}\\int_0^\\infty \\frac{\\sin\\alpha\\cos(\\alpha/2)}{\\alpha}\\,d\\alpha \\implies \\frac{\\pi}{2}\\text{.}$"
        ]
       ]
@@ -181,19 +217,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "<span class=\"nw\">$x > 0$에서</span> 정의된 함수 <span class=\"nw\">$f(x) = e^{-2x}$의</span> 푸리에 사인 변환 $\\mathcal{F}_s\\{f(x)\\}$를 구하고, 역변환 공식을 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{\\alpha\\sin(\\alpha x)}{\\alpha^2 + 4}\\,d\\alpha$ (<span class=\"nw\">$x > 0$)를</span> 계산하시오.",
-     "parts": [],
+     "stem": "<span class=\"nw\">$x > 0$에서</span> 정의된 함수 <span class=\"nw\">$f(x) = e^{-2x}$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "푸리에 사인 변환 $\\mathcal{F}_s\\{f(x)\\}$를 구하시오. [5점]"
+      ],
+      [
+       "b",
+       "역변환 공식을 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{\\alpha\\sin(\\alpha x)}{\\alpha^2 + 4}\\,d\\alpha$ (<span class=\"nw\">$x > 0$)를</span> 계산하시오. [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$\\mathcal{F}_s\\{e^{-2x}\\} = \\frac{\\alpha}{\\alpha^2 + 4}\\text{,}$ $\\quad$ 적분값 $= \\frac{\\pi}{2}e^{-2x}$"
+       "a",
+       "$\\mathcal{F}_s\\{e^{-2x}\\} = \\frac{\\alpha}{\\alpha^2 + 4}$"
+      ],
+      [
+       "b",
+       "적분값 $= \\frac{\\pi}{2}e^{-2x}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "부분적분 공식에 의해 $\\mathcal{F}_s\\{e^{-2x}\\} = \\int_0^\\infty e^{-2x}\\sin(\\alpha x)\\,dx = \\frac{\\alpha}{\\alpha^2 + 4}$입니다.",
+        "부분적분 공식에 의해 $\\mathcal{F}_s\\{e^{-2x}\\} = \\int_0^\\infty e^{-2x}\\sin(\\alpha x)\\,dx = \\frac{\\alpha}{\\alpha^2 + 4}$입니다."
+       ]
+      ],
+      [
+       "b",
+       [
         "사인 역변환 공식 $f(x) = \\frac{2}{\\pi}\\int_0^\\infty \\mathcal{F}_s\\{f\\}\\sin(\\alpha x)\\,d\\alpha$에 대입하면:",
         "$e^{-2x} = \\frac{2}{\\pi}\\int_0^\\infty \\frac{\\alpha}{\\alpha^2 + 4}\\sin(\\alpha x)\\,d\\alpha \\implies \\int_0^\\infty \\frac{\\alpha\\sin(\\alpha x)}{\\alpha^2 + 4}\\,d\\alpha = \\frac{\\pi}{2}e^{-2x}\\text{.}$"
        ]
@@ -268,19 +322,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "실함수 $u(x,y) = x^3 - 3xy^2 + 2y$가 조화함수(harmonic function)임을 보이고, <span class=\"nw\">$v(0,0) = 1$을</span> 만족하는 조화켤레함수 <span class=\"nw\">$v(x,y)$를</span> 구하시오.",
-     "parts": [],
+     "stem": "실함수 $u(x,y) = x^3 - 3xy^2 + 2y$에 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$u$가</span> 조화함수(harmonic function)임을 보이시오. [3점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$v(0,0) = 1$을</span> 만족하는 조화켤레함수 <span class=\"nw\">$v(x,y)$를</span> 구하시오. [7점]"
+      ]
+     ],
      "answer": [
       [
-       "",
+       "a",
+       "$u_{xx} + u_{yy} = 6x - 6x = 0$이므로 조화함수"
+      ],
+      [
+       "b",
        "$v(x,y) = 3x^2y - y^3 - 2x + 1$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "① <span class=\"nw\">$u_{xx} = 6x$,</span> $u_{yy} = -6x \\implies u_{xx} + u_{yy} = 0$이므로 조화함수입니다.",
+        "① <span class=\"nw\">$u_{xx} = 6x$,</span> $u_{yy} = -6x \\implies u_{xx} + u_{yy} = 0$이므로 조화함수입니다."
+       ]
+      ],
+      [
+       "b",
+       [
         "② 코시-리만 방정식 $v_y = u_x = 3x^2 - 3y^2$을 <span class=\"nw\">$y$로</span> 적분하면 $v(x,y) = 3x^2y - y^3 + h(x)\\text{.}$",
         "③ $v_x = 6xy + h'(x) = -u_y = 6xy - 2 \\implies h'(x) = -2 \\implies h(x) = -2x + C\\text{.}$",
         "④ <span class=\"nw\">$v(0,0) = C = 1$이므로</span> $v(x,y) = 3x^2y - y^3 - 2x + 1\\text{.}$"
@@ -307,20 +379,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "(a) 복소 방정식 $e^{2z} = -1 + \\sqrt{3}i$의 모든 해 <span class=\"nw\">$z$를</span> 구하시오.<br>(b) 주분지 로그 <span class=\"nw\">$\\text{Ln}(-e^2)$의</span> 값을 구하시오.",
-     "parts": [],
+     "stem": "다음 물음에 답하시오.",
+     "parts": [
+      [
+       "a",
+       "복소 방정식 $e^{2z} = -1 + \\sqrt{3}i$의 모든 해 <span class=\"nw\">$z$를</span> 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "주분지 로그 <span class=\"nw\">$\\text{Ln}(-e^2)$의</span> 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "(a) $z = \\frac{1}{2}\\ln 2 + i\\left(\\frac{\\pi}{3} + n\\pi\\right)$ (<span class=\"nw\">$n \\in \\mathbb{Z}$),</span> $\\quad$ (b) $2 + \\pi i$"
+       "a",
+       "$z = \\frac{1}{2}\\ln 2 + i\\left(\\frac{\\pi}{3} + n\\pi\\right)$ (<span class=\"nw\">$n \\in \\mathbb{Z}$)</span>"
+      ],
+      [
+       "b",
+       "$2 + \\pi i$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "(a) <span class=\"nw\">$|-1+\\sqrt{3}i| = 2$,</span> $\\text{Arg}(-1+\\sqrt{3}i) = \\frac{2\\pi}{3}$이므로 $2z = \\ln(-1+\\sqrt{3}i) = \\ln 2 + i\\left(\\frac{2\\pi}{3} + 2n\\pi\\right)\\text{.}$ 양변을 <span class=\"nw\">$2$로</span> 나누면 $z = \\frac{1}{2}\\ln 2 + i\\left(\\frac{\\pi}{3} + n\\pi\\right)\\text{.}$",
-        "(b) <span class=\"nw\">$|-e^2| = e^2$,</span> $\\text{Arg}(-e^2) = \\pi$이므로 $\\text{Ln}(-e^2) = \\ln(e^2) + i\\pi = 2 + \\pi i\\text{.}$"
+        "<span class=\"nw\">$|-1+\\sqrt{3}i| = 2$,</span> $\\text{Arg}(-1+\\sqrt{3}i) = \\frac{2\\pi}{3}$이므로 $2z = \\ln(-1+\\sqrt{3}i) = \\ln 2 + i\\left(\\frac{2\\pi}{3} + 2n\\pi\\right)\\text{.}$ 양변을 <span class=\"nw\">$2$로</span> 나누면 $z = \\frac{1}{2}\\ln 2 + i\\left(\\frac{\\pi}{3} + n\\pi\\right)\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
+        "<span class=\"nw\">$|-e^2| = e^2$,</span> $\\text{Arg}(-e^2) = \\pi$이므로 $\\text{Ln}(-e^2) = \\ln(e^2) + i\\pi = 2 + \\pi i\\text{.}$"
        ]
       ]
      ]
@@ -353,20 +443,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "다음 두 복소 선적분을 계산하시오. (단, 닫힌 경로는 양의 방향이다.)<br>$$\\text{(a) } \\int_{i}^{1+i} z e^{z^2}\\,dz, \\qquad \\text{(b) } \\oint_{|z|=2} \\frac{\\cos(\\pi z)}{z^2 - 1}\\,dz$$",
-     "parts": [],
+     "stem": "다음 두 복소 선적분을 계산하시오. (단, 닫힌 경로는 양의 방향이다.)",
+     "parts": [
+      [
+       "a",
+       "$\\displaystyle\\int_{i}^{1+i} z e^{z^2}\\,dz$ [4점]"
+      ],
+      [
+       "b",
+       "$\\displaystyle\\oint_{|z|=2} \\frac{\\cos(\\pi z)}{z^2 - 1}\\,dz$ [6점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "(a) $\\frac{1}{2}(e^{2i} - e^{-1})\\text{,}$ $\\quad$ (b) $0$"
+       "a",
+       "$\\frac{1}{2}(e^{2i} - e^{-1})$"
+      ],
+      [
+       "b",
+       "$0$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "(a) <span class=\"nw\">$z e^{z^2}$는</span> 전해석함수이므로 역도함수 $F(z) = \\frac{1}{2}e^{z^2}$을 대입하면 $\\frac{1}{2}\\big(e^{(1+i)^2} - e^{i^2}\\big) = \\frac{1}{2}(e^{2i} - e^{-1})\\text{.}$",
-        "(b) 특이점 $z = 1, -1$ 모두 원 $|z|=2$ 내부에 있습니다. 유수정리(또는 부분분수 CIF)에 의해:",
+        "<span class=\"nw\">$z e^{z^2}$는</span> 전해석함수이므로 역도함수 $F(z) = \\frac{1}{2}e^{z^2}$을 대입하면 $\\frac{1}{2}\\big(e^{(1+i)^2} - e^{i^2}\\big) = \\frac{1}{2}(e^{2i} - e^{-1})\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
+        "특이점 $z = 1, -1$ 모두 원 $|z|=2$ 내부에 있습니다. 유수정리(또는 부분분수 CIF)에 의해:",
         "$\\text{Res}(f, 1) = \\frac{\\cos\\pi}{2} = -\\frac{1}{2}\\text{,}$ $\\text{Res}(f, -1) = \\frac{\\cos(-\\pi)}{-2} = \\frac{1}{2}\\text{.}$",
         "합이 <span class=\"nw\">$0$이므로</span> 적분값은 $2\\pi i(-\\frac{1}{2} + \\frac{1}{2}) = 0\\text{.}$"
        ]
@@ -541,21 +649,39 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 <span class=\"nw\">$0 \\lt  x \\lt  \\pi$에서</span> <span class=\"nw\">$f(x) = \\sin x$를</span> 푸리에 코사인 급수(FCS)로 전개하고, 이를 이용해 $\\displaystyle\\sum_{k=1}^{\\infty} \\frac{1}{4k^2 - 1}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "구간 <span class=\"nw\">$0 \\lt  x \\lt  \\pi$에서</span> <span class=\"nw\">$f(x) = \\sin x$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$를</span> 푸리에 코사인 급수(FCS)로 전개하시오. [6점]"
+      ],
+      [
+       "b",
+       "(a)를 이용해 $\\displaystyle\\sum_{k=1}^{\\infty} \\frac{1}{4k^2 - 1}$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$\\sin x = \\frac{2}{\\pi} - \\frac{4}{\\pi}\\sum_{k=1}^{\\infty} \\frac{\\cos(2kx)}{4k^2 - 1}\\text{,}$ $\\quad$ 급수 합 $= \\frac{1}{2}$"
+       "a",
+       "$\\sin x = \\frac{2}{\\pi} - \\frac{4}{\\pi}\\sum_{k=1}^{\\infty} \\frac{\\cos(2kx)}{4k^2 - 1}$"
+      ],
+      [
+       "b",
+       "급수 합 $= \\frac{1}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$a_0 = \\frac{2}{\\pi}\\int_0^\\pi \\sin x\\,dx = \\frac{4}{\\pi} \\implies \\frac{a_0}{2} = \\frac{2}{\\pi}\\text{.}$",
         "$a_n = \\frac{2}{\\pi}\\int_0^\\pi \\sin x\\cos(nx)\\,dx = \\frac{1}{\\pi}\\int_0^\\pi [\\sin((n+1)x) - \\sin((n-1)x)]\\,dx\\text{.}$",
-        "<span class=\"nw\">$n=1$이면</span> <span class=\"nw\">$0$,</span> <span class=\"nw\">$n \\ge 2$일</span> 때 <span class=\"nw\">$n=2k$(짝수)이면</span> $a_{2k} = \\frac{1}{\\pi}\\left(\\frac{2}{2k+1} - \\frac{2}{2k-1}\\right) = -\\frac{4}{\\pi(4k^2-1)}\\text{.}$",
+        "<span class=\"nw\">$n=1$이면</span> <span class=\"nw\">$0$,</span> <span class=\"nw\">$n \\ge 2$일</span> 때 <span class=\"nw\">$n=2k$(짝수)이면</span> $a_{2k} = \\frac{1}{\\pi}\\left(\\frac{2}{2k+1} - \\frac{2}{2k-1}\\right) = -\\frac{4}{\\pi(4k^2-1)}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x=0$을</span> 대입하면 $0 = \\frac{2}{\\pi} - \\frac{4}{\\pi}\\sum_{k=1}^\\infty \\frac{1}{4k^2-1} \\implies \\sum_{k=1}^\\infty \\frac{1}{4k^2-1} = \\frac{1}{2}\\text{.}$"
        ]
       ]
@@ -718,20 +844,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "복소함수 $f(z) = z\\,\\text{Re}(z)$가 미분가능한 점의 집합과 해석적인 점의 집합을 각각 구하고 그 이유를 서술하시오.",
-     "parts": [],
+     "stem": "복소함수 $f(z) = z\\,\\text{Re}(z)$에 대하여 다음을 구하고 그 이유를 서술하시오.",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$가</span> 미분가능한 점의 집합 [6점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$f$가</span> 해석적인 점의 집합 [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "원점 <span class=\"nw\">$z = 0$에서만</span> 미분가능 (<span class=\"nw\">$f'(0) = 0$),</span> 어디에서도 해석적이지 않음(nowhere analytic)"
+       "a",
+       "원점 <span class=\"nw\">$z = 0$에서만</span> 미분가능 (<span class=\"nw\">$f'(0) = 0$)</span>"
+      ],
+      [
+       "b",
+       "어디에서도 해석적이지 않음(nowhere analytic)"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "<span class=\"nw\">$z = x + iy$로</span> 두면 $f(z) = (x+iy)x = x^2 + ixy\\text{,}$ 즉 <span class=\"nw\">$u = x^2$,</span> <span class=\"nw\">$v = xy$입니다.</span>",
-        "코시-리만 방정식: $u_x = 2x = v_y = x \\implies x = 0\\text{,}$ 그리고 $u_y = 0 = -v_x = -y \\implies y = 0\\text{.}$",
+        "코시-리만 방정식: $u_x = 2x = v_y = x \\implies x = 0\\text{,}$ 그리고 $u_y = 0 = -v_x = -y \\implies y = 0\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "편도함수들이 연속이므로 오직 한 점 <span class=\"nw\">$z = 0$에서만</span> 미분가능하며, <span class=\"nw\">$z=0$의</span> 어떤 열린 근방에서도 미분가능하지 않으므로 nowhere analytic입니다."
        ]
       ]
@@ -847,20 +991,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "함수 $f(z) = \\frac{\\sin z}{z^3 - \\pi z^2}$의 모든 고립 특이점을 찾고, 각각의 특이점 유형(제거가능 특이점, <span class=\"nw\">$m$차</span> 극점 등)과 유수(Residue)를 구하시오.",
-     "parts": [],
+     "stem": "함수 $f(z) = \\frac{\\sin z}{z^3 - \\pi z^2}$의 고립 특이점(분모가 <span class=\"nw\">$0$이</span> 되는 점)마다 특이점 유형(제거가능 특이점, <span class=\"nw\">$m$차</span> 극점 등)과 유수(Residue)를 구하시오.",
+     "parts": [
+      [
+       "a",
+       "$z = 0$ [5점]"
+      ],
+      [
+       "b",
+       "$z = \\pi$ [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "<span class=\"nw\">$z = 0$:</span> 1차 극점, $\\text{Res}(f,0) = -\\frac{1}{\\pi}$ / <span class=\"nw\">$z = \\pi$:</span> 제거가능 특이점, $\\text{Res}(f,\\pi) = 0$"
+       "a",
+       "1차 극점, $\\text{Res}(f,0) = -\\frac{1}{\\pi}$"
+      ],
+      [
+       "b",
+       "제거가능 특이점, $\\text{Res}(f,\\pi) = 0$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "분모 <span class=\"nw\">$z^2(z-\\pi) = 0$에서</span> 후보점은 <span class=\"nw\">$z = 0, \\pi$입니다.</span>",
-        "① <span class=\"nw\">$z = 0$:</span> 분자 <span class=\"nw\">$\\sin z$가</span> <span class=\"nw\">$1$차</span> 영점, 분모가 <span class=\"nw\">$2$차</span> 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\\text{Res}(f, 0) = \\lim_{z\\to 0}\\frac{\\sin z}{z(z-\\pi)} = -\\frac{1}{\\pi}\\text{.}$",
+        "① <span class=\"nw\">$z = 0$:</span> 분자 <span class=\"nw\">$\\sin z$가</span> <span class=\"nw\">$1$차</span> 영점, 분모가 <span class=\"nw\">$2$차</span> 영점이므로 상쇄되어 <b>1차 극점(simple pole)</b>입니다. $\\text{Res}(f, 0) = \\lim_{z\\to 0}\\frac{\\sin z}{z(z-\\pi)} = -\\frac{1}{\\pi}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "② <span class=\"nw\">$z = \\pi$:</span> $\\lim_{z\\to\\pi}\\frac{\\sin z}{z^2(z-\\pi)} = \\lim_{z\\to\\pi}\\frac{\\cos z}{3z^2 - 2\\pi z} = -\\frac{1}{\\pi^2}$(유한)이므로 <b>제거가능 특이점(removable singularity)</b>이며 유수는 <span class=\"nw\">$0$입니다.</span>"
        ]
       ]
@@ -987,20 +1149,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 <span class=\"nw\">$f(x) = e^x$의</span> 푸리에 급수를 구하고, 이를 이용하여 $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2 + 1}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 <span class=\"nw\">$f(x) = e^x$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$의</span> 푸리에 급수를 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "(a)를 이용하여 $\\displaystyle\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2 + 1}$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$e^x = \\frac{\\sinh\\pi}{\\pi} + \\frac{2\\sinh\\pi}{\\pi}\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2+1}(\\cos nx - n\\sin nx)\\text{,}$ $\\quad$ 합 $= \\frac{\\pi}{2\\sinh\\pi} - \\frac{1}{2}$"
+       "a",
+       "$e^x = \\frac{\\sinh\\pi}{\\pi} + \\frac{2\\sinh\\pi}{\\pi}\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2+1}(\\cos nx - n\\sin nx)$"
+      ],
+      [
+       "b",
+       "합 $= \\frac{\\pi}{2\\sinh\\pi} - \\frac{1}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$a_0 = \\frac{1}{\\pi}\\int_{-\\pi}^\\pi e^x\\,dx = \\frac{e^\\pi - e^{-\\pi}}{\\pi} = \\frac{2\\sinh\\pi}{\\pi}\\text{.}$",
-        "$a_n = \\frac{1}{\\pi}\\int_{-\\pi}^\\pi e^x\\cos(nx)\\,dx = \\frac{2(-1)^n\\sinh\\pi}{\\pi(n^2+1)}\\text{,}$ $b_n = -\\frac{2n(-1)^n\\sinh\\pi}{\\pi(n^2+1)}\\text{.}$",
+        "$a_n = \\frac{1}{\\pi}\\int_{-\\pi}^\\pi e^x\\cos(nx)\\,dx = \\frac{2(-1)^n\\sinh\\pi}{\\pi(n^2+1)}\\text{,}$ $b_n = -\\frac{2n(-1)^n\\sinh\\pi}{\\pi(n^2+1)}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x = 0$을</span> 대입하면 $1 = \\frac{\\sinh\\pi}{\\pi} + \\frac{2\\sinh\\pi}{\\pi}\\sum_{n=1}^\\infty \\frac{(-1)^n}{n^2+1} \\implies \\frac{\\pi}{2\\sinh\\pi} - \\frac{1}{2}\\text{.}$"
        ]
       ]
@@ -1034,19 +1214,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "양수 <span class=\"nw\">$a > 0$에</span> 대하여 $f(x) = e^{-a|x|}$ ($-\\infty \\lt  x \\lt  \\infty\\text{)}$의 푸리에 변환 $\\mathcal{F}\\{f(x)\\}$를 구하고, 역변환을 이용하여 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{\\cos(\\alpha x)}{a^2 + \\alpha^2}\\,d\\alpha$를 구하시오.",
-     "parts": [],
+     "stem": "양수 <span class=\"nw\">$a > 0$에</span> 대하여 $f(x) = e^{-a|x|}$ ($-\\infty \\lt  x \\lt  \\infty\\text{)}$일 때",
+     "parts": [
+      [
+       "a",
+       "푸리에 변환 $\\mathcal{F}\\{f(x)\\}$를 구하시오. [5점]"
+      ],
+      [
+       "b",
+       "역변환을 이용하여 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{\\cos(\\alpha x)}{a^2 + \\alpha^2}\\,d\\alpha$를 구하시오. [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$F(\\alpha) = \\frac{2a}{a^2 + \\alpha^2}\\text{,}$ $\\quad$ 적분값 $= \\frac{\\pi}{a}e^{-a|x|}$"
+       "a",
+       "$F(\\alpha) = \\frac{2a}{a^2 + \\alpha^2}$"
+      ],
+      [
+       "b",
+       "적분값 $= \\frac{\\pi}{a}e^{-a|x|}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "$F(\\alpha) = \\int_{-\\infty}^0 e^{(a+i\\alpha)x}\\,dx + \\int_0^\\infty e^{-(a-i\\alpha)x}\\,dx = \\frac{1}{a+i\\alpha} + \\frac{1}{a-i\\alpha} = \\frac{2a}{a^2+\\alpha^2}\\text{.}$",
+        "$F(\\alpha) = \\int_{-\\infty}^0 e^{(a+i\\alpha)x}\\,dx + \\int_0^\\infty e^{-(a-i\\alpha)x}\\,dx = \\frac{1}{a+i\\alpha} + \\frac{1}{a-i\\alpha} = \\frac{2a}{a^2+\\alpha^2}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "역변환 공식 $e^{-a|x|} = \\frac{1}{2\\pi}\\int_{-\\infty}^\\infty \\frac{2a}{a^2+\\alpha^2}e^{-i\\alpha x}\\,d\\alpha$에서 양변의 실수부를 취하면 $\\int_{-\\infty}^\\infty \\frac{\\cos(\\alpha x)}{a^2+\\alpha^2}\\,d\\alpha = \\frac{\\pi}{a}e^{-a|x|}\\text{.}$"
        ]
       ]
@@ -1071,20 +1269,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "Zill 교재의 푸리에 변환 정의 $F(\\alpha) = \\int_{-\\infty}^{\\infty} f(x)e^{i\\alpha x}\\,dx$를 따를 때 ($\\lim_{|x|\\to\\infty} f(x) = 0$ 가정), 다음을 <span class=\"nw\">$F(\\alpha)$와</span> <span class=\"nw\">$F'(\\alpha)$로</span> 나타내시오.<br>$$\\text{(a) } \\mathcal{F}\\{f'(x)\\}, \\qquad \\text{(b) } \\mathcal{F}\\{x f(x)\\}$$",
-     "parts": [],
+     "stem": "Zill 교재의 푸리에 변환 정의 $F(\\alpha) = \\int_{-\\infty}^{\\infty} f(x)e^{i\\alpha x}\\,dx$를 따를 때 ($\\lim_{|x|\\to\\infty} f(x) = 0$ 가정), 다음을 <span class=\"nw\">$F(\\alpha)$와</span> <span class=\"nw\">$F'(\\alpha)$로</span> 나타내시오.",
+     "parts": [
+      [
+       "a",
+       "$\\mathcal{F}\\{f'(x)\\}$ [5점]"
+      ],
+      [
+       "b",
+       "$\\mathcal{F}\\{x f(x)\\}$ [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "(a) <span class=\"nw\">$-i\\alpha F(\\alpha)$,</span> $\\quad$ (b) $-i F'(\\alpha)$"
+       "a",
+       "$-i\\alpha F(\\alpha)$"
+      ],
+      [
+       "b",
+       "$-i F'(\\alpha)$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "(a) 부분적분: $\\int_{-\\infty}^\\infty f'(x)e^{i\\alpha x}\\,dx = \\big[f(x)e^{i\\alpha x}\\big]_{-\\infty}^\\infty - i\\alpha\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = -i\\alpha F(\\alpha)\\text{.}$",
-        "(b) $F'(\\alpha) = \\frac{d}{d\\alpha}\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = i\\int_{-\\infty}^\\infty x f(x)e^{i\\alpha x}\\,dx = i\\mathcal{F}\\{x f(x)\\} \\implies \\mathcal{F}\\{x f(x)\\} = -i F'(\\alpha)\\text{.}$"
+        "부분적분: $\\int_{-\\infty}^\\infty f'(x)e^{i\\alpha x}\\,dx = \\big[f(x)e^{i\\alpha x}\\big]_{-\\infty}^\\infty - i\\alpha\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = -i\\alpha F(\\alpha)\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
+        "$F'(\\alpha) = \\frac{d}{d\\alpha}\\int_{-\\infty}^\\infty f(x)e^{i\\alpha x}\\,dx = i\\int_{-\\infty}^\\infty x f(x)e^{i\\alpha x}\\,dx = i\\mathcal{F}\\{x f(x)\\} \\implies \\mathcal{F}\\{x f(x)\\} = -i F'(\\alpha)\\text{.}$"
        ]
       ]
      ]
@@ -1101,6 +1317,10 @@ window.CM_MOCK = {
        "복소수 극형식·n제곱근"
       ],
       [
+       6,
+       "코시-리만 방정식·해석성 판별"
+      ],
+      [
        7,
        "조화함수·조화켤레함수 복원"
       ]
@@ -1112,26 +1332,64 @@ window.CM_MOCK = {
        4
       ],
       [
+       "17-cr",
+       "코시-리만 방정식·해석성 판별",
+       4
+      ],
+      [
        "17-harmonic",
        "조화함수·조화켤레함수",
        4
       ]
      ],
-     "stem": "우반평면 <span class=\"nw\">$x > 0$에서</span> 정의된 조화함수 $u(x,y) = \\ln(x^2 + y^2)$의 조화켤레함수 <span class=\"nw\">$v(x,y)$를</span> 구하고, <span class=\"nw\">$f(z) = u + iv$를</span> 주분지 로그 <span class=\"nw\">$\\text{Ln}\\,z$를</span> 써서 나타내시오.",
-     "parts": [],
+     "stem": "우반평면 <span class=\"nw\">$x > 0$에서</span> 정의된 조화함수 $u(x,y) = \\ln(x^2 + y^2)$에 대하여",
+     "parts": [
+      [
+       "a",
+       "조화켤레함수 <span class=\"nw\">$v(x,y)$를</span> 구하시오. [4점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$f(z) = u + iv$를</span> 주분지 로그 <span class=\"nw\">$\\text{Ln}\\,z$를</span> 써서 나타내시오. [3점]"
+      ],
+      [
+       "c",
+       "코시-리만 방정식으로 <span class=\"nw\">$f$가</span> 우반평면 <span class=\"nw\">$x > 0$에서</span> 해석적임을 확인하시오. [3점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$v(x,y) = 2\\tan^{-1}\\!\\left(\\frac{y}{x}\\right) + C\\text{,}$ $\\quad f(z) = 2\\,\\text{Ln}\\,z + iC$"
+       "a",
+       "$v(x,y) = 2\\tan^{-1}\\!\\left(\\frac{y}{x}\\right) + C$"
+      ],
+      [
+       "b",
+       "$f(z) = 2\\,\\text{Ln}\\,z + iC$"
+      ],
+      [
+       "c",
+       "$u_x = v_y = \\frac{2x}{x^2+y^2}\\text{,}$ $\\ u_y = -v_x = \\frac{2y}{x^2+y^2}$가 $x > 0$ 전체에서 성립하고 편도함수가 연속 → 해석적"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$v_y = u_x = \\frac{2x}{x^2+y^2}$을 <span class=\"nw\">$y$로</span> 적분하면 $v = 2\\tan^{-1}(y/x) + h(x)\\text{.}$",
-        "$v_x = \\frac{-2y}{x^2+y^2} + h'(x) = -u_y = \\frac{-2y}{x^2+y^2} \\implies h'(x) = 0 \\implies h(x) = C\\text{.}$",
+        "$v_x = \\frac{-2y}{x^2+y^2} + h'(x) = -u_y = \\frac{-2y}{x^2+y^2} \\implies h'(x) = 0 \\implies h(x) = C\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x>0$에서</span> $\\text{Ln}\\,z = \\frac{1}{2}\\ln(x^2+y^2) + i\\tan^{-1}(y/x)$이므로 $f(z) = 2\\,\\text{Ln}\\,z + iC\\text{.}$"
+       ]
+      ],
+      [
+       "c",
+       [
+        "(a)의 <span class=\"nw\">$v$로</span> $u_x = \\frac{2x}{x^2+y^2} = v_y\\text{,}$ $\\ u_y = \\frac{2y}{x^2+y^2} = -v_x$입니다.",
+        "네 편도함수가 열린 영역 <span class=\"nw\">$x > 0$에서</span> 연속이고 코시-리만 방정식이 그 영역 전체에서 성립하므로, <span class=\"nw\">$f$는</span> 우반평면에서 해석적입니다."
        ]
       ]
      ]
@@ -1181,20 +1439,11 @@ window.CM_MOCK = {
      "mins": 8,
      "topics": [
       [
-       6,
-       "코시-리만 방정식·해석성 판별"
-      ],
-      [
        10,
        "코시 적분 공식(고계 도함수 포함)"
       ]
      ],
      "types": [
-      [
-       "17-cr",
-       "코시-리만 방정식·해석성 판별",
-       4
-      ],
       [
        "18-cif",
        "코시 적분 공식 적용",
@@ -1239,20 +1488,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "반원 경로 $C: z(t) = 2e^{it}$ (<span class=\"nw\">$0 \\le t \\le \\pi$)에</span> 대하여 $\\displaystyle\\int_C \\bar{z}\\,dz$를 계산하고, 왜 복소 선적분의 기본정리(역도함수 대입)를 사용할 수 없는지 서술하시오.",
-     "parts": [],
+     "stem": "반원 경로 $C: z(t) = 2e^{it}$ (<span class=\"nw\">$0 \\le t \\le \\pi$)에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "$\\displaystyle\\int_C \\bar{z}\\,dz$를 계산하시오. [6점]"
+      ],
+      [
+       "b",
+       "왜 복소 선적분의 기본정리(역도함수 대입)를 사용할 수 없는지 서술하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$4\\pi i$ (이유: <span class=\"nw\">$\\bar{z}$는</span> 코시-리만 방정식을 만족하지 않아 nowhere analytic하므로 역도함수가 존재하지 않음)"
+       "a",
+       "$4\\pi i$"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$\\bar{z}$는</span> 코시-리만 방정식을 만족하지 않아 nowhere analytic하므로 역도함수가 존재하지 않음"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "<span class=\"nw\">$\\bar{z} = x - iy$는</span> $u_x = 1 \\ne v_y = -1$이므로 어디에서도 미분가능하지 않아 역도함수가 존재하지 않습니다.",
         "매개변수화로 직접 계산하면 $\\int_0^\\pi (2e^{-it})(2ie^{it})\\,dt = \\int_0^\\pi 4i\\,dt = 4\\pi i\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
+        "<span class=\"nw\">$\\bar{z} = x - iy$는</span> $u_x = 1 \\ne v_y = -1$이므로 어디에서도 미분가능하지 않아 역도함수가 존재하지 않습니다."
        ]
       ]
      ]
@@ -1417,20 +1684,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 <span class=\"nw\">$0 \\lt  x \\lt  L$에서</span> 상수함수 <span class=\"nw\">$f(x) = 1$을</span> 푸리에 사인 급수(FSS)로 전개하고, <span class=\"nw\">$x = \\frac{L}{2}$를</span> 대입해 $\\displaystyle\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{2k+1}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "구간 <span class=\"nw\">$0 \\lt  x \\lt  L$에서</span> 상수함수 <span class=\"nw\">$f(x) = 1$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$를</span> 푸리에 사인 급수(FSS)로 전개하시오. [6점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$x = \\frac{L}{2}$를</span> 대입해 $\\displaystyle\\sum_{k=0}^{\\infty} \\frac{(-1)^k}{2k+1}$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$1 = \\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{1}{2k+1}\\sin\\frac{(2k+1)\\pi x}{L}\\text{,}$ $\\quad$ 급수 합 $= \\frac{\\pi}{4}$"
+       "a",
+       "$1 = \\frac{4}{\\pi}\\sum_{k=0}^{\\infty} \\frac{1}{2k+1}\\sin\\frac{(2k+1)\\pi x}{L}$"
+      ],
+      [
+       "b",
+       "급수 합 $= \\frac{\\pi}{4}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$b_n = \\frac{2}{L}\\int_0^L \\sin\\frac{n\\pi x}{L}\\,dx = \\frac{2(1 - (-1)^n)}{n\\pi}$이므로 홀수항(<span class=\"nw\">$n=2k+1$)만</span> 남습니다.",
-        "$1 = \\frac{4}{\\pi}\\sum_{k=0}^\\infty \\frac{1}{2k+1}\\sin\\frac{(2k+1)\\pi x}{L}\\text{.}$",
+        "$1 = \\frac{4}{\\pi}\\sum_{k=0}^\\infty \\frac{1}{2k+1}\\sin\\frac{(2k+1)\\pi x}{L}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x = L/2$를</span> 대입하면 $\\sin\\frac{(2k+1)\\pi}{2} = (-1)^k$이므로 $\\sum_{k=0}^\\infty \\frac{(-1)^k}{2k+1} = \\frac{\\pi}{4}\\text{.}$"
        ]
       ]
@@ -1455,19 +1740,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "$f(x) = \\begin{cases} 1 - x, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$의 푸리에 코사인 적분 표현을 구하고, 이를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{1 - \\cos\\alpha}{\\alpha^2}\\,d\\alpha$의 값을 구하시오.",
-     "parts": [],
+     "stem": "$f(x) = \\begin{cases} 1 - x, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "푸리에 코사인 적분 표현을 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "(a)를 이용하여 $\\displaystyle\\int_0^{\\infty} \\frac{1 - \\cos\\alpha}{\\alpha^2}\\,d\\alpha$의 값을 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$f(x) = \\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha^2}\\cos(\\alpha x)\\,d\\alpha\\text{,}$ $\\quad$ 적분값 $= \\frac{\\pi}{2}$"
+       "a",
+       "$f(x) = \\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha^2}\\cos(\\alpha x)\\,d\\alpha$"
+      ],
+      [
+       "b",
+       "적분값 $= \\frac{\\pi}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "$A_1(\\alpha) = \\int_0^1 (1-x)\\cos(\\alpha x)\\,dx = \\left[\\frac{(1-x)\\sin(\\alpha x)}{\\alpha}\\right]_0^1 + \\frac{1}{\\alpha}\\int_0^1 \\sin(\\alpha x)\\,dx = \\frac{1 - \\cos\\alpha}{\\alpha^2}\\text{.}$",
+        "$A_1(\\alpha) = \\int_0^1 (1-x)\\cos(\\alpha x)\\,dx = \\left[\\frac{(1-x)\\sin(\\alpha x)}{\\alpha}\\right]_0^1 + \\frac{1}{\\alpha}\\int_0^1 \\sin(\\alpha x)\\,dx = \\frac{1 - \\cos\\alpha}{\\alpha^2}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "우함수 확장은 <span class=\"nw\">$x=0$에서</span> 연속(<span class=\"nw\">$f(0)=1$)이므로</span> $1 = \\frac{2}{\\pi}\\int_0^\\infty \\frac{1-\\cos\\alpha}{\\alpha^2}\\,d\\alpha \\implies \\frac{\\pi}{2}\\text{.}$"
        ]
       ]
@@ -1575,20 +1878,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "함수 <span class=\"nw\">$f(z) = |z|^2$가</span> 미분가능한 점을 모두 찾고, 이 함수가 복소평면의 어느 영역에서도 해석적이지 않음을 코시-리만 방정식을 이용해 증명하시오.",
-     "parts": [],
+     "stem": "함수 <span class=\"nw\">$f(z) = |z|^2$에</span> 대하여",
+     "parts": [
+      [
+       "a",
+       "미분가능한 점을 모두 찾으시오. [5점]"
+      ],
+      [
+       "b",
+       "이 함수가 복소평면의 어느 영역에서도 해석적이지 않음을 코시-리만 방정식을 이용해 증명하시오. [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "<span class=\"nw\">$z = 0$에서만</span> 미분가능하며, 열린 근방을 포함하지 않으므로 nowhere analytic"
+       "a",
+       "<span class=\"nw\">$z = 0$에서만</span> 미분가능"
+      ],
+      [
+       "b",
+       "열린 근방을 포함하지 않으므로 nowhere analytic"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$f(z) = x^2 + y^2 + i(0)$에서 $u = x^2 + y^2, v = 0\\text{.}$",
-        "C-R 방정식: $u_x = 2x = v_y = 0 \\implies x=0\\text{,}$ $u_y = 2y = -v_x = 0 \\implies y=0\\text{.}$",
+        "C-R 방정식: $u_x = 2x = v_y = 0 \\implies x=0\\text{,}$ $u_y = 2y = -v_x = 0 \\implies y=0\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "따라서 $z=0$ 한 점에서만 미분가능하며, 어떤 열린 원판 위에서도 미분가능하지 않으므로 nowhere analytic입니다."
        ]
       ]
@@ -1845,20 +2166,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 $f(x) = \\begin{cases} 0, &amp; -\\pi \\lt  x \\lt  0 \\\\ x, &amp; 0 \\lt  x \\lt  \\pi \\end{cases}$의 푸리에 급수를 구하고, 이 급수가 <span class=\"nw\">$x = 0$과</span> <span class=\"nw\">$x = \\pi$에서</span> 수렴하는 값을 각각 구하시오.",
-     "parts": [],
+     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 $f(x) = \\begin{cases} 0, &amp; -\\pi \\lt  x \\lt  0 \\\\ x, &amp; 0 \\lt  x \\lt  \\pi \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$의</span> 푸리에 급수를 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "이 급수가 <span class=\"nw\">$x = 0$과</span> <span class=\"nw\">$x = \\pi$에서</span> 수렴하는 값을 각각 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$f(x) \\sim \\frac{\\pi}{4} + \\sum_{n=1}^{\\infty}\\left[\\frac{(-1)^n - 1}{\\pi n^2}\\cos nx + \\frac{(-1)^{n+1}}{n}\\sin nx\\right]\\text{,}$ <span class=\"nw\">$\\quad x=0$에서</span> <span class=\"nw\">$0$,</span> <span class=\"nw\">$x=\\pi$에서</span> $\\frac{\\pi}{2}$"
+       "a",
+       "$f(x) \\sim \\frac{\\pi}{4} + \\sum_{n=1}^{\\infty}\\left[\\frac{(-1)^n - 1}{\\pi n^2}\\cos nx + \\frac{(-1)^{n+1}}{n}\\sin nx\\right]$"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$x=0$에서</span> <span class=\"nw\">$0$,</span> <span class=\"nw\">$x=\\pi$에서</span> $\\frac{\\pi}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$a_0 = \\frac{1}{\\pi}\\int_0^\\pi x\\,dx = \\frac{\\pi}{2} \\implies \\frac{a_0}{2} = \\frac{\\pi}{4}\\text{.}$",
-        "$a_n = \\frac{1}{\\pi}\\int_0^\\pi x\\cos(nx)\\,dx = \\frac{(-1)^n - 1}{\\pi n^2}\\text{,}$ $b_n = \\frac{1}{\\pi}\\int_0^\\pi x\\sin(nx)\\,dx = \\frac{(-1)^{n+1}}{n}\\text{.}$",
+        "$a_n = \\frac{1}{\\pi}\\int_0^\\pi x\\cos(nx)\\,dx = \\frac{(-1)^n - 1}{\\pi n^2}\\text{,}$ $b_n = \\frac{1}{\\pi}\\int_0^\\pi x\\sin(nx)\\,dx = \\frac{(-1)^{n+1}}{n}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "디리클레 수렴 정리에 의해: <span class=\"nw\">$x=0$에서는</span> 연속이므로 <span class=\"nw\">$0$,</span> <span class=\"nw\">$x=\\pi$에서는</span> 좌극한 <span class=\"nw\">$\\pi$와</span> 우극한 <span class=\"nw\">$0$의</span> 평균인 $\\frac{\\pi + 0}{2} = \\frac{\\pi}{2}$로 수렴합니다."
        ]
       ]
@@ -1883,19 +2222,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "$f(x) = \\begin{cases} e^{-x}, &amp; x > 0 \\\\ 0, &amp; x \\lt  0 \\end{cases}$의 푸리에 변환 $\\mathcal{F}\\{f(x)\\}$를 구하고, <span class=\"nw\">$x = 0$에서의</span> 푸리에 역변환 식을 이용해 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{d\\alpha}{1 + \\alpha^2}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "$f(x) = \\begin{cases} e^{-x}, &amp; x > 0 \\\\ 0, &amp; x \\lt  0 \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "푸리에 변환 $\\mathcal{F}\\{f(x)\\}$를 구하시오. [5점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$x = 0$에서의</span> 푸리에 역변환 식을 이용해 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{d\\alpha}{1 + \\alpha^2}$의 값을 구하시오. [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$F(\\alpha) = \\frac{1 + i\\alpha}{1 + \\alpha^2}\\text{,}$ $\\quad$ 적분값 $= \\pi$"
+       "a",
+       "$F(\\alpha) = \\frac{1 + i\\alpha}{1 + \\alpha^2}$"
+      ],
+      [
+       "b",
+       "적분값 $= \\pi$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "$F(\\alpha) = \\int_0^\\infty e^{-(1 - i\\alpha)x}\\,dx = \\frac{1}{1 - i\\alpha} = \\frac{1 + i\\alpha}{1 + \\alpha^2}\\text{.}$",
+        "$F(\\alpha) = \\int_0^\\infty e^{-(1 - i\\alpha)x}\\,dx = \\frac{1}{1 - i\\alpha} = \\frac{1 + i\\alpha}{1 + \\alpha^2}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x=0$에서</span> 불연속 평균값은 $\\frac{f(0^+)+f(0^-)}{2} = \\frac{1}{2}$이므로 역변환 식에서:",
         "$\\frac{1}{2} = \\frac{1}{2\\pi}\\int_{-\\infty}^\\infty \\frac{1 + i\\alpha}{1 + \\alpha^2}\\,d\\alpha \\implies \\int_{-\\infty}^\\infty \\frac{d\\alpha}{1 + \\alpha^2} = \\pi\\text{.}$"
        ]
@@ -1930,19 +2287,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "<span class=\"nw\">$x > 0$에서</span> 정의된 $f(x) = \\begin{cases} 1, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$의 푸리에 사인 변환 $\\mathcal{F}_s\\{f(x)\\}$와 역변환 적분식을 쓰시오.",
-     "parts": [],
+     "stem": "<span class=\"nw\">$x > 0$에서</span> 정의된 $f(x) = \\begin{cases} 1, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "푸리에 사인 변환 $\\mathcal{F}_s\\{f(x)\\}$를 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "역변환 적분식을 쓰시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$\\mathcal{F}_s\\{f(x)\\} = \\frac{1 - \\cos\\alpha}{\\alpha}\\text{,}$ $\\quad f(x) \\sim \\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha}\\sin(\\alpha x)\\,d\\alpha$"
+       "a",
+       "$\\mathcal{F}_s\\{f(x)\\} = \\frac{1 - \\cos\\alpha}{\\alpha}$"
+      ],
+      [
+       "b",
+       "$f(x) \\sim \\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha}\\sin(\\alpha x)\\,d\\alpha$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "$\\mathcal{F}_s\\{f(x)\\} = \\int_0^1 \\sin(\\alpha x)\\,dx = \\left[-\\frac{\\cos(\\alpha x)}{\\alpha}\\right]_0^1 = \\frac{1 - \\cos\\alpha}{\\alpha}\\text{.}$",
+        "$\\mathcal{F}_s\\{f(x)\\} = \\int_0^1 \\sin(\\alpha x)\\,dx = \\left[-\\frac{\\cos(\\alpha x)}{\\alpha}\\right]_0^1 = \\frac{1 - \\cos\\alpha}{\\alpha}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "역변환 공식에 대입하면 $\\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha}\\sin(\\alpha x)\\,d\\alpha\\text{.}$"
        ]
       ]
