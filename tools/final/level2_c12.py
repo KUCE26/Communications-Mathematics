@@ -19,15 +19,17 @@ P(id="F2-31", ch=12, sec="12.1", type="12-ortho",
 
 
 def _c():
-    assert integrate(exp(-x)*(1 - x), (x, 0, oo)) == 0
-    assert integrate(exp(-x)*(1 - x)**2, (x, 0, oo)) == 1
+    assert integrate(cos(nn*pi*x/3), (x, 0, 3)) == 0
+    assert integrate(cos(pi*x/3)*cos(2*pi*x/3), (x, 0, 3)) == 0 and integrate(cos(2*pi*x/3)*cos(5*pi*x/3), (x, 0, 3)) == 0
+    assert integrate(1, (x, 0, 3)) == 3 and EQ(integrate(cos(nn*pi*x/3)**2, (x, 0, 3)), R(3, 2))
 P(id="F2-32", ch=12, sec="12.1", type="12-ortho",
-  src=r"Zill 12.1 가중함수 · 새 문제",
-  q=r"$L_0(x)=1$ 과 $L_1(x)=1-x$ 가 구간 $[0,\infty)$ 에서 가중함수 $w(x)=e^{-x}$ 에 대해 직교함을 보이고, 이 가중 내적에서 $\|L_1\|$ 을 구하시오.",
-  hint=r"가중 내적은 $\int_0^\infty w(x)f(x)g(x)\,dx$ 예요. $\int_0^\infty x^ne^{-x}\,dx=n!$ 을 써요.",
-  ans=r"$\displaystyle\int_0^\infty e^{-x}(1-x)\,dx=0$, $\ \|L_1\|=1$",
-  sol=[r"$\int_0^\infty e^{-x}(1-x)\,dx=0!-1!=0$ → 직교",
-       r"$\|L_1\|^2=\int_0^\infty e^{-x}(1-2x+x^2)\,dx=1-2+2=1$ → $\|L_1\|=1$"],
+  src=r"숙제 12.1 #11 유형 · 새 문제",
+  q=r"집합 $\left\{1,\ \cos\dfrac{n\pi x}{3}\right\}\ (n=1,2,3,\dots)$ 이 구간 $[0,3]$ 에서 직교집합임을 보이고, 각 함수의 노름을 구하시오.",
+  hint=r"$\cos a\cos b=\frac12[\cos(a-b)+\cos(a+b)]$ 로 바꿔 적분해요. $m\ne n$ 이면 $\sin(m\pm n)\pi=0$.",
+  ans=r"서로 다른 두 함수의 내적은 모두 $0$, $\ \|1\|=\sqrt3$, $\ \left\|\cos\dfrac{n\pi x}{3}\right\|=\sqrt{\dfrac32}$",
+  sol=[r"$\left(1,\cos\frac{n\pi x}3\right)=\int_0^3\cos\frac{n\pi x}{3}\,dx=\frac{3}{n\pi}\sin n\pi=0$",
+       r"$m\ne n$: $\int_0^3\cos\frac{m\pi x}3\cos\frac{n\pi x}{3}\,dx=\frac12\left[\frac{3\sin(m-n)\pi}{(m-n)\pi}+\frac{3\sin(m+n)\pi}{(m+n)\pi}\right]=0$",
+       r"$\|1\|^2=\int_0^3dx=3$, $\ \left\|\cos\frac{n\pi x}{3}\right\|^2=\int_0^3\frac{1+\cos\frac{2n\pi x}3}{2}\,dx=\frac32$"],
   check=_c)
 
 

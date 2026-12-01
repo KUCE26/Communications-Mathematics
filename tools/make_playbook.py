@@ -539,7 +539,7 @@ def page_html_final():
   </div>
 
   <div class="bk-folio">
-  <footer class="foot">교재(Zill)와 이 사이트의 기말 문제 은행 {len(BANK["problems"])}문제 · 모의고사 {sum(len(s["problems"]) for s in MOCK["sets"])}문항을 보고 정리한 개인 학습용 자료예요.<br>
+  <footer class="foot">수업 자료·교재(Zill)와 이 사이트의 기말 문제 은행 {len(BANK["problems"])}문제 · 모의고사 {sum(len(s["problems"]) for s in MOCK["sets"])}문항을 보고 정리한 개인 학습용 자료예요.<br>
     <a href="../index.html#final">대시보드</a> · <a href="concepts.html">개념 정리</a> · <a href="bank.html?level=1">문제 은행</a> · <a href="mock.html">모의고사</a></footer>
     <nav class="bk-folio-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><span class="bk-folio-no">04</span><a href="/">서가로 돌아가기 →</a></nav>
   </div>

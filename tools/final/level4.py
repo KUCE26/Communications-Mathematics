@@ -39,17 +39,20 @@ P(id="F4-02", old="b15-3", ch=15, sec="15.4", type="15-ftrans",
 
 
 def _c():
-    a = symbols('a', positive=True)
-    A = symbols('A', real=True)
-    assert EQ(integrate(exp(-a*x**2)*exp(I*A*x), (x, -oo, oo)), sqrt(pi/a)*exp(-A**2/(4*a)))
-P(id="F4-03", old="PB-2", ch=15, sec="15.4", type="15-ftrans",
-  src=r"Zill 15.4 · 옛 개념 정리 실전 2번",
-  q=r"$\int_{-\infty}^\infty e^{-x^2}\,dx = \sqrt\pi$임을 이용하여 $f(x) = e^{-ax^2}$ ($a>0$)의 푸리에 변환 $\mathcal{F}\{f(x)\} = \int_{-\infty}^\infty e^{-ax^2}e^{i\alpha x}\,dx$를 구하시오.",
-  hint=r"지수를 완전제곱 $-a\left(x-\frac{i\alpha}{2a}\right)^2-\frac{\alpha^2}{4a}$ 로 묶고, 평행이동한 적분이 $\sqrt{\pi/a}$ 임을 써요.",
-  ans=r"$\mathcal F\{e^{-ax^2}\}=\sqrt{\dfrac\pi a}\,e^{-\alpha^2/(4a)}$",
-  sol=[r"지수를 완전제곱식으로 묶으면 $-ax^2 + i\alpha x = -a\left(x - \frac{i\alpha}{2a}\right)^2 - \frac{\alpha^2}{4a}$.",
-       r"코시 정리에 의해 평행이동 적분값이 보존되므로 $\int_{-\infty}^\infty e^{-au^2}\,du = \sqrt{\frac{\pi}{a}}$.",
-       r"따라서 $\mathcal{F}\{e^{-ax^2}\} = \mathbf{\sqrt{\frac{\pi}{a}}\,e^{-\alpha^2/(4a)}}$."],
+    a0 = mp.mpf('1.3')
+    F = mp.quad(lambda u: mp.sign(u)*mp.exp(-abs(u))*mp.expj(a0*u), [-mp.inf, 0, mp.inf])
+    assert abs(F - 2j*a0/(1 + a0**2)) < 1e-10
+    # 미분 성질: F{f'} = -iαF{f}, f = e^{-|x|}, f' = -sgn(x)e^{-|x|}
+    assert abs(-F - (-1j*a0)*2/(1 + a0**2)) < 1e-10
+P(id="F4-03", ch=15, sec="15.4", type="15-ftrans",
+  src=r"수업 15.4 연산 성질 · 새 문제",
+  q=r"$\mathcal F\{e^{-|x|}\}=\dfrac{2}{1+\alpha^2}$ (교재 정의 $\mathcal F\{f\}=\int_{-\infty}^\infty f(x)e^{i\alpha x}dx$) 와 미분 성질 $\mathcal F\{f'(x)\}=-i\alpha F(\alpha)$ 를 이용해 $g(x)=\begin{cases}e^{-x},&x>0\\-e^{x},&x<0\end{cases}$ 의 푸리에 변환을 구하고, 정의대로 직접 적분한 결과와 비교하시오.",
+  hint=r"$\dfrac{d}{dx}e^{-|x|}$ 를 $x>0$, $x<0$ 으로 나눠 구하면 $-g(x)$ 예요. 직접 적분은 $\int_0^\infty e^{-x}e^{i\alpha x}dx-\int_{-\infty}^0e^{x}e^{i\alpha x}dx$.",
+  ans=r"$\mathcal F\{g\}=\dfrac{2i\alpha}{1+\alpha^2}$",
+  sol=[r"$f(x)=e^{-|x|}$ 이면 $f'(x)=-e^{-x}\ (x>0)$, $\ e^{x}\ (x<0)$ → $f'=-g$",
+       r"성질: $\mathcal F\{g\}=-\mathcal F\{f'\}=i\alpha\cdot\frac{2}{1+\alpha^2}=\frac{2i\alpha}{1+\alpha^2}$",
+       r"직접: $\int_0^\infty e^{-(1-i\alpha)x}dx-\int_{-\infty}^0e^{(1+i\alpha)x}dx=\frac{1}{1-i\alpha}-\frac{1}{1+i\alpha}=\frac{2i\alpha}{1+\alpha^2}$ — 같아요.",
+       r"$g$ 는 기함수라 변환이 순허수로 나와요."],
   check=_c)
 
 
@@ -166,16 +169,20 @@ P(id="F4-09", ch=12, sec="12.1", type="12-ortho",
 
 
 def _c():
-    assert EQ(integrate(x**2, (x, -pi, pi))/pi, 2*pi**2/3)
-    assert EQ((2*(-1)**(nn + 1)/nn)**2, 4/nn**2)
-    assert EQ(Sum(4/k**2, (k, 1, oo)).doit(), 2*pi**2/3)
+    assert 1/pi*integrate(pi - x, (x, 0, pi)) == pi/2
+    assert EQ(1/pi*integrate((pi - x)*cos(nn*x), (x, 0, pi)), (1 - (-1)**nn)/(nn**2*pi))
+    assert EQ(1/pi*integrate((pi - x)*sin(nn*x), (x, 0, pi)), 1/nn)
+    assert abs(mp.nsum(lambda k: 1/(2*k + 1)**2, [0, mp.inf]) - mp.pi**2/8) < 1e-10
+    assert abs(mp.nsum(lambda k: (-1)**k/(2*k + 1), [0, mp.inf]) - mp.pi/4) < 1e-10
 P(id="F4-10", ch=12, sec="12.2", type="12-fs",
-  src=r"Zill 12.2 심화 (파세발 항등식) · 새 문제",
-  q=r"$f(x)=x\ (-\pi<x<\pi)$ 의 푸리에 급수 $x\sim2\sum_{n=1}^\infty\frac{(-1)^{n+1}}{n}\sin nx$ 에 파세발 항등식 $\dfrac1\pi\displaystyle\int_{-\pi}^{\pi}f(x)^2dx=\frac{a_0^2}{2}+\sum_{n=1}^\infty\left(a_n^2+b_n^2\right)$ 을 적용해 $\displaystyle\sum_{n=1}^\infty\frac1{n^2}$ 을 구하시오.",
-  hint=r"$a_0=a_n=0$, $b_n^2=\frac4{n^2}$ 이에요. 왼쪽은 $\frac1\pi\int_{-\pi}^\pi x^2dx$.",
-  ans=r"$\dfrac{\pi^2}6$",
-  sol=[r"왼쪽: $\frac1\pi\int_{-\pi}^\pi x^2dx=\frac{2\pi^2}3$",
-       r"오른쪽: $\sum b_n^2=\sum\frac4{n^2}$ → $\frac{2\pi^2}3=4\sum\frac1{n^2}$ → $\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6$"],
+  src=r"수업 12.2 예제 1 · 새 문제",
+  q=r"$f(x)=\begin{cases}0,&-\pi<x<0\\\pi-x,&0\le x<\pi\end{cases}$ 의 푸리에 급수를 구하고, (a) $x=0$ 에서의 수렴값으로 $\displaystyle\sum_{k=0}^\infty\frac{1}{(2k+1)^2}$ 을, (b) $x=\dfrac\pi2$ 를 대입해 $\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}$ 을 구하시오.",
+  hint=r"$a_n=\frac1\pi\int_0^\pi(\pi-x)\cos nx\,dx$, $b_n=\frac1\pi\int_0^\pi(\pi-x)\sin nx\,dx$. $x=0$ 은 불연속점이라 급수는 $\frac{f(0+)+f(0-)}{2}$ 로 수렴해요.",
+  ans=r"$f(x)\sim\dfrac\pi4+\displaystyle\sum_{n=1}^\infty\left[\frac{1-(-1)^n}{n^2\pi}\cos nx+\frac1n\sin nx\right]$ $\quad$ (a) $\dfrac{\pi^2}{8}$ $\quad$ (b) $\dfrac\pi4$",
+  sol=[r"$a_0=\frac1\pi\int_0^\pi(\pi-x)\,dx=\frac\pi2$, $\ a_n=\frac{1-(-1)^n}{n^2\pi}$, $\ b_n=\frac1n$",
+       r"(a) $x=0$: $\frac{\pi+0}{2}=\frac\pi4+\frac2\pi\sum_{k=0}^\infty\frac{1}{(2k+1)^2}$ → $\sum\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}$",
+       r"(b) $x=\frac\pi2$ (연속, $f=\frac\pi2$): $a_n\ne0$ 인 홀수 $n$ 에서 $\cos\frac{n\pi}2=0$ 이라 코사인 항이 모두 사라짐",
+       r"$\frac\pi2=\frac\pi4+\sum_{n=1}^\infty\frac{\sin\frac{n\pi}{2}}{n}=\frac\pi4+\left(1-\frac13+\frac15-\cdots\right)$ → $\frac\pi4$"],
   check=_c)
 
 
@@ -198,17 +205,21 @@ P(id="F4-11", ch=12, sec="12.2", type="12-fs",
 
 
 def _c():
-    assert EQ(2*integrate(x*cos(nn*pi*x), (x, 0, 1)), 2*((-1)**nn - 1)/(nn**2*pi**2))
-    assert EQ(2*integrate(x**2, (x, 0, 1)) - R(1, 2), R(1, 6))
-    assert EQ(Sum(1/(2*k - 1)**4, (k, 1, oo)).doit(), pi**4/96)
+    assert EQ(2/pi*integrate(exp(x), (x, 0, pi)), 2*(exp(pi) - 1)/pi)
+    assert EQ(2/pi*integrate(exp(x)*cos(nn*x), (x, 0, pi)), 2*(exp(pi)*(-1)**nn - 1)/(pi*(1 + nn**2)))
+    x0 = mp.mpf('-0.8')
+    a = lambda j: 2*(mp.exp(mp.pi)*(-1)**j - 1)/(mp.pi*(1 + j*j))
+    s = (mp.exp(mp.pi) - 1)/mp.pi + mp.fsum(a(j)*mp.cos(j*x0) for j in range(1, 20001))
+    assert abs(s - mp.exp(-x0)) < 2e-3
 P(id="F4-12", ch=12, sec="12.3", type="12-half",
-  src=r"Zill 12.3 심화 (반구간 전개 + 파세발 항등식) · 새 문제",
-  q=r"$f(x)=x\ (0<x<1)$ 의 푸리에 코사인 급수를 구하고, 파세발 항등식 $\dfrac2L\displaystyle\int_0^Lf(x)^2dx=\frac{a_0^2}2+\sum_{n=1}^\infty a_n^2$ 을 이용해 $\displaystyle\sum_{k=1}^\infty\frac{1}{(2k-1)^4}$ 을 구하시오.",
-  hint=r"$L=1$: $a_0=2\int_0^1x\,dx$, $a_n=2\int_0^1x\cos n\pi x\,dx$ — 짝수 $n$ 은 $0$, 홀수 $n$ 은 $-\frac{4}{n^2\pi^2}$.",
-  ans=r"$x\sim\dfrac12-\dfrac4{\pi^2}\sum_{k=1}^\infty\dfrac{\cos(2k-1)\pi x}{(2k-1)^2}$, $\ \sum\dfrac1{(2k-1)^4}=\dfrac{\pi^4}{96}$",
-  sol=[r"$a_0=1$, $\ a_n=\frac{2((-1)^n-1)}{n^2\pi^2}$ → 홀수 $n$ 만 $-\frac4{n^2\pi^2}$",
-       r"파세발: $2\int_0^1x^2dx=\frac23=\frac12+\sum_{n\ \text{홀수}}\frac{16}{n^4\pi^4}$",
-       r"$\frac16=\frac{16}{\pi^4}\sum_{k=1}^\infty\frac1{(2k-1)^4}$ → $\sum\frac1{(2k-1)^4}=\frac{\pi^4}{96}$"],
+  src=r"숙제 12.3 #54 유형 · 새 문제",
+  q=r"$f(x)=e^x\ (0<x<\pi)$ 를 푸리에 코사인 급수로 전개하시오. 또 이 급수가 (a) 구간 $-\pi<x<0$ 에서 나타내는 함수와 (b) $x=0$, $x=\pi$ 에서 수렴하는 값을 쓰시오.",
+  hint=r"$\int e^x\cos nx\,dx=\frac{e^x(\cos nx+n\sin nx)}{1+n^2}$. 코사인 급수는 우함수 확장을 나타내고, 우함수 확장은 $x=0$, $x=\pm\pi$ 에서 연속이에요.",
+  ans=r"$e^x\sim\dfrac{e^\pi-1}{\pi}+\dfrac2\pi\displaystyle\sum_{n=1}^\infty\frac{(-1)^ne^\pi-1}{1+n^2}\cos nx$ $\quad$ (a) $e^{-x}$ $\quad$ (b) $x=0$ 에서 $1$, $x=\pi$ 에서 $e^\pi$",
+  sol=[r"$a_0=\frac2\pi\int_0^\pi e^x\,dx=\frac{2(e^\pi-1)}{\pi}$ → 상수항 $\frac{e^\pi-1}{\pi}$",
+       r"$a_n=\frac2\pi\left[\frac{e^x(\cos nx+n\sin nx)}{1+n^2}\right]_0^\pi=\frac{2\left((-1)^ne^\pi-1\right)}{\pi(1+n^2)}$",
+       r"(a) 우함수 확장: $-\pi<x<0$ 에서 $f(x)=f(-x)=e^{-x}$",
+       r"(b) 우함수 확장 $e^{|x|}$ 는 $x=0$ 과 $x=\pm\pi$ 에서 연속 → $e^0=1$, $e^\pi$"],
   check=_c)
 
 
@@ -264,17 +275,20 @@ P(id="F4-15", ch=15, sec="15.3", type="15-fint",
 
 
 def _c():
-    Ar = symbols('Ar', real=True)
-    F0 = integrate(exp(-x**2)*exp(I*Ar*x), (x, -oo, oo))
-    F1 = integrate(exp(-(x - 1)**2)*exp(I*Ar*x), (x, -oo, oo))
-    assert EQ(F0, sqrt(pi)*exp(-Ar**2/4)) and EQ(F1 - exp(I*Ar)*F0, 0)
+    a0 = mp.mpf('0.7')
+    F0 = mp.quadosc(lambda u: mp.cos(a0*u)/(1 + u*u), [0, mp.inf], omega=a0)*2
+    assert abs(F0 - mp.pi*mp.exp(-a0)) < 1e-8
+    G = 2j*mp.quadosc(lambda u: u*mp.sin(a0*u)/(1 + u*u)**2, [0, mp.inf], omega=a0)
+    assert abs(G - 1j*mp.pi*a0/2*mp.exp(-a0)) < 1e-8
+    assert EQ(diff(1/(1 + x**2), x), -2*x/(1 + x**2)**2)
 P(id="F4-16", ch=15, sec="15.4", type="15-ftrans",
-  src=r"Zill 15.4 심화 · 새 문제",
-  q=r"교재 정의 $\mathcal F\{f\}=\int_{-\infty}^\infty f(x)e^{i\alpha x}dx$ 와 $\mathcal F\{e^{-x^2}\}=\sqrt\pi\,e^{-\alpha^2/4}$ 를 이용해 $\mathcal F\left\{e^{-(x-1)^2}\right\}$ 를 구하시오.",
-  hint=r"$u=x-1$ 로 치환하면 $e^{i\alpha x}=e^{i\alpha}e^{i\alpha u}$ — 평행이동 성질 $\mathcal F\{f(x-a)\}=e^{i\alpha a}F(\alpha)$.",
-  ans=r"$\sqrt\pi\,e^{i\alpha-\alpha^2/4}$",
-  sol=[r"$\int_{-\infty}^\infty e^{-(x-1)^2}e^{i\alpha x}dx\overset{u=x-1}{=}e^{i\alpha}\int_{-\infty}^\infty e^{-u^2}e^{i\alpha u}du$",
-       r"$=e^{i\alpha}\sqrt\pi\,e^{-\alpha^2/4}=\sqrt\pi\,e^{i\alpha-\alpha^2/4}$"],
+  src=r"수업 15.4 연산 성질 · 새 문제",
+  q=r"$\mathcal F\left\{\dfrac{1}{1+x^2}\right\}=\pi e^{-|\alpha|}$ (교재 정의 $\mathcal F\{f\}=\int_{-\infty}^\infty f(x)e^{i\alpha x}dx$) 와 미분 성질 $\mathcal F\{f'(x)\}=-i\alpha F(\alpha)$ 를 이용해 $\mathcal F\left\{\dfrac{x}{(1+x^2)^2}\right\}$ 를 구하시오.",
+  hint=r"$\dfrac{d}{dx}\dfrac{1}{1+x^2}=-\dfrac{2x}{(1+x^2)^2}$ 이므로 구하는 함수는 $-\frac12f'(x)$ 예요.",
+  ans=r"$\mathcal F\left\{\dfrac{x}{(1+x^2)^2}\right\}=\dfrac{i\pi\alpha}{2}e^{-|\alpha|}$",
+  sol=[r"$f(x)=\frac{1}{1+x^2}$, $\ f'(x)=-\frac{2x}{(1+x^2)^2}$ → $\frac{x}{(1+x^2)^2}=-\frac12f'(x)$",
+       r"$\mathcal F\{f'\}=-i\alpha\cdot\pi e^{-|\alpha|}$",
+       r"$\mathcal F\left\{\frac{x}{(1+x^2)^2}\right\}=-\frac12\left(-i\alpha\pi e^{-|\alpha|}\right)=\frac{i\pi\alpha}{2}e^{-|\alpha|}$ (기함수라 순허수)"],
   check=_c)
 
 
@@ -335,17 +349,21 @@ P(id="F4-19", ch=17, sec="17.5", type="17-harmonic",
 
 
 def _c():
-    r_, th_ = symbols('r theta', positive=True)
-    u, v = log(r_), th_
-    assert EQ(diff(u, r_) - diff(v, th_)/r_, 0) and EQ(diff(v, r_) + diff(u, th_)/r_, 0)
-    assert EQ(exp(-I*th_)*(diff(u, r_) + I*diff(v, r_)) - 1/(r_*exp(I*th_)), 0)
+    u, v = 3*xr**2*yr**2, -6*xr**2*yr**2
+    e1 = factor(diff(u, xr) - diff(v, yr)); e2 = factor(diff(u, yr) + diff(v, xr))
+    assert EQ(e1, 6*xr*yr*(yr + 2*xr)) and EQ(e2, 6*xr*yr*(xr - 2*yr))
+    sols = solve([e1, e2], [xr, yr], dict=True)
+    assert all(s_.get(xr, 1) == 0 or s_.get(yr, 1) == 0 for s_ in sols)
+    assert (diff(u, xr) + I*diff(v, xr)).subs(yr, 0) == 0 and (diff(u, xr) + I*diff(v, xr)).subs(xr, 0) == 0
 P(id="F4-20", ch=17, sec="17.5", type="17-cr",
-  src=r"Zill 17.5 심화 (극좌표 코시-리만 방정식) · 새 문제",
-  q=r"$r>0,\ -\pi<\theta<\pi$ 에서 $f(z)=\ln r+i\theta$ 가 극좌표 코시-리만 방정식 $u_r=\frac1rv_\theta,\ v_r=-\frac1ru_\theta$ 를 만족함을 보이고, $f'(z)=e^{-i\theta}(u_r+iv_r)$ 를 $z$ 의 식으로 나타내시오.",
-  hint=r"$u=\ln r$, $v=\theta$. $re^{i\theta}=z$ 예요.",
-  ans=r"$f'(z)=\dfrac1z$",
-  sol=[r"$u_r=\frac1r=\frac1r v_\theta$ ($v_\theta=1$), $\ v_r=0=-\frac1ru_\theta$ ($u_\theta=0$) → 성립하고 편도함수가 연속이라 해석적",
-       r"$f'(z)=e^{-i\theta}\left(\frac1r+0\right)=\frac{1}{re^{i\theta}}=\frac1z$"],
+  src=r"수업 17.5 복습문제 유형 · 새 문제",
+  q=r"$f(z)=3x^2y^2-6ix^2y^2$ 이 미분가능한 점을 모두 구하고, 그 점에서 $f'(z)$ 의 값을 구하시오. 또 $f$ 가 해석적인 점이 있는지 판단하시오.",
+  hint=r"$u=3x^2y^2$, $v=-6x^2y^2$ 로 코시-리만 방정식 두 개를 인수분해해요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
+  ans=r"좌표축 위의 점 ($x=0$ 또는 $y=0$) 에서만 미분가능하고 거기서 $f'(z)=0$; 해석적인 점은 없음",
+  sol=[r"$u_x=6xy^2$, $v_y=-12x^2y$ → $u_x=v_y$: $6xy(y+2x)=0$",
+       r"$u_y=6x^2y$, $-v_x=12xy^2$ → $u_y=-v_x$: $6xy(x-2y)=0$",
+       r"두 식을 모두 만족: $xy=0$, 또는 $y=-2x$ 이고 $x=2y$ (원점뿐). 편도함수가 연속이므로 $x$ 축과 $y$ 축 위에서 미분가능",
+       r"그 점에서 $f'=u_x+iv_x=6xy^2-12ixy^2=0$. 좌표축 위 어느 점의 근방에도 미분불가능한 점이 있으므로 해석적인 점은 없어요."],
   check=_c)
 
 
@@ -494,9 +512,9 @@ def _c():
 P(id="F4-30", ch=19, sec="19.6", type="19-indent",
   src=r"Zill 19.6 심화 · 새 문제",
   q=r"유수 정리를 이용해 $\displaystyle\int_{-\infty}^\infty\frac{x\sin x}{x^2+9}\,dx$ 를 구하시오.",
-  hint=r"$\oint\frac{ze^{iz}}{z^2+9}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 이라 조르당 보조정리가 필요해요.",
+  hint=r"$\oint\frac{ze^{iz}}{z^2+9}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 뿐이지만 $e^{iz}$ 가 곱해져 있어서 큰 반원 위 적분이 $0$ 으로 가요.",
   ans=r"$\dfrac{\pi}{e^3}$",
   sol=[r"상반평면 극점 $z=3i$: $\operatorname{Res}=\frac{3ie^{-3}}{6i}=\frac{e^{-3}}2$",
-       r"$\int_{-\infty}^\infty\frac{xe^{ix}}{x^2+9}dx=2\pi i\cdot\frac{e^{-3}}2=\pi ie^{-3}$ (조르당 보조정리로 큰 반원 위 적분은 $0$)",
+       r"$\int_{-\infty}^\infty\frac{xe^{ix}}{x^2+9}dx=2\pi i\cdot\frac{e^{-3}}2=\pi ie^{-3}$ ($e^{iz}$ 꼴이고 분모 차수가 $1$ 높아 $R\to\infty$ 에서 큰 반원 위 적분은 $0$)",
        r"허수부: $\int_{-\infty}^\infty\frac{x\sin x}{x^2+9}dx=\pi e^{-3}$"],
   check=_c)

@@ -309,7 +309,7 @@ P(id="F4-119", ch=19, sec="19.6", type="19-indent",
   q=r"우회 경로(실수축 위의 극점 $z=0$ 을 작은 반원으로 피해 가는 상반평면 경로)를 이용해 $\text{P.V.}\displaystyle\int_{-\infty}^\infty\frac{e^{ix}}{x}\,dx$ 를 구하고, 이로부터 $\displaystyle\int_{-\infty}^\infty\frac{\sin x}{x}\,dx$ 를 구하시오.",
   hint=r"실수축 위의 1차 극점은 유수의 절반만 기여해요: $\text{P.V.}\int=\pi i\operatorname{Res}(f,0)$ (상반평면에 다른 극점이 없을 때).",
   ans=r"$\text{P.V.}\displaystyle\int_{-\infty}^\infty\frac{e^{ix}}{x}dx=\pi i$, $\ \displaystyle\int_{-\infty}^\infty\frac{\sin x}{x}dx=\pi$",
-  sol=[r"$f(z)=\frac{e^{iz}}{z}$: 닫힌 경로 안에 극점이 없어 $\oint f=0$. 큰 반원은 조르당 보조정리로 $0$",
+  sol=[r"$f(z)=\frac{e^{iz}}{z}$: 닫힌 경로 안에 극점이 없어 $\oint f=0$. 큰 반원 위 적분은 $R\to\infty$ 에서 $0$ (분모 차수 $\ge$ 분자 차수 $+1$)",
        r"작은 반원(시계 방향)의 기여는 $-\pi i\operatorname{Res}(f,0)=-\pi i$ → $\text{P.V.}\int_{-\infty}^\infty\frac{e^{ix}}{x}dx=\pi i$",
        r"허수부: $\int_{-\infty}^\infty\frac{\sin x}{x}dx=\pi$ (실수부 $\text{P.V.}\int\frac{\cos x}{x}dx=0$ 은 기함수라 당연)"],
   check=_c)

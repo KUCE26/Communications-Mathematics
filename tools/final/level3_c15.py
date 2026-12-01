@@ -151,16 +151,18 @@ P(id="F3-57", ch=15, sec="15.4", type="15-ftrans",
 
 
 def _c():
-    a0 = mp.mpf('0.8')
-    v = mp.quad(lambda u: mp.exp(-abs(u - 3))*mp.expj(a0*u), [-mp.inf, 3, mp.inf])
-    assert abs(v - mp.expj(3*a0)*2/(1 + a0**2)) < 1e-9
+    f = exp(-3*x)
+    lhs = integrate(diff(f, x)*sin(A*x), (x, 0, oo), conds='none')
+    rhs = -A*integrate(f*cos(A*x), (x, 0, oo), conds='none')
+    assert EQ(lhs, rhs) and EQ(lhs, -3*A/(9 + A**2))
 P(id="F3-58", ch=15, sec="15.4", type="15-ftrans",
-  src=r"Zill 15.4 연습문제 유형 (이동 성질) · 새 문제",
-  q=r"교재 정의 $\mathcal F\{f\}=\int_{-\infty}^\infty f(x)e^{i\alpha x}dx$ 에서 $\mathcal F\{e^{-|x|}\}=\dfrac{2}{1+\alpha^2}$ 이다. 치환으로 $\mathcal F\{f(x-a)\}=e^{i\alpha a}F(\alpha)$ 임을 보이고 $\mathcal F\left\{e^{-|x-3|}\right\}$ 를 구하시오.",
-  hint=r"$u=x-a$ 로 치환하면 $e^{i\alpha x}=e^{i\alpha a}e^{i\alpha u}$ 예요.",
-  ans=r"$\mathcal F\{e^{-|x-3|}\}=\dfrac{2e^{3i\alpha}}{1+\alpha^2}$",
-  sol=[r"$\int_{-\infty}^\infty f(x-a)e^{i\alpha x}\,dx=\int_{-\infty}^\infty f(u)e^{i\alpha(u+a)}\,du=e^{i\alpha a}F(\alpha)$",
-       r"$a=3$: $\mathcal F\{e^{-|x-3|}\}=e^{3i\alpha}\cdot\frac{2}{1+\alpha^2}$ (크기는 그대로, 위상만 바뀌어요)"],
+  src=r"수업 15.4 연산 성질 · 새 문제",
+  q=r"$f(x)\to0\ (x\to\infty)$ 일 때 $\mathcal F_s\{f'(x)\}=-\alpha\,\mathcal F_c\{f(x)\}$ 임을 부분적분으로 보이고, $f(x)=e^{-3x}$ 로 양변을 각각 계산해 확인하시오.",
+  hint=r"$\int_0^\infty f'(x)\sin\alpha x\,dx$ 에서 $u=\sin\alpha x$, $dv=f'(x)\,dx$. 경계항은 $x=0$ 에서 $\sin0=0$ 이라 사라져요.",
+  ans=r"$\mathcal F_s\{f'\}=\big[f(x)\sin\alpha x\big]_0^\infty-\alpha\displaystyle\int_0^\infty f(x)\cos\alpha x\,dx=-\alpha\mathcal F_c\{f\}$; $\ f=e^{-3x}$ 일 때 양변 모두 $-\dfrac{3\alpha}{9+\alpha^2}$",
+  sol=[r"부분적분: $\int_0^\infty f'\sin\alpha x\,dx=\big[f\sin\alpha x\big]_0^\infty-\alpha\int_0^\infty f\cos\alpha x\,dx=0-\alpha\mathcal F_c\{f\}$",
+       r"좌변: $\mathcal F_s\{-3e^{-3x}\}=-3\cdot\frac{\alpha}{9+\alpha^2}$",
+       r"우변: $-\alpha\cdot\frac{3}{9+\alpha^2}=-\frac{3\alpha}{9+\alpha^2}$ — 좌변과 같아요. (코사인 쪽은 $\mathcal F_c\{f'\}=\alpha\mathcal F_s\{f\}-f(0)$ 로 $f(0)$ 이 남아요.)"],
   check=_c)
 
 
@@ -207,14 +209,23 @@ P(id="F3-61", ch=15, sec="15.4", type="15-ftrans",
   check=_c)
 
 
+def _c():
+    a0 = mp.mpf('0.9')
+    Fe = mp.quad(lambda u: mp.exp(-abs(u))*mp.expj(a0*u), [-mp.inf, 0, mp.inf])
+    Fo = mp.quad(lambda u: u*mp.exp(-abs(u))*mp.expj(a0*u), [-mp.inf, 0, mp.inf])
+    Fc = mp.quad(lambda u: mp.exp(-u)*mp.cos(a0*u), [0, mp.inf])
+    Fs = mp.quad(lambda u: u*mp.exp(-u)*mp.sin(a0*u), [0, mp.inf])
+    assert abs(Fe - 2*Fc) < 1e-10 and abs(Fe.imag) < 1e-10
+    assert abs(Fo - 2j*Fs) < 1e-10 and abs(Fo.real) < 1e-10
 P(id="F3-62", ch=15, sec="15.4", type="15-ftrans",
-  src=r"Zill 15.4 연산 성질 · 새 문제",
-  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>반무한 구간 $x>0$ 의 경계값 문제에서 $x=0$ 에서의 함숫값 $u(0,t)$ 가 주어지면 푸리에 사인 변환을, 도함수 값 $u_x(0,t)$ 가 주어지면 푸리에 코사인 변환을 쓰는 것이 알맞다.",
-  hint=r"$\mathcal F_s\{f''\}=-\alpha^2F(\alpha)+\alpha f(0)$, $\ \mathcal F_c\{f''\}=-\alpha^2F(\alpha)-f'(0)$ 에 어떤 경계값이 들어가는지 봐요.",
+  src=r"수업 15.4 정의 · 새 문제",
+  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>교재 정의 $\mathcal F\{f\}=\int_{-\infty}^\infty f(x)e^{i\alpha x}dx$ 에서, 실함수 $f$ 가 우함수이면 $\mathcal F\{f\}=2\mathcal F_c\{f\}$ 로 실수값이고, 기함수이면 $\mathcal F\{f\}=2i\,\mathcal F_s\{f\}$ 로 순허수값이다.",
+  hint=r"$e^{i\alpha x}=\cos\alpha x+i\sin\alpha x$ 로 나눠요. (우함수)×(기함수) 를 대칭 구간에서 적분하면 $0$ 이에요.",
   ans=r"참 (T)",
-  sol=[r"$\mathcal F_s\{f''\}=-\alpha^2F(\alpha)+\alpha f(0)$ 에는 $f(0)$ 이 필요 → 함숫값(디리클레) 조건이면 사인 변환",
-       r"$\mathcal F_c\{f''\}=-\alpha^2F(\alpha)-f'(0)$ 에는 $f'(0)$ 이 필요 → 도함수(노이만) 조건이면 코사인 변환"],
-  check=SKIP("변환 선택 기준을 묻는 판별 문제라 기호 계산으로 확인할 것이 없어요"))
+  sol=[r"$\mathcal F\{f\}=\int_{-\infty}^\infty f\cos\alpha x\,dx+i\int_{-\infty}^\infty f\sin\alpha x\,dx$",
+       r"우함수: 둘째 적분이 $0$, 첫째는 $2\int_0^\infty f\cos\alpha x\,dx=2\mathcal F_c\{f\}$ (실수)",
+       r"기함수: 첫째 적분이 $0$, 둘째는 $2i\int_0^\infty f\sin\alpha x\,dx=2i\mathcal F_s\{f\}$ (순허수). 예: $\mathcal F\{e^{-|x|}\}=\frac{2}{1+\alpha^2}$, $\ \mathcal F\{xe^{-|x|}\}=\frac{4i\alpha}{(1+\alpha^2)^2}$"],
+  check=_c)
 
 
 def _c():
