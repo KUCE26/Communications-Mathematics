@@ -2166,20 +2166,38 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 $f(x) = \\begin{cases} 0, &amp; -\\pi \\lt  x \\lt  0 \\\\ x, &amp; 0 \\lt  x \\lt  \\pi \\end{cases}$의 푸리에 급수를 구하고, 이 급수가 <span class=\"nw\">$x = 0$과</span> <span class=\"nw\">$x = \\pi$에서</span> 수렴하는 값을 각각 구하시오.",
-     "parts": [],
+     "stem": "구간 $-\\pi \\lt  x \\lt  \\pi$에서 $f(x) = \\begin{cases} 0, &amp; -\\pi \\lt  x \\lt  0 \\\\ x, &amp; 0 \\lt  x \\lt  \\pi \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "<span class=\"nw\">$f$의</span> 푸리에 급수를 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "이 급수가 <span class=\"nw\">$x = 0$과</span> <span class=\"nw\">$x = \\pi$에서</span> 수렴하는 값을 각각 구하시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$f(x) \\sim \\frac{\\pi}{4} + \\sum_{n=1}^{\\infty}\\left[\\frac{(-1)^n - 1}{\\pi n^2}\\cos nx + \\frac{(-1)^{n+1}}{n}\\sin nx\\right]\\text{,}$ <span class=\"nw\">$\\quad x=0$에서</span> <span class=\"nw\">$0$,</span> <span class=\"nw\">$x=\\pi$에서</span> $\\frac{\\pi}{2}$"
+       "a",
+       "$f(x) \\sim \\frac{\\pi}{4} + \\sum_{n=1}^{\\infty}\\left[\\frac{(-1)^n - 1}{\\pi n^2}\\cos nx + \\frac{(-1)^{n+1}}{n}\\sin nx\\right]$"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$x=0$에서</span> <span class=\"nw\">$0$,</span> <span class=\"nw\">$x=\\pi$에서</span> $\\frac{\\pi}{2}$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
         "$a_0 = \\frac{1}{\\pi}\\int_0^\\pi x\\,dx = \\frac{\\pi}{2} \\implies \\frac{a_0}{2} = \\frac{\\pi}{4}\\text{.}$",
-        "$a_n = \\frac{1}{\\pi}\\int_0^\\pi x\\cos(nx)\\,dx = \\frac{(-1)^n - 1}{\\pi n^2}\\text{,}$ $b_n = \\frac{1}{\\pi}\\int_0^\\pi x\\sin(nx)\\,dx = \\frac{(-1)^{n+1}}{n}\\text{.}$",
+        "$a_n = \\frac{1}{\\pi}\\int_0^\\pi x\\cos(nx)\\,dx = \\frac{(-1)^n - 1}{\\pi n^2}\\text{,}$ $b_n = \\frac{1}{\\pi}\\int_0^\\pi x\\sin(nx)\\,dx = \\frac{(-1)^{n+1}}{n}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "디리클레 수렴 정리에 의해: <span class=\"nw\">$x=0$에서는</span> 연속이므로 <span class=\"nw\">$0$,</span> <span class=\"nw\">$x=\\pi$에서는</span> 좌극한 <span class=\"nw\">$\\pi$와</span> 우극한 <span class=\"nw\">$0$의</span> 평균인 $\\frac{\\pi + 0}{2} = \\frac{\\pi}{2}$로 수렴합니다."
        ]
       ]
@@ -2204,19 +2222,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "$f(x) = \\begin{cases} e^{-x}, &amp; x > 0 \\\\ 0, &amp; x \\lt  0 \\end{cases}$의 푸리에 변환 $\\mathcal{F}\\{f(x)\\}$를 구하고, <span class=\"nw\">$x = 0$에서의</span> 푸리에 역변환 식을 이용해 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{d\\alpha}{1 + \\alpha^2}$의 값을 구하시오.",
-     "parts": [],
+     "stem": "$f(x) = \\begin{cases} e^{-x}, &amp; x > 0 \\\\ 0, &amp; x \\lt  0 \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "푸리에 변환 $\\mathcal{F}\\{f(x)\\}$를 구하시오. [5점]"
+      ],
+      [
+       "b",
+       "<span class=\"nw\">$x = 0$에서의</span> 푸리에 역변환 식을 이용해 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{d\\alpha}{1 + \\alpha^2}$의 값을 구하시오. [5점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$F(\\alpha) = \\frac{1 + i\\alpha}{1 + \\alpha^2}\\text{,}$ $\\quad$ 적분값 $= \\pi$"
+       "a",
+       "$F(\\alpha) = \\frac{1 + i\\alpha}{1 + \\alpha^2}$"
+      ],
+      [
+       "b",
+       "적분값 $= \\pi$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "$F(\\alpha) = \\int_0^\\infty e^{-(1 - i\\alpha)x}\\,dx = \\frac{1}{1 - i\\alpha} = \\frac{1 + i\\alpha}{1 + \\alpha^2}\\text{.}$",
+        "$F(\\alpha) = \\int_0^\\infty e^{-(1 - i\\alpha)x}\\,dx = \\frac{1}{1 - i\\alpha} = \\frac{1 + i\\alpha}{1 + \\alpha^2}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "<span class=\"nw\">$x=0$에서</span> 불연속 평균값은 $\\frac{f(0^+)+f(0^-)}{2} = \\frac{1}{2}$이므로 역변환 식에서:",
         "$\\frac{1}{2} = \\frac{1}{2\\pi}\\int_{-\\infty}^\\infty \\frac{1 + i\\alpha}{1 + \\alpha^2}\\,d\\alpha \\implies \\int_{-\\infty}^\\infty \\frac{d\\alpha}{1 + \\alpha^2} = \\pi\\text{.}$"
        ]
@@ -2251,19 +2287,37 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "<span class=\"nw\">$x > 0$에서</span> 정의된 $f(x) = \\begin{cases} 1, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$의 푸리에 사인 변환 $\\mathcal{F}_s\\{f(x)\\}$와 역변환 적분식을 쓰시오.",
-     "parts": [],
+     "stem": "<span class=\"nw\">$x > 0$에서</span> 정의된 $f(x) = \\begin{cases} 1, &amp; 0 \\lt  x \\lt  1 \\\\ 0, &amp; x > 1 \\end{cases}$에 대하여",
+     "parts": [
+      [
+       "a",
+       "푸리에 사인 변환 $\\mathcal{F}_s\\{f(x)\\}$를 구하시오. [6점]"
+      ],
+      [
+       "b",
+       "역변환 적분식을 쓰시오. [4점]"
+      ]
+     ],
      "answer": [
       [
-       "",
-       "$\\mathcal{F}_s\\{f(x)\\} = \\frac{1 - \\cos\\alpha}{\\alpha}\\text{,}$ $\\quad f(x) \\sim \\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha}\\sin(\\alpha x)\\,d\\alpha$"
+       "a",
+       "$\\mathcal{F}_s\\{f(x)\\} = \\frac{1 - \\cos\\alpha}{\\alpha}$"
+      ],
+      [
+       "b",
+       "$f(x) \\sim \\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha}\\sin(\\alpha x)\\,d\\alpha$"
       ]
      ],
      "solution": [
       [
-       "",
+       "a",
        [
-        "$\\mathcal{F}_s\\{f(x)\\} = \\int_0^1 \\sin(\\alpha x)\\,dx = \\left[-\\frac{\\cos(\\alpha x)}{\\alpha}\\right]_0^1 = \\frac{1 - \\cos\\alpha}{\\alpha}\\text{.}$",
+        "$\\mathcal{F}_s\\{f(x)\\} = \\int_0^1 \\sin(\\alpha x)\\,dx = \\left[-\\frac{\\cos(\\alpha x)}{\\alpha}\\right]_0^1 = \\frac{1 - \\cos\\alpha}{\\alpha}\\text{.}$"
+       ]
+      ],
+      [
+       "b",
+       [
         "역변환 공식에 대입하면 $\\frac{2}{\\pi}\\int_0^\\infty \\frac{1 - \\cos\\alpha}{\\alpha}\\sin(\\alpha x)\\,d\\alpha\\text{.}$"
        ]
       ]

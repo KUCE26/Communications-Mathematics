@@ -735,12 +735,14 @@ def _c():
     assert (0 + 0)/2 == 0 and EQ((pi + 0)/2, pi/2)
 Q(SE, id="q1", no="1", type=r"비대칭 구간함수 푸리에 급수 · 불연속점 수렴", ref="12.2", mins=8, topics=[1, 2],
   types=['12-fs', '12-half'],
-  stem=r"구간 $-\pi < x < \pi$에서 $f(x) = \begin{cases} 0, & -\pi < x < 0 \\ x, & 0 < x < \pi \end{cases}$의 푸리에 급수를 구하고, 이 급수가 $x = 0$과 $x = \pi$에서 수렴하는 값을 각각 구하시오.",
-  parts=[],
-  answer=[("", r"$f(x) \sim \frac{\pi}{4} + \sum_{n=1}^{\infty}\left[\frac{(-1)^n - 1}{\pi n^2}\cos nx + \frac{(-1)^{n+1}}{n}\sin nx\right]$, $\quad x=0$에서 $0$, $x=\pi$에서 $\frac{\pi}{2}$")],
-  solution=[("", [r"$a_0 = \frac{1}{\pi}\int_0^\pi x\,dx = \frac{\pi}{2} \implies \frac{a_0}{2} = \frac{\pi}{4}$.",
-                   r"$a_n = \frac{1}{\pi}\int_0^\pi x\cos(nx)\,dx = \frac{(-1)^n - 1}{\pi n^2}$, $b_n = \frac{1}{\pi}\int_0^\pi x\sin(nx)\,dx = \frac{(-1)^{n+1}}{n}$.",
-                   r"디리클레 수렴 정리에 의해: $x=0$에서는 연속이므로 $0$, $x=\pi$에서는 좌극한 $\pi$와 우극한 $0$의 평균인 $\frac{\pi + 0}{2} = \frac{\pi}{2}$로 수렴합니다."])],
+  stem=r"구간 $-\pi < x < \pi$에서 $f(x) = \begin{cases} 0, & -\pi < x < 0 \\ x, & 0 < x < \pi \end{cases}$에 대하여",
+  parts=[("a", r"$f$의 푸리에 급수를 구하시오. [6점]"),
+         ("b", r"이 급수가 $x = 0$과 $x = \pi$에서 수렴하는 값을 각각 구하시오. [4점]")],
+  answer=[("a", r"$f(x) \sim \frac{\pi}{4} + \sum_{n=1}^{\infty}\left[\frac{(-1)^n - 1}{\pi n^2}\cos nx + \frac{(-1)^{n+1}}{n}\sin nx\right]$"),
+          ("b", r"$x=0$에서 $0$, $x=\pi$에서 $\frac{\pi}{2}$")],
+  solution=[("a", [r"$a_0 = \frac{1}{\pi}\int_0^\pi x\,dx = \frac{\pi}{2} \implies \frac{a_0}{2} = \frac{\pi}{4}$.",
+                   r"$a_n = \frac{1}{\pi}\int_0^\pi x\cos(nx)\,dx = \frac{(-1)^n - 1}{\pi n^2}$, $b_n = \frac{1}{\pi}\int_0^\pi x\sin(nx)\,dx = \frac{(-1)^{n+1}}{n}$."]),
+            ("b", [r"디리클레 수렴 정리에 의해: $x=0$에서는 연속이므로 $0$, $x=\pi$에서는 좌극한 $\pi$와 우극한 $0$의 평균인 $\frac{\pi + 0}{2} = \frac{\pi}{2}$로 수렴합니다."])],
   check=_c)
 
 
@@ -750,11 +752,13 @@ def _c():
     assert EQ(integrate(1/(1 + x**2), (x, -oo, oo)), pi)
 Q(SE, id="q2", no="2", type=r"단측 지수함수 푸리에 변환", ref="15.4", mins=8, topics=[4],
   types=['15-ftrans'],
-  stem=r"$f(x) = \begin{cases} e^{-x}, & x > 0 \\ 0, & x < 0 \end{cases}$의 푸리에 변환 $\mathcal{F}\{f(x)\}$를 구하고, $x = 0$에서의 푸리에 역변환 식을 이용해 $\displaystyle\int_{-\infty}^{\infty} \frac{d\alpha}{1 + \alpha^2}$의 값을 구하시오.",
-  parts=[],
-  answer=[("", r"$F(\alpha) = \frac{1 + i\alpha}{1 + \alpha^2}$, $\quad$ 적분값 $= \pi$")],
-  solution=[("", [r"$F(\alpha) = \int_0^\infty e^{-(1 - i\alpha)x}\,dx = \frac{1}{1 - i\alpha} = \frac{1 + i\alpha}{1 + \alpha^2}$.",
-                   r"$x=0$에서 불연속 평균값은 $\frac{f(0^+)+f(0^-)}{2} = \frac{1}{2}$이므로 역변환 식에서:",
+  stem=r"$f(x) = \begin{cases} e^{-x}, & x > 0 \\ 0, & x < 0 \end{cases}$에 대하여",
+  parts=[("a", r"푸리에 변환 $\mathcal{F}\{f(x)\}$를 구하시오. [5점]"),
+         ("b", r"$x = 0$에서의 푸리에 역변환 식을 이용해 $\displaystyle\int_{-\infty}^{\infty} \frac{d\alpha}{1 + \alpha^2}$의 값을 구하시오. [5점]")],
+  answer=[("a", r"$F(\alpha) = \frac{1 + i\alpha}{1 + \alpha^2}$"),
+          ("b", r"적분값 $= \pi$")],
+  solution=[("a", [r"$F(\alpha) = \int_0^\infty e^{-(1 - i\alpha)x}\,dx = \frac{1}{1 - i\alpha} = \frac{1 + i\alpha}{1 + \alpha^2}$."]),
+            ("b", [r"$x=0$에서 불연속 평균값은 $\frac{f(0^+)+f(0^-)}{2} = \frac{1}{2}$이므로 역변환 식에서:",
                    r"$\frac{1}{2} = \frac{1}{2\pi}\int_{-\infty}^\infty \frac{1 + i\alpha}{1 + \alpha^2}\,d\alpha \implies \int_{-\infty}^\infty \frac{d\alpha}{1 + \alpha^2} = \pi$."])],
   check=_c)
 
@@ -762,13 +766,18 @@ Q(SE, id="q2", no="2", type=r"단측 지수함수 푸리에 변환", ref="15.4",
 def _c():
     A = symbols('A', positive=True)
     assert EQ(integrate(sin(A*x), (x, 0, 1)) - (1 - cos(A))/A, 0)
+    x0 = mp.mpf('0.5')
+    v = 2/mp.pi*mp.quadosc(lambda a: (1 - mp.cos(a))/a*mp.sin(a*x0), [0, mp.inf], period=2*mp.pi/x0)
+    assert abs(v - 1) < 1e-8                # (b) 역변환 식이 0<x<1 에서 1
 Q(SE, id="q3", no="3", type=r"푸리에 사인 변환 · 역변환 표현", ref="15.4", mins=7, topics=[3, 4],
   types=['15-fint', '15-ftrans'],
-  stem=r"$x > 0$에서 정의된 $f(x) = \begin{cases} 1, & 0 < x < 1 \\ 0, & x > 1 \end{cases}$의 푸리에 사인 변환 $\mathcal{F}_s\{f(x)\}$와 역변환 적분식을 쓰시오.",
-  parts=[],
-  answer=[("", r"$\mathcal{F}_s\{f(x)\} = \frac{1 - \cos\alpha}{\alpha}$, $\quad f(x) \sim \frac{2}{\pi}\int_0^\infty \frac{1 - \cos\alpha}{\alpha}\sin(\alpha x)\,d\alpha$")],
-  solution=[("", [r"$\mathcal{F}_s\{f(x)\} = \int_0^1 \sin(\alpha x)\,dx = \left[-\frac{\cos(\alpha x)}{\alpha}\right]_0^1 = \frac{1 - \cos\alpha}{\alpha}$.",
-                   r"역변환 공식에 대입하면 $\frac{2}{\pi}\int_0^\infty \frac{1 - \cos\alpha}{\alpha}\sin(\alpha x)\,d\alpha$."])],
+  stem=r"$x > 0$에서 정의된 $f(x) = \begin{cases} 1, & 0 < x < 1 \\ 0, & x > 1 \end{cases}$에 대하여",
+  parts=[("a", r"푸리에 사인 변환 $\mathcal{F}_s\{f(x)\}$를 구하시오. [6점]"),
+         ("b", r"역변환 적분식을 쓰시오. [4점]")],
+  answer=[("a", r"$\mathcal{F}_s\{f(x)\} = \frac{1 - \cos\alpha}{\alpha}$"),
+          ("b", r"$f(x) \sim \frac{2}{\pi}\int_0^\infty \frac{1 - \cos\alpha}{\alpha}\sin(\alpha x)\,d\alpha$")],
+  solution=[("a", [r"$\mathcal{F}_s\{f(x)\} = \int_0^1 \sin(\alpha x)\,dx = \left[-\frac{\cos(\alpha x)}{\alpha}\right]_0^1 = \frac{1 - \cos\alpha}{\alpha}$."]),
+            ("b", [r"역변환 공식에 대입하면 $\frac{2}{\pi}\int_0^\infty \frac{1 - \cos\alpha}{\alpha}\sin(\alpha x)\,d\alpha$."])],
   check=_c)
 
 
