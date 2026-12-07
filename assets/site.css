@@ -496,3 +496,15 @@ noscript p { padding: 20px; text-align: center; color: var(--amber); }
 .bk-paper .pb-ck[aria-pressed="true"] { background: var(--ok); border-color: var(--ok); }
 .bk-paper .pb-ck[aria-pressed="true"]::after { border-color: var(--paper); }
 .bk-paper .pb-float { border: 1px solid var(--paper-ink); border-radius: var(--r); background: var(--paper); box-shadow: var(--shadow-book); }
+/* 한 쪽 = 화면 하나(.bk-fit-sheet)일 때: 비교 막대를 띄우지 않고 쪽 넘김 막대 바로 위 한 줄로 둔다.
+   떠 있으면 쪽 넘김 버튼을 가린다(휴대폰에서는 전부). 줄 높이만큼은 쪽 나눔(pages.js)이 알아서 덜 담는다.
+   종이 안에서 스크롤하는 쪽(.bk-scroll)에서는 내용 끝에 놓이고, 아래에 붙은 쪽 넘김 막대보다 위로 올라오지 않는다(z-index) */
+@media screen {
+  .bk-fit-sheet > .pb-float { position: static; z-index: auto; justify-content: flex-end; margin: auto clamp(18px, 4.5vw, 56px) 0; padding: 6px 0; border-width: 1px 0 0; border-color: var(--paper-rule); border-radius: 0; background: none; box-shadow: none; }
+  .bk-fit-sheet > .pb-float .pb-total { margin-right: auto; }
+  .bk-fit-sheet > .pb-float:not([hidden]) ~ .bk-pager { margin-top: 0; }
+  .pb-compare .bk-fit-sheet main { padding-bottom: 0; }   /* 떠 있는 막대 자리로 비워 두던 여백 */
+}
+@media screen and (max-width: 560px) {
+  .bk-fit-sheet > .pb-float { margin-left: 14px; margin-right: 14px; }
+}
