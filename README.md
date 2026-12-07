@@ -138,7 +138,8 @@ bank.html           문제 은행 (?level=1..4)
 mock.html           모의고사 (?set=1~5 → A~E세트)
 login.html          예전 로그인 주소 → 대시보드로 넘기기만 해요
 assets/
-  site.css          개념·문제 은행·모의고사 공통 스타일
+  book.css          KUCE26 공통 책 양식 정본의 사본 (v2.0.0 「모던 클래식」 · 다른 사이트와 같은 파일이라 직접 고치지 않아요)
+  site.css          개념·문제 은행·모의고사 공통 스타일 (맨 끝 「책 양식」 절은 풀이 행동강령용 · 색은 book.css 토큰으로만)
   common.js         수식 렌더링(KaTeX), 풀이 기록 저장 (이 브라우저), 예전 계정별 기록 합치기
   bank.js           문제 은행 화면
   concepts.js       유형별 연습 문제 · 행동강령 링크, 목차 표시
@@ -147,7 +148,7 @@ assets/
   mock.js           모의고사 화면 (세트 탭, 풀이 시간, 기록, 출제 구성표, 문항 바로가기)
   problems.js       문제 데이터 (자동 생성)
   mock-problems.js  모의고사 데이터 (자동 생성)
-  img/              고려대 엠블럼, 본관 배경 사진, 파비콘
+  img/              고려대 엠블럼, 본관 사진(책 양식 v2.0.0부터 배경에 쓰지 않고 파일만 둬요), 파비콘
 tools/              문제 원본(level*.py, mock_sets.py)과 정답 검증·빌드 스크립트(build.py, devcheck.py), 인쇄용 PDF(print_sets.py), 풀이 행동강령(playbook_content.py → make_playbook.py), 파비콘 만들기(make_icons.py)
 ```
 
