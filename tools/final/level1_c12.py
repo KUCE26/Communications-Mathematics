@@ -123,16 +123,15 @@ P(id="F1-39", ch=12, sec="12.2", type="12-fs",
 
 
 def _c():
-    f_right = pi - x
-    assert (0 + limit(f_right, x, 0, '+'))/2 == pi/2
-    assert (limit(f_right, x, pi, '-') + 0)/2 == 0
+    assert (-2 + limit(x**2, x, 0, '+'))/2 == -1
+    assert (limit(x**2, x, pi, '-') + (-2))/2 == (pi**2 - 2)/2
 P(id="F1-40", ch=12, sec="12.2", type="12-fs",
   src=r"Zill 12.2 수렴 정리 · 새 문제",
-  q=r"$f(x)=\begin{cases}0,&-\pi<x<0\\\pi-x,&0\le x<\pi\end{cases}$ 의 푸리에 급수가 (a) $x=0$, (b) $x=\pi$ 에서 수렴하는 값을 각각 구하시오.",
+  q=r"$f(x)=\begin{cases}-2,&-\pi<x<0\\x^2,&0\le x<\pi\end{cases}$ 의 푸리에 급수가 (a) $x=0$, (b) $x=\pi$ 에서 수렴하는 값을 각각 구하시오.",
   hint=r"불연속점에서는 $\frac{f(x+)+f(x-)}{2}$ 로 수렴해요. 끝점 $x=\pi$ 에서는 주기 확장한 함수의 $f(\pi-)$ 와 $f(-\pi+)$ 의 평균이에요.",
-  ans=r"(a) $\dfrac\pi2$  (b) $0$",
-  sol=[r"(a) $f(0-)=0$, $f(0+)=\pi$ → $\frac{0+\pi}{2}=\frac\pi2$",
-       r"(b) $f(\pi-)=0$, 주기 확장에서 $f(\pi+)=f(-\pi+)=0$ → $0$ (끝점에서 연속)"],
+  ans=r"(a) $-1$  (b) $\dfrac{\pi^2-2}{2}$",
+  sol=[r"(a) $f(0-)=-2$, $f(0+)=0$ → $\frac{-2+0}{2}=-1$",
+       r"(b) $f(\pi-)=\pi^2$, 주기 확장에서 $f(\pi+)=f(-\pi+)=-2$ → $\frac{\pi^2-2}{2}$"],
   check=_c)
 
 
@@ -153,14 +152,14 @@ P(id="F1-41", ch=12, sec="12.2", type="12-fs",
 
 
 def _c():
-    assert EQ(integrate(x*sin(nn*pi*x/2), (x, 0, 2)), 4*(-1)**(nn + 1)/(nn*pi))
+    assert EQ(integrate(x*sin(nn*pi*x/3), (x, 0, 3))*R(2, 3), 6*(-1)**(nn + 1)/(nn*pi))
 P(id="F1-42", ch=12, sec="12.2", type="12-fs",
   src=r"Zill 12.2 기본 공식 · 새 문제",
-  q=r"$f(x)=x\ (-2<x<2)$ 의 푸리에 급수를 구하시오. ($p=2$)",
-  hint=r"기함수라 $b_n=\frac2p\int_0^pf(x)\sin\frac{n\pi x}{p}\,dx$ 만 구해요. $p=2$ 예요.",
-  ans=r"$x\sim\dfrac4\pi\sum_{n=1}^\infty\dfrac{(-1)^{n+1}}{n}\sin\dfrac{n\pi x}{2}$",
+  q=r"$f(x)=x\ (-3<x<3)$ 의 푸리에 급수를 구하시오. ($p=3$)",
+  hint=r"기함수라 $b_n=\frac2p\int_0^pf(x)\sin\frac{n\pi x}{p}\,dx$ 만 구해요. $p=3$ 이에요.",
+  ans=r"$x\sim\dfrac6\pi\sum_{n=1}^\infty\dfrac{(-1)^{n+1}}{n}\sin\dfrac{n\pi x}{3}$",
   sol=[r"기함수 → $a_0=a_n=0$",
-       r"$b_n=\int_0^2x\sin\frac{n\pi x}{2}\,dx=\left[-\frac{2x}{n\pi}\cos\frac{n\pi x}{2}\right]_0^2+\left[\frac{4}{n^2\pi^2}\sin\frac{n\pi x}{2}\right]_0^2=-\frac{4\cos n\pi}{n\pi}=\frac{4(-1)^{n+1}}{n\pi}$"],
+       r"$b_n=\frac23\int_0^3x\sin\frac{n\pi x}{3}\,dx=\frac23\left(\left[-\frac{3x}{n\pi}\cos\frac{n\pi x}{3}\right]_0^3+\left[\frac{9}{n^2\pi^2}\sin\frac{n\pi x}{3}\right]_0^3\right)=\frac23\cdot\left(-\frac{9\cos n\pi}{n\pi}\right)=\frac{6(-1)^{n+1}}{n\pi}$"],
   check=_c)
 
 

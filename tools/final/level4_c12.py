@@ -6,17 +6,18 @@ c = symbols('c', real=True)
 
 # ───────── 12.1 직교함수 ─────────
 def _c():
-    g = sin(x) + sin(2*x) + sin(3*x)
-    assert integrate(g**2, (x, 0, pi)) == 3*pi/2
-    assert integrate(sin(x)*sin(2*x), (x, 0, pi)) == 0 and integrate(sin(nn*x)**2, (x, 0, pi)) == pi/2
+    g = 2*sin(x) - 3*sin(2*x) + sin(3*x)
+    assert integrate(g**2, (x, 0, pi)) == 7*pi
+    a_, b_ = symbols('a_ b_', real=True)
+    assert EQ(integrate((a_*sin(x) + b_*sin(2*x))**2, (x, 0, pi)), (a_**2 + b_**2)*pi/2)
 P(id="F4-31", ch=12, sec="12.1", type="12-ortho",
-  src=r"숙제 12.1 #17 유형 · 새 문제",
-  q=r"$\{\phi_n(x)\}$ 가 구간 $[a,b]$ 에서 직교집합일 때 $m\ne n$ 이면 $\|\phi_m+\phi_n\|^2=\|\phi_m\|^2+\|\phi_n\|^2$ 임을 보이고, 이를 이용해 구간 $[0,\pi]$ 에서 $\|\sin x+\sin2x+\sin3x\|$ 를 구하시오.",
-  hint=r"$\|f\|^2=(f,f)$ 를 전개하면 교차항 $2(\phi_m,\phi_n)$ 이 직교성으로 사라져요. $\|\sin nx\|^2=\frac\pi2$.",
-  ans=r"$\|\sin x+\sin2x+\sin3x\|=\sqrt{\dfrac{3\pi}{2}}$",
-  sol=[r"$\|\phi_m+\phi_n\|^2=\int_a^b(\phi_m^2+2\phi_m\phi_n+\phi_n^2)\,dx=\|\phi_m\|^2+2(\phi_m,\phi_n)+\|\phi_n\|^2=\|\phi_m\|^2+\|\phi_n\|^2$",
+  src=r"Zill 12.1 연습문제 유형 · 숫자 바꾼 문제",
+  q=r"$\{\phi_n(x)\}$ 가 구간 $[a,b]$ 에서 직교집합일 때, $m\ne n$ 이고 $a_1,\ a_2$ 가 실수이면 $\|a_1\phi_m+a_2\phi_n\|^2=a_1^2\|\phi_m\|^2+a_2^2\|\phi_n\|^2$ 임을 보이고, 이를 이용해 구간 $[0,\pi]$ 에서 $\|2\sin x-3\sin2x+\sin3x\|$ 를 구하시오.",
+  hint=r"$\|f\|^2=(f,f)$ 를 전개하면 교차항 $2a_1a_2(\phi_m,\phi_n)$ 이 직교성으로 사라져요. $\|\sin nx\|^2=\frac\pi2$.",
+  ans=r"$\|2\sin x-3\sin2x+\sin3x\|=\sqrt{7\pi}$",
+  sol=[r"$\|a_1\phi_m+a_2\phi_n\|^2=\int_a^b(a_1^2\phi_m^2+2a_1a_2\phi_m\phi_n+a_2^2\phi_n^2)\,dx=a_1^2\|\phi_m\|^2+2a_1a_2(\phi_m,\phi_n)+a_2^2\|\phi_n\|^2$, 가운데 항은 $0$",
        r"$\{\sin nx\}$ 는 $[0,\pi]$ 에서 직교집합이고 $\|\sin nx\|^2=\frac\pi2$. 같은 계산을 세 항에 적용하면 교차항이 모두 $0$",
-       r"$\|\sin x+\sin2x+\sin3x\|^2=3\cdot\frac\pi2$ → $\sqrt{\frac{3\pi}2}$"],
+       r"$\|2\sin x-3\sin2x+\sin3x\|^2=(4+9+1)\cdot\frac\pi2=7\pi$ → $\sqrt{7\pi}$"],
   check=_c)
 
 
@@ -72,19 +73,19 @@ P(id="F4-34", ch=12, sec="12.1", type="12-ortho",
 
 # ───────── 12.2 푸리에 급수 ─────────
 def _c():
-    assert 1/pi*integrate(x**2, (x, 0, 2*pi)) == 8*pi**2/3
-    assert EQ(1/pi*integrate(x**2*cos(nn*x), (x, 0, 2*pi)), 4/nn**2)
-    assert EQ(1/pi*integrate(x**2*sin(nn*x), (x, 0, 2*pi)), -4*pi/nn)
+    assert integrate(x**2, (x, 0, 2)) == R(8, 3)
+    assert EQ(integrate(x**2*cos(nn*pi*x), (x, 0, 2)), 4/(nn**2*pi**2))
+    assert EQ(integrate(x**2*sin(nn*pi*x), (x, 0, 2)), -4/(nn*pi))
     assert abs(mp.zeta(2) - mp.pi**2/6) < 1e-12
 P(id="F4-35", ch=12, sec="12.3", type="12-fs",
-  src=r"숙제 12.3 #35 유형 · 새 문제",
-  q=r"$f(x)=x^2\ (0<x<2\pi)$ 를 주기 $2\pi$ 인 푸리에 급수로 전개하고, 이 급수가 $x=0$ 에서 수렴하는 값을 이용해 $\displaystyle\sum_{n=1}^\infty\frac{1}{n^2}$ 을 구하시오.",
-  hint=r"한 주기 $(0,2\pi)$ 에서 적분해요: $a_n=\frac1\pi\int_0^{2\pi}x^2\cos nx\,dx$, $b_n=\frac1\pi\int_0^{2\pi}x^2\sin nx\,dx$. $x=0$ 은 주기 확장의 불연속점이에요.",
-  ans=r"$f(x)\sim\dfrac{4\pi^2}{3}+\displaystyle\sum_{n=1}^\infty\left(\frac{4}{n^2}\cos nx-\frac{4\pi}{n}\sin nx\right)$, $\ \displaystyle\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}{6}$",
-  sol=[r"$a_0=\frac1\pi\int_0^{2\pi}x^2\,dx=\frac{8\pi^2}{3}$ → 상수항 $\frac{4\pi^2}{3}$",
-       r"$a_n=\frac1\pi\left[\frac{2x\cos nx}{n^2}\right]_0^{2\pi}=\frac{4}{n^2}$, $\ b_n=\frac1\pi\left[-\frac{x^2\cos nx}{n}\right]_0^{2\pi}=-\frac{4\pi}{n}$ (나머지 경계항은 $0$)",
-       r"$x=0$: $f(0+)=0$, $f(0-)=f(2\pi-)=4\pi^2$ → 급수는 $2\pi^2$ 로 수렴",
-       r"$2\pi^2=\frac{4\pi^2}{3}+4\sum\frac{1}{n^2}$ → $\sum\frac1{n^2}=\frac{\pi^2}{6}$"],
+  src=r"Zill 12.3 연습문제 유형 · 숫자 바꾼 문제",
+  q=r"$f(x)=x^2\ (0<x<2)$ 를 주기 $2$ 인 푸리에 급수로 전개하고, 이 급수가 $x=0$ 에서 수렴하는 값을 이용해 $\displaystyle\sum_{n=1}^\infty\frac{1}{n^2}$ 을 구하시오.",
+  hint=r"주기 $2p=2$ 이므로 $p=1$. 한 주기 $(0,2)$ 에서 적분해요: $a_n=\int_0^{2}x^2\cos n\pi x\,dx$, $b_n=\int_0^{2}x^2\sin n\pi x\,dx$. $x=0$ 은 주기 확장의 불연속점이에요.",
+  ans=r"$f(x)\sim\dfrac{4}{3}+\displaystyle\sum_{n=1}^\infty\left(\frac{4}{n^2\pi^2}\cos n\pi x-\frac{4}{n\pi}\sin n\pi x\right)$, $\ \displaystyle\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}{6}$",
+  sol=[r"$a_0=\int_0^{2}x^2\,dx=\frac{8}{3}$ → 상수항 $\frac{4}{3}$",
+       r"$a_n=\left[\frac{2x\cos n\pi x}{n^2\pi^2}\right]_0^{2}=\frac{4}{n^2\pi^2}$, $\ b_n=\left[-\frac{x^2\cos n\pi x}{n\pi}\right]_0^{2}=-\frac{4}{n\pi}$ (나머지 경계항은 $0$)",
+       r"$x=0$: $f(0+)=0$, $f(0-)=f(2-)=4$ → 급수는 $2$ 로 수렴",
+       r"$2=\frac{4}{3}+\frac{4}{\pi^2}\sum\frac{1}{n^2}$ → $\sum\frac1{n^2}=\frac{\pi^2}{6}$"],
   check=_c)
 
 

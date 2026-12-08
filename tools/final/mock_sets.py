@@ -307,16 +307,16 @@ Q(SB, id="q5", no="5", type=r"코시-리만 방정식 · 해석성 판별", ref=
 def _c():
     for nn in (-1, 0, 1):
         for sg in (1, -1):
-            assert EQ(sin(pi/2 + 2*nn*pi + sg*I*log(2 + sqrt(3))), 2)
+            assert EQ(sin(pi/2 + 2*nn*pi + sg*I*log(4 + sqrt(15))), 4)
 Q(SB, id="q6", no="6", type=r"복소 삼각방정식", ref="17.7", mins=8, topics=[8],
   types=['17-trans'],
-  stem=r"복소 방정식 $\sin z = 2$를 만족하는 모든 복소수 $z$를 구하시오.",
+  stem=r"복소 방정식 $\sin z = 4$를 만족하는 모든 복소수 $z$를 구하시오.",
   parts=[],
-  answer=[("", r"$z = \frac{\pi}{2} + 2n\pi \pm i\ln(2 + \sqrt{3})$ ($n \in \mathbb{Z}$)")],
-  solution=[("", [r"$\frac{e^{iz} - e^{-iz}}{2i} = 2 \implies (e^{iz})^2 - 4i e^{iz} - 1 = 0$.",
-                   r"근의 공식에 의해 $e^{iz} = 2i \pm \sqrt{-4 + 1} = (2 \pm \sqrt{3})i$.",
-                   r"$2 \pm \sqrt{3} > 0$이므로 편각은 $\frac{\pi}{2}$입니다.",
-                   r"$iz = \ln(2 \pm \sqrt{3}) + i\left(\frac{\pi}{2} + 2n\pi\right) \implies z = \frac{\pi}{2} + 2n\pi - i\ln(2 \pm \sqrt{3}) = \frac{\pi}{2} + 2n\pi \pm i\ln(2 + \sqrt{3})$."])],
+  answer=[("", r"$z = \frac{\pi}{2} + 2n\pi \pm i\ln(4 + \sqrt{15})$ ($n \in \mathbb{Z}$)")],
+  solution=[("", [r"$\frac{e^{iz} - e^{-iz}}{2i} = 4 \implies (e^{iz})^2 - 8i e^{iz} - 1 = 0$.",
+                   r"근의 공식에 의해 $e^{iz} = 4i \pm \sqrt{-16 + 1} = (4 \pm \sqrt{15})i$.",
+                   r"$4 \pm \sqrt{15} > 0$이므로 편각은 $\frac{\pi}{2}$입니다.",
+                   r"$iz = \ln(4 \pm \sqrt{15}) + i\left(\frac{\pi}{2} + 2n\pi\right) \implies z = \frac{\pi}{2} + 2n\pi - i\ln(4 \pm \sqrt{15})$. $(4-\sqrt{15})(4+\sqrt{15})=1$ 이므로 $z = \frac{\pi}{2} + 2n\pi \pm i\ln(4 + \sqrt{15})$."])],
   check=_c)
 
 
@@ -627,19 +627,22 @@ Q(SD, id="q4", no="4", type=r"음의 실수의 n제곱근", ref="17.2", mins=7, 
 
 
 def _c():
-    u, v = xr**2 + yr**2, 0*xr
+    u, v = xr**2 + yr**2 - 2*xr, 2*yr
+    assert EQ(expand((xr + I*yr)*(xr - I*yr) - 2*(xr - I*yr)) - (u + I*v), 0)
     sol = solve([diff(u, xr) - diff(v, yr), diff(u, yr) + diff(v, xr)], [xr, yr], dict=True)
-    assert sol == [{xr: 0, yr: 0}]
-Q(SD, id="q5", no="5", type=r"절댓값 제곱 함수의 해석성 증명", ref="17.4", mins=8, topics=[6, 7],
+    assert sol == [{xr: 2, yr: 0}]
+    assert (diff(u, xr) + I*diff(v, xr)).subs({xr: 2, yr: 0}) == 2
+Q(SD, id="q5", no="5", type=r"절댓값 제곱이 든 함수의 해석성 증명", ref="17.4", mins=8, topics=[6, 7],
   types=['17-cr', '17-harmonic'],
-  stem=r"함수 $f(z) = |z|^2$에 대하여",
-  parts=[("a", r"미분가능한 점을 모두 찾으시오. [5점]"),
+  stem=r"함수 $f(z) = |z|^2 - 2\bar z$에 대하여",
+  parts=[("a", r"미분가능한 점을 모두 찾고, 그 점에서 $f'(z)$를 구하시오. [5점]"),
          ("b", r"이 함수가 복소평면의 어느 영역에서도 해석적이지 않음을 코시-리만 방정식을 이용해 증명하시오. [5점]")],
-  answer=[("a", r"$z = 0$에서만 미분가능"),
+  answer=[("a", r"$z = 2$에서만 미분가능, $f'(2)=2$"),
           ("b", r"열린 근방을 포함하지 않으므로 nowhere analytic")],
-  solution=[("a", [r"$f(z) = x^2 + y^2 + i(0)$에서 $u = x^2 + y^2, v = 0$.",
-                   r"C-R 방정식: $u_x = 2x = v_y = 0 \implies x=0$, $u_y = 2y = -v_x = 0 \implies y=0$."]),
-            ("b", [r"따라서 $z=0$ 한 점에서만 미분가능하며, 어떤 열린 원판 위에서도 미분가능하지 않으므로 nowhere analytic입니다."])],
+  solution=[("a", [r"$f(z) = x^2 + y^2 - 2(x - iy)$에서 $u = x^2 + y^2 - 2x, v = 2y$.",
+                   r"C-R 방정식: $u_x = 2x - 2 = v_y = 2 \implies x=2$, $u_y = 2y = -v_x = 0 \implies y=0$.",
+                   r"편도함수가 연속이므로 $z=2$에서 미분가능하고 $f'(2) = u_x + iv_x = 2$."]),
+            ("b", [r"따라서 $z=2$ 한 점에서만 미분가능하며, 어떤 열린 원판 위에서도 미분가능하지 않으므로 nowhere analytic입니다."])],
   check=_c)
 
 
