@@ -900,22 +900,22 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "복소 방정식 <span class=\"nw\">$\\sin z = 2$를</span> 만족하는 모든 복소수 <span class=\"nw\">$z$를</span> 구하시오.",
+     "stem": "복소 방정식 <span class=\"nw\">$\\sin z = 4$를</span> 만족하는 모든 복소수 <span class=\"nw\">$z$를</span> 구하시오.",
      "parts": [],
      "answer": [
       [
        "",
-       "$z = \\frac{\\pi}{2} + 2n\\pi \\pm i\\ln(2 + \\sqrt{3})$ (<span class=\"nw\">$n \\in \\mathbb{Z}$)</span>"
+       "$z = \\frac{\\pi}{2} + 2n\\pi \\pm i\\ln(4 + \\sqrt{15})$ (<span class=\"nw\">$n \\in \\mathbb{Z}$)</span>"
       ]
      ],
      "solution": [
       [
        "",
        [
-        "$\\frac{e^{iz} - e^{-iz}}{2i} = 2 \\implies (e^{iz})^2 - 4i e^{iz} - 1 = 0\\text{.}$",
-        "근의 공식에 의해 $e^{iz} = 2i \\pm \\sqrt{-4 + 1} = (2 \\pm \\sqrt{3})i\\text{.}$",
-        "<span class=\"nw\">$2 \\pm \\sqrt{3} > 0$이므로</span> 편각은 <span class=\"nw\">$\\frac{\\pi}{2}$입니다.</span>",
-        "$iz = \\ln(2 \\pm \\sqrt{3}) + i\\left(\\frac{\\pi}{2} + 2n\\pi\\right) \\implies z = \\frac{\\pi}{2} + 2n\\pi - i\\ln(2 \\pm \\sqrt{3}) = \\frac{\\pi}{2} + 2n\\pi \\pm i\\ln(2 + \\sqrt{3})\\text{.}$"
+        "$\\frac{e^{iz} - e^{-iz}}{2i} = 4 \\implies (e^{iz})^2 - 8i e^{iz} - 1 = 0\\text{.}$",
+        "근의 공식에 의해 $e^{iz} = 4i \\pm \\sqrt{-16 + 1} = (4 \\pm \\sqrt{15})i\\text{.}$",
+        "$4 \\pm \\sqrt{15} > 0$이므로 편각은 <span class=\"nw\">$\\frac{\\pi}{2}$입니다.</span>",
+        "$iz = \\ln(4 \\pm \\sqrt{15}) + i\\left(\\frac{\\pi}{2} + 2n\\pi\\right) \\implies z = \\frac{\\pi}{2} + 2n\\pi - i\\ln(4 \\pm \\sqrt{15})\\text{.}$ $(4-\\sqrt{15})(4+\\sqrt{15})=1$ 이므로 $z = \\frac{\\pi}{2} + 2n\\pi \\pm i\\ln(4 + \\sqrt{15})\\text{.}$"
        ]
       ]
      ]
@@ -1853,7 +1853,7 @@ window.CM_MOCK = {
     {
      "id": "q5",
      "no": "5",
-     "type": "절댓값 제곱 함수의 해석성 증명",
+     "type": "절댓값 제곱이 든 함수의 해석성 증명",
      "ref": "17.4",
      "mins": 8,
      "topics": [
@@ -1878,11 +1878,11 @@ window.CM_MOCK = {
        4
       ]
      ],
-     "stem": "함수 <span class=\"nw\">$f(z) = |z|^2$에</span> 대하여",
+     "stem": "함수 $f(z) = |z|^2 - 2\\bar z$에 대하여",
      "parts": [
       [
        "a",
-       "미분가능한 점을 모두 찾으시오. [5점]"
+       "미분가능한 점을 모두 찾고, 그 점에서 <span class=\"nw\">$f'(z)$를</span> 구하시오. [5점]"
       ],
       [
        "b",
@@ -1892,7 +1892,7 @@ window.CM_MOCK = {
      "answer": [
       [
        "a",
-       "<span class=\"nw\">$z = 0$에서만</span> 미분가능"
+       "<span class=\"nw\">$z = 2$에서만</span> 미분가능, $f'(2)=2$"
       ],
       [
        "b",
@@ -1903,14 +1903,15 @@ window.CM_MOCK = {
       [
        "a",
        [
-        "$f(z) = x^2 + y^2 + i(0)$에서 $u = x^2 + y^2, v = 0\\text{.}$",
-        "C-R 방정식: $u_x = 2x = v_y = 0 \\implies x=0\\text{,}$ $u_y = 2y = -v_x = 0 \\implies y=0\\text{.}$"
+        "$f(z) = x^2 + y^2 - 2(x - iy)$에서 $u = x^2 + y^2 - 2x, v = 2y\\text{.}$",
+        "C-R 방정식: $u_x = 2x - 2 = v_y = 2 \\implies x=2\\text{,}$ $u_y = 2y = -v_x = 0 \\implies y=0\\text{.}$",
+        "편도함수가 연속이므로 <span class=\"nw\">$z=2$에서</span> 미분가능하고 $f'(2) = u_x + iv_x = 2\\text{.}$"
        ]
       ],
       [
        "b",
        [
-        "따라서 $z=0$ 한 점에서만 미분가능하며, 어떤 열린 원판 위에서도 미분가능하지 않으므로 nowhere analytic입니다."
+        "따라서 $z=2$ 한 점에서만 미분가능하며, 어떤 열린 원판 위에서도 미분가능하지 않으므로 nowhere analytic입니다."
        ]
       ]
      ]

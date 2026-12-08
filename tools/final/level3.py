@@ -5,13 +5,17 @@
 from lib import *  # noqa: F401,F403
 
 
+def _c():
+    c1, c2 = R(3), R(-5)
+    assert integrate(c1*sin(x)*c2*sin(2*x), (x, 0, pi)) == 0          # 상수배를 해도 내적은 c_m c_n (φ_m, φ_n) = 0
 P(id="F3-01", old="TF-8", ch=12, sec="12.1", type="12-ortho",
-  src=r"Zill 12.1 · 옛 개념 정리 참·거짓 TF-8",
-  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>$\{f_1, f_2, \dots, f_n\}$ ($f_i \ne 0$)이 구간 $[a,b]$에서 직교집합(orthogonal set)이면 정규직교집합(orthonormal set)을 항상 만들 수 있다.",
-  hint=r"직교집합의 각 함수를 자기 노름으로 나누면 되는지, 노름이 $0$ 이 될 수 있는지 생각해요.",
+  src=r"Zill 12.1 · 직교집합의 정의 · 숫자 바꾼 문제",
+  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>$\{\phi_1, \phi_2, \dots\}$ 가 구간 $[a,b]$ 에서 직교집합이면, 각 함수에 $0$ 이 아닌 상수 $c_n$ 을 곱한 $\{c_1\phi_1, c_2\phi_2, \dots\}$ 도 $[a,b]$ 에서 직교집합이다.",
+  hint=r"$m\ne n$ 일 때 $(c_m\phi_m, c_n\phi_n)$ 을 내적의 성질로 정리해 봐요.",
   ans=r"참 (T)",
-  sol=[r"$f_i \ne 0$이고 연속이면 노름 $\|f_i\| > 0$이므로 $\phi_i = f_i / \|f_i\|$로 정규화 가능함."],
-  check=SKIP("정의를 묻는 판별 문제라 기호 계산으로 확인할 것이 없어요"))
+  sol=[r"$m\ne n$ 이면 $(c_m\phi_m,c_n\phi_n)=\int_a^bc_mc_n\phi_m\phi_n\,dx=c_mc_n(\phi_m,\phi_n)=0$ 이므로 여전히 직교해요.",
+       r"$c_n\ne0$ 이라 함수가 $0$ 이 되지도 않아요. 정규화($c_n=\frac{1}{\|\phi_n\|}$)도 이 성질의 한 경우예요."],
+  check=_c)
 
 
 def _c():
@@ -45,13 +49,17 @@ P(id="F3-03", old="b15-2", ch=15, sec="15.4", type="15-ftrans",
   check=_c)
 
 
+def _c():
+    u, v = xr**2 + yr**2, sympify(0)                      # 반례 |z|^2: 원점에서만 C-R 성립
+    assert solve([diff(u, xr) - diff(v, yr), diff(u, yr) + diff(v, xr)], [xr, yr]) == {xr: 0, yr: 0}
 P(id="F3-04", old="TF-1", ch=17, sec="17.4", type="17-cr",
-  src=r"Zill 17.4 · 옛 개념 정리 참·거짓 TF-1",
-  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f$가 영역(domain) $D$의 모든 점에서 미분가능(differentiable)하면 $D$에서 해석적(analytic)이다.",
-  hint=r"영역(domain)은 열린 연결집합이라는 점과 해석성의 정의(한 점의 근방 전체에서 미분가능)를 비교해요.",
-  ans=r"참 (T)",
-  sol=[r"Domain은 열린 연결집합이므로 모든 점의 근방에서도 미분가능함. (한 점이나 직선 위에서만 미분가능하면 F)"],
-  check=SKIP("정의를 비교하는 판별 문제라 기호 계산으로 확인할 것이 없어요"))
+  src=r"Zill 17.4 · 해석성의 정의 · 숫자 바꾼 문제",
+  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f$ 가 한 점 $z_0$ 에서 미분가능하면 $f$ 는 $z_0$ 에서 해석적(analytic)이다.",
+  hint=r"해석성의 정의(그 점의 근방 전체에서 미분가능)와 비교하고, 한 점에서만 미분가능한 함수를 떠올려 봐요.",
+  ans=r"거짓 (F)",
+  sol=[r"$z_0$ 에서 해석적이려면 $z_0$ 의 어떤 근방의 모든 점에서 미분가능해야 해요. 한 점에서의 미분가능성만으로는 부족해요.",
+       r"반례: $f(z)=|z|^2$ 은 $u=x^2+y^2$, $v=0$ 이라 C-R 방정식이 원점에서만 성립해요. $z=0$ 에서 미분가능하지만 해석적인 점은 없어요."],
+  check=_c)
 
 
 def _c():
@@ -74,43 +82,45 @@ P(id="F3-05", old="b17-3", ch=17, sec="17.5", type="17-harmonic",
 
 
 def _c():
-    u = atan(yr/xr)
+    u = exp(-yr)*sin(xr)
     assert EQ(diff(u, xr, 2) + diff(u, yr, 2), 0)
 P(id="F3-06", old="TF-3", ch=17, sec="17.5", type="17-harmonic",
-  src=r"Zill 17.5 · 옛 개념 정리 참·거짓 TF-3",
-  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>실함수 $u(x,y) = \tan^{-1}(y/x)$ ($x>0$)는 조화함수(harmonic function)이다.",
-  hint=r"$u_{xx}+u_{yy}$ 를 직접 계산하거나, $\operatorname{Ln}z$ 의 허수부와 비교해요.",
+  src=r"Zill 17.5 · 조화함수의 정의 · 숫자 바꾼 문제",
+  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>실함수 $u(x,y) = e^{-y}\sin x$ 는 모든 점에서 조화함수(harmonic function)이다.",
+  hint=r"$u_{xx}+u_{yy}$ 를 직접 계산하거나, 전해석함수 $e^{iz}$ 의 허수부와 비교해요.",
   ans=r"참 (T)",
-  sol=[r"$x>0$에서 해석적인 $\text{Ln}\,z = \ln r + i\theta$의 허수부 $\theta = \tan^{-1}(y/x)$이므로 $u_{xx}+u_{yy}=0$ 성립."],
+  sol=[r"$u_{xx}=-e^{-y}\sin x$, $u_{yy}=e^{-y}\sin x$ → $u_{xx}+u_{yy}=0$ 이고 2계 편도함수가 연속이에요.",
+       r"실제로 $e^{iz}=e^{-y}(\cos x+i\sin x)$ 의 허수부라서 조화함수예요."],
   check=_c)
 
 
 def _c():
-    assert log(-1) == pi*I and log((-1)*(-1)) == 0
-    assert log(-1) + log(-1) - log(1) == 2*pi*I         # 반례: 2πi 만큼 차이
+    assert log(-1) == pi*I and (log(-1)).conjugate() == -pi*I     # 반례 z=-1
+    assert EQ(log(1 - I) - (log(1 + I)).conjugate(), 0)            # 음의 실수축 밖에서는 성립
 P(id="F3-07", old="TF-2", ch=17, sec="17.6", type="17-trans",
-  src=r"Zill 17.6 · 옛 개념 정리 참·거짓 TF-2",
-  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>$0$이 아닌 임의의 복소수 $z_1, z_2$에 대해 $\text{Ln}(z_1 z_2) = \text{Ln}(z_1) + \text{Ln}(z_2)$가 항상 성립한다.",
-  hint=r"$z_1=z_2=-1$ 처럼 편각의 합이 $(-\pi,\pi]$ 를 벗어나는 예를 넣어 봐요.",
+  src=r"Zill 17.6 · 로그의 주값 · 숫자 바꾼 문제",
+  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>$0$이 아닌 임의의 복소수 $z$에 대해 $\operatorname{Ln}\bar z = \overline{\operatorname{Ln}z}$ 가 항상 성립한다.",
+  hint=r"$z=-1$ 처럼 $\operatorname{Arg}z=\pi$ 인 음의 실수를 넣어 봐요. 주편각의 범위는 $-\pi<\operatorname{Arg}z\le\pi$ 예요.",
   ans=r"거짓 (F)",
-  sol=[r"주분지 편각 $\text{Arg} \in (-\pi, \pi]$ 제한 때문에 $2\pi i$만큼 차이가 날 수 있음. (예: $z_1 = z_2 = -1$)"],
+  sol=[r"$\operatorname{Ln}z=\ln|z|+i\operatorname{Arg}z$ 이고 $|\bar z|=|z|$ 이므로, 성립하려면 $\operatorname{Arg}\bar z=-\operatorname{Arg}z$ 여야 해요.",
+       r"음의 실수에서는 깨져요. 반례 $z=-1$: $\operatorname{Ln}\bar z=\operatorname{Ln}(-1)=\pi i$ 이지만 $\overline{\operatorname{Ln}(-1)}=-\pi i$. (음의 실수축 밖에서는 성립해요.)"],
   check=_c)
 
 
 def _c():
-    T = 10 + 3*sqrt(11)
-    assert EQ(T*(10 - 3*sqrt(11)), 1)
+    T = 5 + 2*sqrt(6)
+    assert EQ(T*(5 - 2*sqrt(6)), 1)
     for sg in (1, -1):
         for nn in (-1, 0, 2):
-            assert EQ(cos(2*nn*pi + sg*I*log(T)), 10)
+            assert EQ(cos(2*nn*pi + sg*I*log(T)), 5)
 P(id="F3-08", old="b17-4", ch=17, sec="17.7", type="17-trans",
-  src=r"Zill 17.7 · 옛 기말 문제 은행 b17-4 (개념 정리 예상 문제 17-3과 같은 문제)",
-  q=r"방정식 $\cos z = 10$ 을 만족하는 모든 복소수 $z$ 를 구하시오.",
-  hint=r"$\cos z=\frac{e^{iz}+e^{-iz}}{2}$ 에서 $t=e^{iz}$ 로 두면 $t^2-20t+1=0$ 이에요.",
-  ans=r"$z=2n\pi\pm i\ln(10+3\sqrt{11})\ (n\in\mathbb Z)$",
-  sol=[r"$\frac{e^{iz}+e^{-iz}}{2} = 10 \implies (e^{iz})^2 - 20(e^{iz}) + 1 = 0$.",
-       r"$e^{iz} = 10 \pm 3\sqrt{11}$ (두 근의 곱이 $1$ 이므로 서로 역수 관계).",
-       r"$iz = \ln(10 \pm 3\sqrt{11}) + 2n\pi i \implies z = 2n\pi \mp i\ln(10 + 3\sqrt{11})$ ($n \in \mathbb{Z}$), 부호 정리 시 $z = 2n\pi \pm i\ln(10 + 3\sqrt{11})$ 입니다."],
+  src=r"Zill 17.7 · 옛 기말 문제 은행 b17-4 · 숫자 바꾼 문제",
+  q=r"방정식 $\cos z = 5$ 를 만족하는 모든 복소수 $z$ 를 구하시오.",
+  hint=r"$\cos z=\frac{e^{iz}+e^{-iz}}{2}$ 에서 $t=e^{iz}$ 로 두면 $t^2-10t+1=0$ 이에요.",
+  ans=r"$z=2n\pi\pm i\ln(5+2\sqrt{6})\ (n\in\mathbb Z)$",
+  sol=[r"$\frac{e^{iz}+e^{-iz}}{2} = 5 \implies (e^{iz})^2 - 10(e^{iz}) + 1 = 0$.",
+       r"$e^{iz} = 5 \pm 2\sqrt{6}$ (두 근의 곱이 $1$ 이므로 서로 역수 관계).",
+       r"$iz = \ln(5 \pm 2\sqrt{6}) + 2n\pi i \implies z = 2n\pi \mp i\ln(5 + 2\sqrt{6})$ ($n \in \mathbb{Z}$), 부호 정리 시 $z = 2n\pi \pm i\ln(5 + 2\sqrt{6})$ 입니다."],
   check=_c)
 
 
@@ -142,17 +152,17 @@ P(id="F3-10", old="b18-3", ch=18, sec="18.4", type="18-cif",
 
 
 def _c():
-    f = exp(z)/((z - 1)*(z + I)**2)
-    assert abs(complex(1 + I)) > 1                                  # z=-i 는 고리 밖
-    assert EQ(residue(f, z, 1), E/(1 + I)**2)                        # 주부 a_{-1} ≠ 0
-    g = exp(z)/(z + I)**2                                            # f = g/(z-1)
-    assert abs(complex(N(diff(g, z).subs(z, 1)))) > 1e-6             # 해석부의 상수항 g'(1) ≠ 0
+    f = exp(z)/(z**2*(z - 1))
+    s = series(f, z, 0, 1).removeO()
+    assert EQ(s.coeff(z, -2), -1) and EQ(s.coeff(z, -1), -2) and EQ(s.coeff(z, -3), 0)
+    assert EQ(s.coeff(z, 0), -R(5, 2))
 P(id="F3-11", old="TF-6", ch=19, sec="19.3", type="19-laurent",
-  src=r"Zill 19.3 · 옛 개념 정리 참·거짓 TF-6",
-  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f(z) = \dfrac{e^z}{(z-1)(z+i)^2}$를 $0 < |z-1| < 1$에서 로랑 급수 전개하면 해석부와 주부가 모두 존재한다.",
-  hint=r"$z=1$ 이 어떤 특이점인지, $0<|z-1|<1$ 안에 다른 특이점($z=-i$)이 들어오는지 확인해요.",
+  src=r"Zill 19.3 · 로랑 급수의 주부 · 숫자 바꾼 문제",
+  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f(z) = \dfrac{e^z}{z^2(z-1)}$를 $0 < |z| < 1$에서 로랑 급수로 전개하면 주부(principal part)는 항이 정확히 두 개다.",
+  hint=r"$\frac{e^z}{z-1}=-e^z\cdot\frac{1}{1-z}$ 의 매클로린 급수를 처음 몇 항만 구한 뒤 $z^2$ 으로 나눠요.",
   ans=r"참 (T)",
-  sol=[r"$z=1$이 단순극점이므로 주부 $\frac{a_{-1}}{z-1}$가 있고, 나머지 해석함수의 테일러 항들이 해석부를 구성함."],
+  sol=[r"$\frac{e^z}{1-z}=\left(1+z+\frac{z^2}{2}+\cdots\right)(1+z+z^2+\cdots)=1+2z+\frac52z^2+\cdots$",
+       r"$f(z)=-\frac{1}{z^2}\cdot\frac{e^z}{1-z}=-\frac{1}{z^2}-\frac{2}{z}-\frac52-\cdots$ → 주부는 $-\frac1{z^2}-\frac2z$ 두 항이고, 해석부도 있어요."],
   check=_c)
 
 
@@ -171,25 +181,26 @@ P(id="F3-12", old="b19-2", ch=19, sec="19.4", type="19-res",
 
 
 def _c():
-    c = pi/2
-    assert cos(c) == 0 and diff(cos(z), z).subs(z, c) != 0      # cos z 는 1차 영점 → cos²z 는 2차 영점
-    f = cos(z)**2/(z - c)**3
-    assert limit((z - c)*f, z, c) == 1                           # 1차 극점 (3차가 아님)
+    f = sin(z)**2/z**3
+    assert limit(z*f, z, 0) == 1                           # 1차 극점 (3차가 아님)
+    assert limit(z**2*f, z, 0) == 0
 P(id="F3-13", old="TF-5", ch=19, sec="19.4", type="19-res",
-  src=r"Zill 19.4 · 옛 개념 정리 참·거짓 TF-5",
-  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f(z) = \dfrac{\cos^2 z}{(z - \pi/2)^3}$에 대하여 $z = \dfrac{\pi}{2}$는 차수(order)가 $3$인 극점(pole)이다.",
-  hint=r"분자 $\cos^2z$ 가 $z=\frac\pi2$ 에서 몇 차 영점인지 먼저 세요.",
+  src=r"Zill 19.4 · 극점의 차수 · 숫자 바꾼 문제",
+  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f(z) = \dfrac{\sin^2 z}{z^3}$에 대하여 $z = 0$는 차수(order)가 $3$인 극점(pole)이다.",
+  hint=r"분자 $\sin^2z$ 가 $z=0$ 에서 몇 차 영점인지 먼저 세요.",
   ans=r"거짓 (F)",
-  sol=[r"분자 $\cos^2 z$가 $z=\pi/2$에서 2차 영점(zero)을 가지므로 약분되어 <b>1차 극점(simple pole)</b>이 됨."],
+  sol=[r"분자 $\sin^2 z$가 $z=0$에서 2차 영점이므로 분모의 3차 영점과 약분되어 <b>1차 극점(simple pole)</b>이 됨.",
+       r"실제로 $\frac{\sin^2z}{z^3}=\frac{z^2-\frac{z^4}{3}+\cdots}{z^3}=\frac1z-\frac z3+\cdots$"],
   check=_c)
 
 
 P(id="F3-14", old="TF-7", ch=19, sec="19.6", type="19-indent",
-  src=r"Zill 19.6 · 옛 개념 정리 참·거짓 TF-7",
-  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>이상적분 $\displaystyle\int_{-\infty}^{\infty} \frac{x^2 \cos 3x}{(x-1)(x-2)(x-3)}\,dx$는 복소적분(유수정리)을 이용해 계산할 수 있다.",
-  hint=r"분모와 분자의 차수 차이($e^{i\alpha z}$ 꼴은 분모 차수가 $1$ 만 높아도 큰 반원 위 적분이 $0$ 으로 가요)와, 실축 위 극점을 우회 경로로 처리할 수 있는지 봐요.",
+  src=r"Zill 19.6 · 우회 경로 · 숫자 바꾼 문제",
+  q=r"다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>코시 주값 $\displaystyle\text{P.V.}\int_{-\infty}^{\infty} \frac{x \sin 2x}{(x-1)(x+3)}\,dx$ 는 우회 경로와 유수 정리를 이용해 계산할 수 있다.",
+  hint=r"분모와 분자의 차수 차이($e^{i\alpha z}$ 꼴은 분모 차수가 $1$ 만 높아도 큰 반원 위 적분이 $0$ 으로 가요)와, 실축 위 극점이 단순극점인지 봐요.",
   ans=r"참 (T)",
-  sol=[r"분모 차수(3) $-$ 분자 차수(2) $\ge 1$이므로 Jordan's Lemma가 성립하며, 실축 극점은 Indented contour로 계산 가능."],
+  sol=[r"$f(z)=\frac{ze^{2iz}}{(z-1)(z+3)}$ 로 두면 분모 차수(2) $-$ 분자 차수(1) $=1$ 이고 $\alpha=2>0$ 이라 큰 반원 위 적분이 $0$ 으로 가요.",
+       r"실축 위의 $z=1,\ -3$ 은 단순극점이라 작은 반원으로 우회하면 각각 $\pi i\operatorname{Res}$ 만큼 더해져요. 마지막에 허수부를 취하면 돼요."],
   check=SKIP("계산 방법을 쓸 수 있는지 묻는 판별 문제라 기호 계산으로 확인할 것이 없어요"))
 
 
@@ -212,18 +223,18 @@ P(id="F3-15", ch=12, sec="12.1", type="12-ortho",
 
 
 def _c():
-    assert EQ(integrate(x + pi, (x, -pi, pi))/pi, 2*pi)
-    assert integrate((x + pi)*cos(nn*x), (x, -pi, pi)) == 0
-    assert EQ(integrate((x + pi)*sin(nn*x), (x, -pi, pi))/pi, 2*(-1)**(nn + 1)/nn)
+    assert EQ(integrate(pi - 2*x, (x, -pi, pi))/pi, 2*pi)
+    assert integrate((pi - 2*x)*cos(nn*x), (x, -pi, pi)) == 0
+    assert EQ(integrate((pi - 2*x)*sin(nn*x), (x, -pi, pi))/pi, 4*(-1)**nn/nn)
     assert EQ(Sum((-1)**k/(2*k + 1), (k, 0, oo)).doit(), pi/4)
 P(id="F3-16", ch=12, sec="12.2", type="12-fs",
-  src=r"Zill 12.2 연습문제 유형 · 새 문제",
-  q=r"$f(x)=x+\pi\ (-\pi<x<\pi)$ 의 푸리에 급수를 구하시오. 또 (a) 급수가 $x=\pi$ 에서 수렴하는 값과 (b) $x=\frac\pi2$ 를 대입해 얻는 $\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}$ 의 값을 구하시오.",
-  hint=r"$x+\pi$ 에서 $\pi$ 는 상수항, $x$ 는 기함수 부분이에요. $x=\pi$ 는 주기 확장의 불연속점이에요.",
-  ans=r"$x+\pi\sim\pi+2\sum_{n=1}^\infty\dfrac{(-1)^{n+1}}{n}\sin nx$, $\ $ (a) $\pi$ $\ $ (b) $\dfrac\pi4$",
-  sol=[r"$a_0=\frac1\pi\int_{-\pi}^\pi(x+\pi)dx=2\pi$ → 상수항 $\pi$, $\ a_n=0$, $\ b_n=\frac1\pi\int_{-\pi}^\pi x\sin nx\,dx=\frac{2(-1)^{n+1}}{n}$",
-       r"(a) $x=\pi$: $\frac{f(\pi^-)+f(-\pi^+)}{2}=\frac{2\pi+0}{2}=\pi$",
-       r"(b) $x=\frac\pi2$: $\frac{3\pi}2=\pi+2\left(1-\frac13+\frac15-\cdots\right)$ → $\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}=\frac\pi4$"],
+  src=r"Zill 12.2 연습문제 유형 · 숫자 바꾼 문제",
+  q=r"$f(x)=\pi-2x\ (-\pi<x<\pi)$ 의 푸리에 급수를 구하시오. 또 (a) 급수가 $x=\pi$ 에서 수렴하는 값과 (b) $x=\frac\pi2$ 를 대입해 얻는 $\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}$ 의 값을 구하시오.",
+  hint=r"$\pi-2x$ 에서 $\pi$ 는 상수항, $-2x$ 는 기함수 부분이에요. $x=\pi$ 는 주기 확장의 불연속점이에요.",
+  ans=r"$\pi-2x\sim\pi+4\sum_{n=1}^\infty\dfrac{(-1)^{n}}{n}\sin nx$, $\ $ (a) $\pi$ $\ $ (b) $\dfrac\pi4$",
+  sol=[r"$a_0=\frac1\pi\int_{-\pi}^\pi(\pi-2x)dx=2\pi$ → 상수항 $\pi$, $\ a_n=0$, $\ b_n=\frac1\pi\int_{-\pi}^\pi(-2x)\sin nx\,dx=-2\cdot\frac{2(-1)^{n+1}}{n}=\frac{4(-1)^n}{n}$",
+       r"(a) $x=\pi$: $\frac{f(\pi^-)+f(-\pi^+)}{2}=\frac{-\pi+3\pi}{2}=\pi$",
+       r"(b) $x=\frac\pi2$: $f=0$, $n=2k+1$ 에서 $(-1)^n\sin\frac{n\pi}{2}=-(-1)^k$ 이므로 $0=\pi-4\left(1-\frac13+\frac15-\cdots\right)$ → $\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}=\frac\pi4$"],
   check=_c)
 
 
@@ -401,16 +412,18 @@ P(id="F3-28", ch=19, sec="19.3", type="19-laurent",
 
 
 def _c():
-    assert residue(tan(z), z, pi/2) == -1 and residue(tan(z), z, -pi/2) == -1
-    assert NEAR(contour(lambda w: mp.tan(w), 0, 2), complex(-4*pi*I))
+    for c in (pi/2, -pi/2, 3*pi/2, -3*pi/2):
+        assert residue(tan(z), z, c) == -1
+    assert 3*mp.pi/2 < 5 < 5*mp.pi/2
+    assert NEAR(contour(lambda w: mp.tan(w), 0, 5), complex(-8*pi*I))
 P(id="F3-29", ch=19, sec="19.5", type="19-res",
-  src=r"Zill 19.5 연습문제 유형 · 새 문제",
-  q=r"양의 방향 원 $|z|=2$ 에 대하여 $\displaystyle\oint\tan z\,dz$ 를 구하시오.",
-  hint=r"$\tan z=\frac{\sin z}{\cos z}$ 의 극점은 $\cos z=0$ 인 $\frac\pi2+n\pi$. 원 안에는 $\pm\frac\pi2$ 만 있어요. 단순극점 유수는 $\frac{g(z_0)}{h'(z_0)}$.",
-  ans=r"$-4\pi i$",
-  sol=[r"원 안의 극점 $\pm\frac\pi2$ ($\frac{3\pi}2>2$), 모두 단순극점",
-       r"$\operatorname{Res}=\frac{\sin z_0}{-\sin z_0}=-1$ (두 점 모두)",
-       r"$\oint\tan z\,dz=2\pi i(-1-1)=-4\pi i$"],
+  src=r"Zill 19.5 연습문제 유형 · 숫자 바꾼 문제",
+  q=r"양의 방향 원 $|z|=5$ 에 대하여 $\displaystyle\oint\tan z\,dz$ 를 구하시오.",
+  hint=r"$\tan z=\frac{\sin z}{\cos z}$ 의 극점은 $\cos z=0$ 인 $\frac\pi2+n\pi$. $\frac{3\pi}2\approx4.71<5<\frac{5\pi}{2}$ 예요. 단순극점 유수는 $\frac{g(z_0)}{h'(z_0)}$.",
+  ans=r"$-8\pi i$",
+  sol=[r"원 안의 극점 $\pm\frac\pi2,\ \pm\frac{3\pi}2$ (네 개, $\frac{5\pi}2>5$ 는 밖), 모두 단순극점",
+       r"$\operatorname{Res}=\frac{\sin z_0}{-\sin z_0}=-1$ (네 점 모두)",
+       r"$\oint\tan z\,dz=2\pi i\cdot4\cdot(-1)=-8\pi i$"],
   check=_c)
 
 

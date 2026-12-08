@@ -22,16 +22,17 @@ P(id="F1-01", old="b12-1", ch=12, sec="12.2", type="12-fs",
 
 
 def _c():
-    ws = [mp.mpf(2)**(mp.mpf(1)/8) * mp.expj((mp.pi/4 + 2*kk*mp.pi)/4) for kk in range(4)]
+    ws = [mp.mpf(2)**(mp.mpf(1)/4) * mp.expj((mp.pi/6 + 2*kk*mp.pi)/4) for kk in range(4)]
     for w in ws:
-        assert abs(w**4 - (1 + 1j)) < 1e-12
+        assert abs(w**4 - (mp.sqrt(3) + 1j)) < 1e-12
     assert min(abs(a - b) for i, a in enumerate(ws) for b in ws[i+1:]) > 0.5   # 서로 다른 네 근
 P(id="F1-02", old="b17-1", ch=17, sec="17.2", type="17-roots",
-  src=r"Zill 17.2 · 옛 기말 문제 은행 b17-1",
-  q=r"$z = 1+i$ 의 4제곱근을 극형식으로 모두 구하시오.",
-  hint=r"$|1+i|=\sqrt2$, $\operatorname{Arg}(1+i)=\frac\pi4$ 로 극형식을 만든 뒤 $k=0,1,2,3$ 을 대입해요.",
-  ans=r"$w_k=2^{1/8}\left[\cos\frac{\pi/4+2k\pi}{4}+i\sin\frac{\pi/4+2k\pi}{4}\right]\ (k=0,1,2,3)$",
-  sol=[r"$|1+i| = \sqrt{2}$, $\text{Arg}(1+i) = \frac{\pi}{4}$ 이므로 $w_k = (\sqrt{2})^{1/4}\left[\cos\left(\frac{\pi/4 + 2k\pi}{4}\right) + i\sin\left(\frac{\pi/4 + 2k\pi}{4}\right)\right]$ ($k=0,1,2,3$)."],
+  src=r"Zill 17.2 · 옛 기말 문제 은행 b17-1 · 숫자 바꾼 문제",
+  q=r"$z = \sqrt3+i$ 의 4제곱근을 극형식으로 모두 구하시오.",
+  hint=r"$|\sqrt3+i|=2$, $\operatorname{Arg}(\sqrt3+i)=\frac\pi6$ 로 극형식을 만든 뒤 $k=0,1,2,3$ 을 대입해요.",
+  ans=r"$w_k=2^{1/4}\left[\cos\frac{\pi/6+2k\pi}{4}+i\sin\frac{\pi/6+2k\pi}{4}\right]\ (k=0,1,2,3)$",
+  sol=[r"$|\sqrt3+i| = 2$, $\text{Arg}(\sqrt3+i) = \frac{\pi}{6}$ 이므로 $w_k = 2^{1/4}\left[\cos\left(\frac{\pi/6 + 2k\pi}{4}\right) + i\sin\left(\frac{\pi/6 + 2k\pi}{4}\right)\right]$ ($k=0,1,2,3$).",
+       r"편각은 $\frac{\pi}{24},\ \frac{13\pi}{24},\ \frac{25\pi}{24},\ \frac{37\pi}{24}$ 로 $\frac\pi2$ 씩 벌어져요."],
   check=_c)
 
 
@@ -52,15 +53,15 @@ P(id="F1-03", old="b18-1", ch=18, sec="18.2", type="18-cif",
 # ════════════════════════════════════════════════════════════════════
 
 def _c():
-    assert integrate(x**3, (x, -2, 2)) == 0
-    assert EQ(sqrt(integrate(x**2, (x, -2, 2))), 4*sqrt(3)/3)
+    assert integrate(x**5, (x, -3, 3)) == 0
+    assert EQ(sqrt(integrate(x**2, (x, -3, 3))), 3*sqrt(2))
 P(id="F1-04", ch=12, sec="12.1", type="12-ortho",
   src=r"Zill 12.1 기본 공식 · 새 문제",
-  q=r"구간 $[-2,2]$ 에서 $f_1(x)=x$ 와 $f_2(x)=x^2$ 이 직교함을 보이고, 노름 $\|f_1\|$ 을 구하시오.",
-  hint=r"내적 $(f_1,f_2)=\int_{-2}^{2}x\cdot x^2\,dx$ 는 기함수의 적분이에요. $\|f_1\|=\sqrt{\int_{-2}^2 x^2\,dx}$.",
-  ans=r"$(f_1,f_2)=0$, $\ \|f_1\|=\dfrac{4\sqrt3}{3}$",
-  sol=[r"$(f_1,f_2)=\int_{-2}^{2}x^3\,dx=0$ (기함수의 대칭 구간 적분)이므로 직교해요.",
-       r"$\|f_1\|^2=\int_{-2}^{2}x^2\,dx=\frac{16}{3}$ → $\|f_1\|=\frac{4}{\sqrt3}=\frac{4\sqrt3}{3}$"],
+  q=r"구간 $[-3,3]$ 에서 $f_1(x)=x$ 와 $f_2(x)=x^4$ 이 직교함을 보이고, 노름 $\|f_1\|$ 을 구하시오.",
+  hint=r"내적 $(f_1,f_2)=\int_{-3}^{3}x\cdot x^4\,dx$ 는 기함수의 적분이에요. $\|f_1\|=\sqrt{\int_{-3}^3 x^2\,dx}$.",
+  ans=r"$(f_1,f_2)=0$, $\ \|f_1\|=3\sqrt2$",
+  sol=[r"$(f_1,f_2)=\int_{-3}^{3}x^5\,dx=0$ (기함수의 대칭 구간 적분)이므로 직교해요.",
+       r"$\|f_1\|^2=\int_{-3}^{3}x^2\,dx=\frac{2\cdot27}{3}=18$ → $\|f_1\|=3\sqrt2$"],
   check=_c)
 
 
@@ -332,30 +333,30 @@ P(id="F1-24", ch=19, sec="19.2", type="19-laurent",
 
 
 def _c():
-    s3 = series(sin(z)/z**3, z, 0, 4).removeO()
-    assert EQ(s3 - (1/z**2 - R(1, 6) + z**2/120), 0)
-    assert limit(z**2*sin(z)/z**3, z, 0) == 1
+    s3 = series(cos(z)/z**3, z, 0, 2).removeO()
+    assert EQ(s3 - (1/z**3 - 1/(2*z) + z/24), 0)
+    assert limit(z**3*cos(z)/z**3, z, 0) == 1
 P(id="F1-25", ch=19, sec="19.3", type="19-laurent",
-  src=r"Zill 19.3 기본 공식 · 새 문제",
-  q=r"$f(z)=\dfrac{\sin z}{z^3}$ 의 $0<|z|$ 에서의 로랑 급수의 처음 세 항을 쓰고, $z=0$ 이 어떤 특이점인지 쓰시오.",
-  hint=r"$\sin z=z-\frac{z^3}{3!}+\frac{z^5}{5!}-\cdots$ 를 $z^3$ 으로 나눠요.",
-  ans=r"$\dfrac{1}{z^2}-\dfrac16+\dfrac{z^2}{120}-\cdots$, $\ z=0$ 은 2차 극점",
-  sol=[r"$\frac{\sin z}{z^3}=\frac{1}{z^3}\left(z-\frac{z^3}{6}+\frac{z^5}{120}-\cdots\right)=\frac1{z^2}-\frac16+\frac{z^2}{120}-\cdots$",
-       r"주부의 가장 낮은 차수가 $z^{-2}$ 이므로 2차 극점이에요."],
+  src=r"Zill 19.3 기본 공식 · 숫자 바꾼 문제",
+  q=r"$f(z)=\dfrac{\cos z}{z^3}$ 의 $0<|z|$ 에서의 로랑 급수의 처음 세 항을 쓰고, $z=0$ 이 어떤 특이점인지 쓰시오.",
+  hint=r"$\cos z=1-\frac{z^2}{2!}+\frac{z^4}{4!}-\cdots$ 를 $z^3$ 으로 나눠요.",
+  ans=r"$\dfrac{1}{z^3}-\dfrac{1}{2z}+\dfrac{z}{24}-\cdots$, $\ z=0$ 은 3차 극점",
+  sol=[r"$\frac{\cos z}{z^3}=\frac{1}{z^3}\left(1-\frac{z^2}{2}+\frac{z^4}{24}-\cdots\right)=\frac1{z^3}-\frac1{2z}+\frac{z}{24}-\cdots$",
+       r"주부의 가장 낮은 차수가 $z^{-3}$ 이므로 3차 극점이에요."],
   check=_c)
 
 
 def _c():
     z0 = mp.mpf('0.5')
-    assert abs(-1/z0 - mp.nsum(lambda kk: z0**kk, [0, mp.inf]) - 1/(z0*(z0 - 1))) < 1e-12
-    assert EQ(apart(1/(z*(z - 1)), z) - (1/(z - 1) - 1/z), 0)
+    assert abs(-1/(4*z0) - mp.nsum(lambda kk: z0**kk/4**(kk + 2), [0, mp.inf]) - 1/(z0*(z0 - 4))) < 1e-12
+    assert EQ(apart(1/(z*(z - 4)), z) - (1/(4*(z - 4)) - 1/(4*z)), 0)
 P(id="F1-26", ch=19, sec="19.3", type="19-laurent",
-  src=r"Zill 19.3 기본 공식 · 새 문제",
-  q=r"$f(z)=\dfrac{1}{z(z-1)}$ 을 $0<|z|<1$ 에서 로랑 급수로 전개하시오.",
-  hint=r"$\frac{1}{z(z-1)}=-\frac1z\cdot\frac{1}{1-z}$ 로 쓰고 $|z|<1$ 에서 기하급수로 펼쳐요.",
-  ans=r"$-\dfrac1z-\sum_{k=0}^\infty z^k$",
-  sol=[r"$\frac{1}{z(z-1)}=-\frac1z\cdot\frac1{1-z}=-\frac1z\sum_{k=0}^\infty z^k$",
-       r"$=-\frac1z-1-z-z^2-\cdots=-\frac1z-\sum_{k=0}^\infty z^k$"],
+  src=r"Zill 19.3 기본 공식 · 숫자 바꾼 문제",
+  q=r"$f(z)=\dfrac{1}{z(z-4)}$ 을 $0<|z|<4$ 에서 로랑 급수로 전개하시오.",
+  hint=r"$\frac{1}{z(z-4)}=-\frac{1}{4z}\cdot\frac{1}{1-z/4}$ 로 쓰고 $\left|\frac z4\right|<1$ 에서 기하급수로 펼쳐요.",
+  ans=r"$-\dfrac{1}{4z}-\sum_{k=0}^\infty \dfrac{z^k}{4^{k+2}}$",
+  sol=[r"$\frac{1}{z(z-4)}=-\frac{1}{4z}\cdot\frac1{1-z/4}=-\frac{1}{4z}\sum_{k=0}^\infty \frac{z^k}{4^k}$",
+       r"$=-\frac{1}{4z}-\frac1{16}-\frac{z}{64}-\cdots=-\frac{1}{4z}-\sum_{k=0}^\infty \frac{z^k}{4^{k+2}}$"],
   check=_c)
 
 

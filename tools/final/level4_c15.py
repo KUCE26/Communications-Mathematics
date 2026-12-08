@@ -160,20 +160,20 @@ P(id="F4-57", ch=15, sec="15.4", type="15-ftrans",
 
 def _c():
     for x0 in (R(3, 4), R(7, 2)):
-        assert EQ(2/pi*integrate((1 - t)*cos(t*x0), (t, 0, 1)), 2*(1 - cos(x0))/(pi*x0**2))
-    v = mp.quad(lambda u: (mp.sin(u)/u)**2, mp.linspace(0, 200, 41)) + 1/mp.mpf(400)   # 꼬리 ≈ ∫ 1/(2u²)
-    assert abs(v - mp.pi/2) < 1e-4
-    al0 = mp.mpf('0.4')
-    w = mp.quad(lambda u: 2*(1 - mp.cos(u))/(mp.pi*u*u)*mp.cos(al0*u), mp.linspace(0, 400, 161))
-    assert abs(w - (1 - al0)) < 5e-3
+        assert EQ(2/pi*integrate((2 - t)*cos(t*x0), (t, 0, 2)), 2*(1 - cos(2*x0))/(pi*x0**2))
+    v = mp.quad(lambda u: mp.sin(u)**2*mp.cos(u)/(u*u), mp.linspace(0, 400, 161))
+    assert abs(v - mp.pi/4) < 5e-3
+    al0 = mp.mpf('0.6')
+    w = mp.quad(lambda u: 2*(1 - mp.cos(2*u))/(mp.pi*u*u)*mp.cos(al0*u), mp.linspace(0, 400, 161))
+    assert abs(w - (2 - al0)) < 5e-3
 P(id="F4-58", ch=15, sec="15.4", type="15-ftrans",
-  src=r"숙제 15.4 #28 유형 · 새 문제",
-  q=r"적분방정식 $\displaystyle\int_0^\infty f(x)\cos\alpha x\,dx=\begin{cases}1-\alpha,&0\le\alpha\le1\\0,&\alpha>1\end{cases}$ 을 만족하는 $f(x)$ 를 구하고, 이 결과를 이용해 $\displaystyle\int_0^\infty\frac{\sin^2x}{x^2}\,dx=\frac\pi2$ 임을 보이시오.",
-  hint=r"좌변은 $\mathcal F_c\{f\}$ 이므로 역변환 $f(x)=\frac2\pi\int_0^\infty F(\alpha)\cos\alpha x\,d\alpha$ 를 써요. 그다음 주어진 식에 $\alpha=0$ 을 대입하고 $1-\cos x=2\sin^2\frac x2$.",
-  ans=r"$f(x)=\dfrac{2(1-\cos x)}{\pi x^2}$",
-  sol=[r"$f(x)=\frac2\pi\int_0^1(1-\alpha)\cos\alpha x\,d\alpha=\frac2\pi\left[\frac{(1-\alpha)\sin\alpha x}{x}-\frac{\cos\alpha x}{x^2}\right]_0^1=\frac{2(1-\cos x)}{\pi x^2}$",
-       r"$\alpha=0$ 대입: $\int_0^\infty\frac{2(1-\cos x)}{\pi x^2}\,dx=1$ → $\int_0^\infty\frac{1-\cos x}{x^2}\,dx=\frac\pi2$",
-       r"$1-\cos x=2\sin^2\frac x2$, $x=2u$: $\int_0^\infty\frac{2\sin^2u}{4u^2}\cdot2\,du=\int_0^\infty\frac{\sin^2u}{u^2}\,du=\frac\pi2$"],
+  src=r"숙제 15.4 #28 유형 · 숫자 바꾼 문제",
+  q=r"적분방정식 $\displaystyle\int_0^\infty f(x)\cos\alpha x\,dx=\begin{cases}2-\alpha,&0\le\alpha\le2\\0,&\alpha>2\end{cases}$ 을 만족하는 $f(x)$ 를 구하고, 이 결과에 $\alpha=1$ 을 대입해 $\displaystyle\int_0^\infty\frac{\sin^2x\cos x}{x^2}\,dx$ 의 값을 구하시오.",
+  hint=r"좌변은 $\mathcal F_c\{f\}$ 이므로 역변환 $f(x)=\frac2\pi\int_0^\infty F(\alpha)\cos\alpha x\,d\alpha$ 를 써요. 그다음 $1-\cos2x=2\sin^2x$.",
+  ans=r"$f(x)=\dfrac{2(1-\cos2x)}{\pi x^2}=\dfrac{4\sin^2x}{\pi x^2}$, $\ \displaystyle\int_0^\infty\frac{\sin^2x\cos x}{x^2}\,dx=\frac\pi4$",
+  sol=[r"$f(x)=\frac2\pi\int_0^2(2-\alpha)\cos\alpha x\,d\alpha=\frac2\pi\left[\frac{(2-\alpha)\sin\alpha x}{x}-\frac{\cos\alpha x}{x^2}\right]_0^2=\frac{2(1-\cos2x)}{\pi x^2}$",
+       r"$1-\cos2x=2\sin^2x$ 이므로 $f(x)=\frac{4\sin^2x}{\pi x^2}$",
+       r"주어진 식에 $\alpha=1$: $\int_0^\infty\frac{4\sin^2x}{\pi x^2}\cos x\,dx=2-1=1$ → $\int_0^\infty\frac{\sin^2x\cos x}{x^2}\,dx=\frac\pi4$"],
   check=_c)
 
 

@@ -123,12 +123,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.2",
    "type": "17-roots",
-   "src": "Zill 17.2 · 옛 기말 문제 은행 b17-1",
-   "q": "$z = 1+i$ 의 4제곱근을 극형식으로 모두 구하시오.",
-   "hint": "$|1+i|=\\sqrt2$, $\\operatorname{Arg}(1+i)=\\frac\\pi4$ 로 극형식을 만든 뒤 $k=0,1,2,3$ 을 대입해요.",
-   "ans": "$w_k=2^{1/8}\\left[\\cos\\frac{\\pi/4+2k\\pi}{4}+i\\sin\\frac{\\pi/4+2k\\pi}{4}\\right]\\ (k=0,1,2,3)$",
+   "src": "Zill 17.2 · 옛 기말 문제 은행 b17-1 · 숫자 바꾼 문제",
+   "q": "$z = \\sqrt3+i$ 의 4제곱근을 극형식으로 모두 구하시오.",
+   "hint": "$|\\sqrt3+i|=2$, $\\operatorname{Arg}(\\sqrt3+i)=\\frac\\pi6$ 로 극형식을 만든 뒤 $k=0,1,2,3$ 을 대입해요.",
+   "ans": "$w_k=2^{1/4}\\left[\\cos\\frac{\\pi/6+2k\\pi}{4}+i\\sin\\frac{\\pi/6+2k\\pi}{4}\\right]\\ (k=0,1,2,3)$",
    "sol": [
-    "$|1+i| = \\sqrt{2}$, $\\text{Arg}(1+i) = \\frac{\\pi}{4}$ 이므로 $w_k = (\\sqrt{2})^{1/4}\\left[\\cos\\left(\\frac{\\pi/4 + 2k\\pi}{4}\\right) + i\\sin\\left(\\frac{\\pi/4 + 2k\\pi}{4}\\right)\\right]$ ($k=0,1,2,3$)."
+    "$|\\sqrt3+i| = 2$, $\\text{Arg}(\\sqrt3+i) = \\frac{\\pi}{6}$ 이므로 $w_k = 2^{1/4}\\left[\\cos\\left(\\frac{\\pi/6 + 2k\\pi}{4}\\right) + i\\sin\\left(\\frac{\\pi/6 + 2k\\pi}{4}\\right)\\right]$ ($k=0,1,2,3$).",
+    "편각은 $\\frac{\\pi}{24},\\ \\frac{13\\pi}{24},\\ \\frac{25\\pi}{24},\\ \\frac{37\\pi}{24}$ 로 $\\frac\\pi2$ 씩 벌어져요."
    ]
   },
   {
@@ -152,12 +153,12 @@ window.CM_DATA = {
    "sec": "12.1",
    "type": "12-ortho",
    "src": "Zill 12.1 기본 공식 · 새 문제",
-   "q": "구간 $[-2,2]$ 에서 $f_1(x)=x$ 와 $f_2(x)=x^2$ 이 직교함을 보이고, 노름 $\\|f_1\\|$ 을 구하시오.",
-   "hint": "내적 $(f_1,f_2)=\\int_{-2}^{2}x\\cdot x^2\\,dx$ 는 기함수의 적분이에요. $\\|f_1\\|=\\sqrt{\\int_{-2}^2 x^2\\,dx}$.",
-   "ans": "$(f_1,f_2)=0$, $\\ \\|f_1\\|=\\dfrac{4\\sqrt3}{3}$",
+   "q": "구간 $[-3,3]$ 에서 $f_1(x)=x$ 와 $f_2(x)=x^4$ 이 직교함을 보이고, 노름 $\\|f_1\\|$ 을 구하시오.",
+   "hint": "내적 $(f_1,f_2)=\\int_{-3}^{3}x\\cdot x^4\\,dx$ 는 기함수의 적분이에요. $\\|f_1\\|=\\sqrt{\\int_{-3}^3 x^2\\,dx}$.",
+   "ans": "$(f_1,f_2)=0$, $\\ \\|f_1\\|=3\\sqrt2$",
    "sol": [
-    "$(f_1,f_2)=\\int_{-2}^{2}x^3\\,dx=0$ (기함수의 대칭 구간 적분)이므로 직교해요.",
-    "$\\|f_1\\|^2=\\int_{-2}^{2}x^2\\,dx=\\frac{16}{3}$ → $\\|f_1\\|=\\frac{4}{\\sqrt3}=\\frac{4\\sqrt3}{3}$"
+    "$(f_1,f_2)=\\int_{-3}^{3}x^5\\,dx=0$ (기함수의 대칭 구간 적분)이므로 직교해요.",
+    "$\\|f_1\\|^2=\\int_{-3}^{3}x^2\\,dx=\\frac{2\\cdot27}{3}=18$ → $\\|f_1\\|=3\\sqrt2$"
    ]
   },
   {
@@ -469,13 +470,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.3",
    "type": "19-laurent",
-   "src": "Zill 19.3 기본 공식 · 새 문제",
-   "q": "$f(z)=\\dfrac{\\sin z}{z^3}$ 의 $0\\lt |z|$ 에서의 로랑 급수의 처음 세 항을 쓰고, $z=0$ 이 어떤 특이점인지 쓰시오.",
-   "hint": "$\\sin z=z-\\frac{z^3}{3!}+\\frac{z^5}{5!}-\\cdots$ 를 $z^3$ 으로 나눠요.",
-   "ans": "$\\dfrac{1}{z^2}-\\dfrac16+\\dfrac{z^2}{120}-\\cdots$, $\\ z=0$ 은 2차 극점",
+   "src": "Zill 19.3 기본 공식 · 숫자 바꾼 문제",
+   "q": "$f(z)=\\dfrac{\\cos z}{z^3}$ 의 $0\\lt |z|$ 에서의 로랑 급수의 처음 세 항을 쓰고, $z=0$ 이 어떤 특이점인지 쓰시오.",
+   "hint": "$\\cos z=1-\\frac{z^2}{2!}+\\frac{z^4}{4!}-\\cdots$ 를 $z^3$ 으로 나눠요.",
+   "ans": "$\\dfrac{1}{z^3}-\\dfrac{1}{2z}+\\dfrac{z}{24}-\\cdots$, $\\ z=0$ 은 3차 극점",
    "sol": [
-    "$\\frac{\\sin z}{z^3}=\\frac{1}{z^3}\\left(z-\\frac{z^3}{6}+\\frac{z^5}{120}-\\cdots\\right)=\\frac1{z^2}-\\frac16+\\frac{z^2}{120}-\\cdots$",
-    "주부의 가장 낮은 차수가 $z^{-2}$ 이므로 2차 극점이에요."
+    "$\\frac{\\cos z}{z^3}=\\frac{1}{z^3}\\left(1-\\frac{z^2}{2}+\\frac{z^4}{24}-\\cdots\\right)=\\frac1{z^3}-\\frac1{2z}+\\frac{z}{24}-\\cdots$",
+    "주부의 가장 낮은 차수가 $z^{-3}$ 이므로 3차 극점이에요."
    ]
   },
   {
@@ -484,13 +485,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.3",
    "type": "19-laurent",
-   "src": "Zill 19.3 기본 공식 · 새 문제",
-   "q": "$f(z)=\\dfrac{1}{z(z-1)}$ 을 $0\\lt |z|\\lt 1$ 에서 로랑 급수로 전개하시오.",
-   "hint": "$\\frac{1}{z(z-1)}=-\\frac1z\\cdot\\frac{1}{1-z}$ 로 쓰고 $|z|\\lt 1$ 에서 기하급수로 펼쳐요.",
-   "ans": "$-\\dfrac1z-\\sum_{k=0}^\\infty z^k$",
+   "src": "Zill 19.3 기본 공식 · 숫자 바꾼 문제",
+   "q": "$f(z)=\\dfrac{1}{z(z-4)}$ 을 $0\\lt |z|\\lt 4$ 에서 로랑 급수로 전개하시오.",
+   "hint": "$\\frac{1}{z(z-4)}=-\\frac{1}{4z}\\cdot\\frac{1}{1-z/4}$ 로 쓰고 $\\left|\\frac z4\\right|\\lt 1$ 에서 기하급수로 펼쳐요.",
+   "ans": "$-\\dfrac{1}{4z}-\\sum_{k=0}^\\infty \\dfrac{z^k}{4^{k+2}}$",
    "sol": [
-    "$\\frac{1}{z(z-1)}=-\\frac1z\\cdot\\frac1{1-z}=-\\frac1z\\sum_{k=0}^\\infty z^k$",
-    "$=-\\frac1z-1-z-z^2-\\cdots=-\\frac1z-\\sum_{k=0}^\\infty z^k$"
+    "$\\frac{1}{z(z-4)}=-\\frac{1}{4z}\\cdot\\frac1{1-z/4}=-\\frac{1}{4z}\\sum_{k=0}^\\infty \\frac{z^k}{4^k}$",
+    "$=-\\frac{1}{4z}-\\frac1{16}-\\frac{z}{64}-\\cdots=-\\frac{1}{4z}-\\sum_{k=0}^\\infty \\frac{z^k}{4^{k+2}}$"
    ]
   },
   {
@@ -698,12 +699,12 @@ window.CM_DATA = {
    "sec": "12.2",
    "type": "12-fs",
    "src": "Zill 12.2 수렴 정리 · 새 문제",
-   "q": "$f(x)=\\begin{cases}0,&amp;-\\pi\\lt x\\lt 0\\\\\\pi-x,&amp;0\\le x\\lt \\pi\\end{cases}$ 의 푸리에 급수가 (a) $x=0$, (b) $x=\\pi$ 에서 수렴하는 값을 각각 구하시오.",
+   "q": "$f(x)=\\begin{cases}-2,&amp;-\\pi\\lt x\\lt 0\\\\x^2,&amp;0\\le x\\lt \\pi\\end{cases}$ 의 푸리에 급수가 (a) $x=0$, (b) $x=\\pi$ 에서 수렴하는 값을 각각 구하시오.",
    "hint": "불연속점에서는 $\\frac{f(x+)+f(x-)}{2}$ 로 수렴해요. 끝점 $x=\\pi$ 에서는 주기 확장한 함수의 $f(\\pi-)$ 와 $f(-\\pi+)$ 의 평균이에요.",
-   "ans": "(a) $\\dfrac\\pi2$&emsp;(b) $0$",
+   "ans": "(a) $-1$&emsp;(b) $\\dfrac{\\pi^2-2}{2}$",
    "sol": [
-    "(a) $f(0-)=0$, $f(0+)=\\pi$ → $\\frac{0+\\pi}{2}=\\frac\\pi2$",
-    "(b) $f(\\pi-)=0$, 주기 확장에서 $f(\\pi+)=f(-\\pi+)=0$ → $0$ (끝점에서 연속)"
+    "(a) $f(0-)=-2$, $f(0+)=0$ → $\\frac{-2+0}{2}=-1$",
+    "(b) $f(\\pi-)=\\pi^2$, 주기 확장에서 $f(\\pi+)=f(-\\pi+)=-2$ → $\\frac{\\pi^2-2}{2}$"
    ]
   },
   {
@@ -728,12 +729,12 @@ window.CM_DATA = {
    "sec": "12.2",
    "type": "12-fs",
    "src": "Zill 12.2 기본 공식 · 새 문제",
-   "q": "$f(x)=x\\ (-2\\lt x\\lt 2)$ 의 푸리에 급수를 구하시오. ($p=2$)",
-   "hint": "기함수라 $b_n=\\frac2p\\int_0^pf(x)\\sin\\frac{n\\pi x}{p}\\,dx$ 만 구해요. $p=2$ 예요.",
-   "ans": "$x\\sim\\dfrac4\\pi\\sum_{n=1}^\\infty\\dfrac{(-1)^{n+1}}{n}\\sin\\dfrac{n\\pi x}{2}$",
+   "q": "$f(x)=x\\ (-3\\lt x\\lt 3)$ 의 푸리에 급수를 구하시오. ($p=3$)",
+   "hint": "기함수라 $b_n=\\frac2p\\int_0^pf(x)\\sin\\frac{n\\pi x}{p}\\,dx$ 만 구해요. $p=3$ 이에요.",
+   "ans": "$x\\sim\\dfrac6\\pi\\sum_{n=1}^\\infty\\dfrac{(-1)^{n+1}}{n}\\sin\\dfrac{n\\pi x}{3}$",
    "sol": [
     "기함수 → $a_0=a_n=0$",
-    "$b_n=\\int_0^2x\\sin\\frac{n\\pi x}{2}\\,dx=\\left[-\\frac{2x}{n\\pi}\\cos\\frac{n\\pi x}{2}\\right]_0^2+\\left[\\frac{4}{n^2\\pi^2}\\sin\\frac{n\\pi x}{2}\\right]_0^2=-\\frac{4\\cos n\\pi}{n\\pi}=\\frac{4(-1)^{n+1}}{n\\pi}$"
+    "$b_n=\\frac23\\int_0^3x\\sin\\frac{n\\pi x}{3}\\,dx=\\frac23\\left(\\left[-\\frac{3x}{n\\pi}\\cos\\frac{n\\pi x}{3}\\right]_0^3+\\left[\\frac{9}{n^2\\pi^2}\\sin\\frac{n\\pi x}{3}\\right]_0^3\\right)=\\frac23\\cdot\\left(-\\frac{9\\cos n\\pi}{n\\pi}\\right)=\\frac{6(-1)^{n+1}}{n\\pi}$"
    ]
   },
   {
@@ -1287,13 +1288,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.6",
    "type": "17-trans",
-   "src": "Zill 17.6 기본 공식 · 새 문제",
-   "q": "로그의 주값 $\\operatorname{Ln}(-2)$ 와 $\\operatorname{Ln}(1-i)$ 를 구하시오.",
+   "src": "Zill 17.6 기본 공식 · 숫자 바꾼 문제",
+   "q": "로그의 주값 $\\operatorname{Ln}(-3)$ 와 $\\operatorname{Ln}(\\sqrt3-i)$ 를 구하시오.",
    "hint": "$\\operatorname{Ln}z=\\ln|z|+i\\operatorname{Arg}z$, $\\ -\\pi\\lt \\operatorname{Arg}z\\le\\pi$.",
-   "ans": "$\\operatorname{Ln}(-2)=\\ln2+\\pi i$, $\\ \\operatorname{Ln}(1-i)=\\dfrac12\\ln2-\\dfrac\\pi4i$",
+   "ans": "$\\operatorname{Ln}(-3)=\\ln3+\\pi i$, $\\ \\operatorname{Ln}(\\sqrt3-i)=\\ln2-\\dfrac\\pi6i$",
    "sol": [
-    "$|-2|=2$, $\\operatorname{Arg}(-2)=\\pi$ → $\\ln2+\\pi i$",
-    "$|1-i|=\\sqrt2$, $\\operatorname{Arg}(1-i)=-\\frac\\pi4$ → $\\ln\\sqrt2-\\frac\\pi4i=\\frac12\\ln2-\\frac\\pi4i$"
+    "$|-3|=3$, $\\operatorname{Arg}(-3)=\\pi$ → $\\ln3+\\pi i$",
+    "$|\\sqrt3-i|=2$, $\\operatorname{Arg}(\\sqrt3-i)=-\\frac\\pi6$ → $\\ln2-\\frac\\pi6i$"
    ]
   },
   {
@@ -1302,13 +1303,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.6",
    "type": "17-trans",
-   "src": "Zill 17.6 기본 공식 · 새 문제",
-   "q": "$\\ln i$ 의 모든 값과 주값 $\\operatorname{Ln}i$ 를 구하시오.",
-   "hint": "$\\ln z=\\ln|z|+i(\\operatorname{Arg}z+2n\\pi)$. $|i|=1$, $\\operatorname{Arg}i=\\frac\\pi2$.",
-   "ans": "$\\ln i=i\\left(\\dfrac\\pi2+2n\\pi\\right)\\ (n\\in\\mathbb Z)$, $\\ \\operatorname{Ln}i=\\dfrac{\\pi}{2}i$",
+   "src": "Zill 17.6 기본 공식 · 숫자 바꾼 문제",
+   "q": "$\\ln(-i)$ 의 모든 값과 주값 $\\operatorname{Ln}(-i)$ 를 구하시오.",
+   "hint": "$\\ln z=\\ln|z|+i(\\operatorname{Arg}z+2n\\pi)$. $|-i|=1$, $\\operatorname{Arg}(-i)=-\\frac\\pi2$.",
+   "ans": "$\\ln(-i)=i\\left(-\\dfrac\\pi2+2n\\pi\\right)\\ (n\\in\\mathbb Z)$, $\\ \\operatorname{Ln}(-i)=-\\dfrac{\\pi}{2}i$",
    "sol": [
-    "$\\ln|i|=\\ln1=0$, $\\ \\arg i=\\frac\\pi2+2n\\pi$",
-    "$\\ln i=i\\left(\\frac\\pi2+2n\\pi\\right)$, 주값은 $n=0$: $\\frac\\pi2i$"
+    "$\\ln|-i|=\\ln1=0$, $\\ \\arg(-i)=-\\frac\\pi2+2n\\pi$",
+    "$\\ln(-i)=i\\left(-\\frac\\pi2+2n\\pi\\right)$, 주값은 $n=0$: $-\\frac\\pi2i$"
    ]
   },
   {
@@ -1317,13 +1318,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.7",
    "type": "17-trans",
-   "src": "Zill 17.7 기본 공식 · 새 문제",
-   "q": "(a) $\\cos i$ 와 (b) $\\sin\\left(\\dfrac\\pi2+i\\ln2\\right)$ 의 값을 구하시오.",
-   "hint": "$\\cos(iy)=\\cosh y$, $\\ \\sin(x+iy)=\\sin x\\cosh y+i\\cos x\\sinh y$, $\\ \\cosh(\\ln2)=\\frac{2+\\frac12}{2}$.",
-   "ans": "(a) $\\cosh1=\\dfrac{e+e^{-1}}{2}$ $\\quad$ (b) $\\dfrac54$",
+   "src": "Zill 17.7 기본 공식 · 숫자 바꾼 문제",
+   "q": "(a) $\\cos 2i$ 와 (b) $\\sin\\left(\\dfrac\\pi2+i\\ln3\\right)$ 의 값을 구하시오.",
+   "hint": "$\\cos(iy)=\\cosh y$, $\\ \\sin(x+iy)=\\sin x\\cosh y+i\\cos x\\sinh y$, $\\ \\cosh(\\ln3)=\\frac{3+\\frac13}{2}$.",
+   "ans": "(a) $\\cosh2=\\dfrac{e^2+e^{-2}}{2}$ $\\quad$ (b) $\\dfrac53$",
    "sol": [
-    "(a) $\\cos i=\\frac{e^{i\\cdot i}+e^{-i\\cdot i}}{2}=\\frac{e^{-1}+e}{2}=\\cosh1$ (실수이고 $1$ 보다 커요)",
-    "(b) $\\sin\\frac\\pi2\\cosh(\\ln2)+i\\cos\\frac\\pi2\\sinh(\\ln2)=\\cosh(\\ln2)=\\frac{2+1/2}{2}=\\frac54$"
+    "(a) $\\cos 2i=\\frac{e^{i\\cdot 2i}+e^{-i\\cdot 2i}}{2}=\\frac{e^{-2}+e^2}{2}=\\cosh2$ (실수이고 $1$ 보다 커요)",
+    "(b) $\\sin\\frac\\pi2\\cosh(\\ln3)+i\\cos\\frac\\pi2\\sinh(\\ln3)=\\cosh(\\ln3)=\\frac{3+1/3}{2}=\\frac53$"
    ]
   },
   {
@@ -1767,13 +1768,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.3",
    "type": "19-laurent",
-   "src": "Zill 19.3 기본 공식 · 새 문제",
-   "q": "$f(z)=\\dfrac{1}{z(z-1)}$ 을 $0\\lt |z-1|\\lt 1$ 에서 로랑 급수로 전개하시오.",
-   "hint": "중심이 $z=1$ 이에요. $\\frac1z=\\frac{1}{1+(z-1)}$ 을 $|z-1|\\lt 1$ 에서 기하급수로 펼쳐요.",
-   "ans": "$\\dfrac{1}{z-1}-1+(z-1)-(z-1)^2+\\cdots=\\sum_{k=0}^\\infty(-1)^k(z-1)^{k-1}$",
+   "src": "Zill 19.3 기본 공식 · 숫자 바꾼 문제",
+   "q": "$f(z)=\\dfrac{1}{z(z-4)}$ 을 $0\\lt |z-4|\\lt 4$ 에서 로랑 급수로 전개하시오.",
+   "hint": "중심이 $z=4$ 예요. $\\frac1z=\\frac{1}{4+(z-4)}=\\frac14\\cdot\\frac{1}{1+\\frac{z-4}{4}}$ 을 $|z-4|\\lt 4$ 에서 기하급수로 펼쳐요.",
+   "ans": "$\\dfrac{1}{4(z-4)}-\\dfrac1{16}+\\dfrac{z-4}{64}-\\cdots=\\sum_{k=0}^\\infty\\dfrac{(-1)^k(z-4)^{k-1}}{4^{k+1}}$",
    "sol": [
-    "$\\frac{1}{z(z-1)}=\\frac{1}{z-1}\\cdot\\frac{1}{1+(z-1)}=\\frac{1}{z-1}\\sum_{k=0}^\\infty(-1)^k(z-1)^k$",
-    "$=\\frac{1}{z-1}-1+(z-1)-(z-1)^2+\\cdots$"
+    "$\\frac{1}{z(z-4)}=\\frac{1}{z-4}\\cdot\\frac{1}{4}\\cdot\\frac{1}{1+\\frac{z-4}{4}}=\\frac{1}{4(z-4)}\\sum_{k=0}^\\infty\\frac{(-1)^k(z-4)^k}{4^k}$",
+    "$=\\frac{1}{4(z-4)}-\\frac1{16}+\\frac{z-4}{64}-\\frac{(z-4)^2}{256}+\\cdots$"
    ]
   },
   {
@@ -1797,14 +1798,14 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.4",
    "type": "19-res",
-   "src": "Zill 19.4 기본 공식 · 새 문제",
-   "q": "다음 함수의 고립 특이점의 종류를 각각 말하시오.<br>(a) $\\dfrac{\\sin z}{z}$ ($z=0$)&emsp;(b) $\\dfrac{1}{(z-1)^3}$ ($z=1$)&emsp;(c) $e^{1/z}$ ($z=0$)",
+   "src": "Zill 19.4 기본 공식 · 숫자 바꾼 문제",
+   "q": "다음 함수의 고립 특이점의 종류를 각각 말하시오.<br>(a) $\\dfrac{1-\\cos z}{z^2}$ ($z=0$)&emsp;(b) $\\dfrac{1}{(z+2)^4}$ ($z=-2$)&emsp;(c) $\\sin\\dfrac1z$ ($z=0$)",
    "hint": "로랑 급수의 주부를 봐요: 주부 없음 → 제거가능, 유한 개 → 극점, 무한 개 → 본질적 특이점.",
-   "ans": "(a) 제거가능 특이점 $\\quad$ (b) 3차 극점 $\\quad$ (c) 본질적 특이점",
+   "ans": "(a) 제거가능 특이점 $\\quad$ (b) 4차 극점 $\\quad$ (c) 본질적 특이점",
    "sol": [
-    "(a) $\\frac{\\sin z}{z}=1-\\frac{z^2}{6}+\\cdots$ → 주부 없음 → 제거가능",
-    "(b) 주부가 $\\frac{1}{(z-1)^3}$ 한 항 → 3차 극점",
-    "(c) $e^{1/z}=1+\\frac1z+\\frac{1}{2!z^2}+\\cdots$ → 주부가 무한 개 → 본질적 특이점"
+    "(a) $\\frac{1-\\cos z}{z^2}=\\frac12-\\frac{z^2}{24}+\\cdots$ → 주부 없음 → 제거가능",
+    "(b) 주부가 $\\frac{1}{(z+2)^4}$ 한 항 → 4차 극점",
+    "(c) $\\sin\\frac1z=\\frac1z-\\frac{1}{3!z^3}+\\frac{1}{5!z^5}-\\cdots$ → 주부가 무한 개 → 본질적 특이점"
    ]
   },
   {
@@ -1920,15 +1921,16 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.3",
    "type": "12-half",
-   "src": "Zill 12.3 · 옛 기말 문제 은행 b12-2 (개념 정리 예상 문제 12-1과 같은 문제)",
-   "q": "구간 $0 \\lt  x \\lt  L$ 에서 $f(x) = x^2$ 을 푸리에 코사인 급수(FCS)로 전개하고, $x=0$ 과 $x=L$ 을 대입하여 $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^2}$ 과 $\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ 의 합을 구하시오.",
-   "hint": "우함수로 확장해 $p=L$ 로 계수를 구하고, 급수에 $x=0$ 과 $x=L$ 을 넣어요. 상수항은 $\\frac{a_0}{2}$ 예요.",
-   "ans": "$x^2\\sim\\frac{L^2}{3}+\\frac{4L^2}{\\pi^2}\\sum_{n=1}^\\infty\\frac{(-1)^n}{n^2}\\cos\\frac{n\\pi x}{L}$, $\\ \\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}{n^2}=\\frac{\\pi^2}{12}$, $\\ \\sum_{n=1}^\\infty\\frac{1}{n^2}=\\frac{\\pi^2}{6}$",
+   "src": "Zill 12.3 · 옛 기말 문제 은행 b12-2 · 숫자 바꾼 문제",
+   "q": "구간 $0 \\lt  x \\lt  L$ 에서 $f(x) = (L-x)^2$ 을 푸리에 코사인 급수(FCS)로 전개하고, $x=0$ 과 $x=L$ 을 대입하여 $\\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ 과 $\\sum_{n=1}^{\\infty} \\frac{(-1)^{n-1}}{n^2}$ 의 합을 구하시오.",
+   "hint": "우함수로 확장해 $p=L$ 로 계수를 구해요. $u=L-x$ 로 치환하면 $\\cos\\frac{n\\pi x}{L}=(-1)^n\\cos\\frac{n\\pi u}{L}$ 예요. 상수항은 $\\frac{a_0}{2}$ 예요.",
+   "ans": "$(L-x)^2\\sim\\frac{L^2}{3}+\\frac{4L^2}{\\pi^2}\\sum_{n=1}^\\infty\\frac{1}{n^2}\\cos\\frac{n\\pi x}{L}$, $\\ \\sum_{n=1}^\\infty\\frac{1}{n^2}=\\frac{\\pi^2}{6}$, $\\ \\sum_{n=1}^\\infty\\frac{(-1)^{n-1}}{n^2}=\\frac{\\pi^2}{12}$",
    "sol": [
-    "우함수 확장으로 $a_0 = \\frac{2}{L}\\int_0^L x^2\\,dx = \\frac{2L^2}{3}$ (상수항 $\\frac{a_0}{2} = \\frac{L^2}{3}$), $a_n = \\frac{2}{L}\\int_0^L x^2\\cos\\left(\\frac{n\\pi x}{L}\\right)dx = \\frac{4L^2}{n^2\\pi^2}(-1)^n$.",
-    "따라서 $f(x) \\sim \\frac{L^2}{3} + \\frac{4L^2}{\\pi^2}\\sum_{n=1}^{\\infty} \\frac{(-1)^n}{n^2}\\cos\\left(\\frac{n\\pi x}{L}\\right)$.",
-    "• $x=0$: $0 = \\frac{L^2}{3} + \\frac{4L^2}{\\pi^2}\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{n^2} \\implies \\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n^2} = \\frac{\\pi^2}{12}$.",
-    "• $x=L$: $L^2 = \\frac{L^2}{3} + \\frac{4L^2}{\\pi^2}\\sum_{n=1}^{\\infty}\\frac{1}{n^2} \\implies \\sum_{n=1}^{\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}$."
+    "우함수 확장으로 $a_0 = \\frac{2}{L}\\int_0^L (L-x)^2\\,dx = \\frac{2L^2}{3}$ (상수항 $\\frac{a_0}{2} = \\frac{L^2}{3}$).",
+    "$u=L-x$ 로 치환하면 $a_n = \\frac{2}{L}\\int_0^L u^2(-1)^n\\cos\\frac{n\\pi u}{L}\\,du=(-1)^n\\cdot\\frac{4L^2(-1)^n}{n^2\\pi^2}=\\frac{4L^2}{n^2\\pi^2}$.",
+    "따라서 $f(x) \\sim \\frac{L^2}{3} + \\frac{4L^2}{\\pi^2}\\sum_{n=1}^{\\infty} \\frac{1}{n^2}\\cos\\frac{n\\pi x}{L}$.",
+    "• $x=0$ (연속, $f=L^2$): $L^2 = \\frac{L^2}{3} + \\frac{4L^2}{\\pi^2}\\sum_{n=1}^{\\infty}\\frac{1}{n^2} \\implies \\sum_{n=1}^{\\infty}\\frac{1}{n^2} = \\frac{\\pi^2}{6}$.",
+    "• $x=L$ (연속, $f=0$): $0 = \\frac{L^2}{3} + \\frac{4L^2}{\\pi^2}\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{n^2} \\implies \\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n^2} = \\frac{\\pi^2}{12}$."
    ]
   },
   {
@@ -1952,15 +1954,16 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-cr",
-   "src": "Zill 17.5 · 옛 기말 문제 은행 b17-2 (개념 정리 예상 문제 17-2와 같은 문제)",
-   "q": "$f(z) = 3x^2y^2 - i(6x^2y^2)$ 에 대하여 코시-리만(C-R) 방정식을 적용해 미분가능한 점과 해석적인 점의 집합을 구하시오.",
-   "hint": "$u=3x^2y^2,\\ v=-6x^2y^2$ 로 나누고 $u_x=v_y$, $u_y=-v_x$ 를 동시에 만족하는 점을 찾아요. 해석적이려면 그 점의 근방 전체에서 성립해야 해요.",
-   "ans": "미분가능: $x$축과 $y$축 위의 점 ($xy=0$), 해석적인 점: 없음 (nowhere analytic)",
+   "src": "Zill 17.5 · 옛 기말 문제 은행 b17-2 · 숫자 바꾼 문제",
+   "q": "$f(z) = x^3y + i\\,xy^3$ 에 대하여 코시-리만(C-R) 방정식을 적용해 미분가능한 점과 해석적인 점의 집합을 구하시오.",
+   "hint": "$u=x^3y,\\ v=xy^3$ 로 나누고 $u_x=v_y$, $u_y=-v_x$ 를 동시에 만족하는 점을 찾아요. 해석적이려면 그 점의 근방 전체에서 성립해야 해요.",
+   "ans": "미분가능: 원점 $z=0$ 한 점 ($f'(0)=0$), 해석적인 점: 없음 (nowhere analytic)",
    "sol": [
-    "$u = 3x^2y^2$, $v = -6x^2y^2$. $u_x = 6xy^2$, $u_y = 6x^2y$, $v_x = -12xy^2$, $v_y = -12x^2y$.",
-    "• $u_x = v_y \\implies 6xy^2 = -12x^2y \\implies 6xy(y+2x) = 0$.",
-    "• $u_y = -v_x \\implies 6x^2y = 12xy^2 \\implies 6xy(x-2y) = 0$.",
-    "두 조건을 동시에 만족하는 점은 $x=0$ (허수축) 또는 $y=0$ (실수축) 위입니다. 각 점의 열린 근방(open disk)에 C-R 방정식이 성립하지 않는 점이 있으므로 <b>해석적인 점은 없음(nowhere analytic)</b>입니다."
+    "$u = x^3y$, $v = xy^3$. $u_x = 3x^2y$, $u_y = x^3$, $v_x = y^3$, $v_y = 3xy^2$.",
+    "• $u_x = v_y \\implies 3x^2y = 3xy^2 \\implies 3xy(x-y) = 0$.",
+    "• $u_y = -v_x \\implies x^3 = -y^3 \\implies y=-x$.",
+    "$y=-x$ 를 첫 식에 넣으면 $-3x^2\\cdot2x=0$ → $x=0$. 두 조건을 함께 만족하는 점은 원점뿐이고, 편도함수가 연속이라 $z=0$ 에서 미분가능하며 $f'(0)=u_x+iv_x=0$.",
+    "원점의 어떤 열린 근방에서도 다른 점은 미분불가능하므로 <b>해석적인 점은 없음(nowhere analytic)</b>입니다."
    ]
   },
   {
@@ -1969,13 +1972,13 @@ window.CM_DATA = {
    "ch": 18,
    "sec": "18.4",
    "type": "18-cif",
-   "src": "Zill 18.4 · 옛 개념 정리 예상 문제 18-1(a) ((b)는 3단계 코시 적분 공식 문제와 같아요)",
-   "q": "양의 방향 원 $C: |z - 2i| = 4$에 대하여 $\\displaystyle\\oint_C \\frac{z}{z^2 + 9}\\,dz$ 를 계산하시오.",
-   "hint": "특이점 $z=\\pm3i$ 와 중심 $2i$ 사이의 거리를 반지름 $4$ 와 비교해 안에 있는 점만 남겨요.",
-   "ans": "$\\pi i$",
+   "src": "Zill 18.4 · 옛 개념 정리 예상 문제 18-1(a) · 숫자 바꾼 문제",
+   "q": "양의 방향 원 $C: |z - 3i| = 2$에 대하여 $\\displaystyle\\oint_C \\frac{z^2}{z^2 + 16}\\,dz$ 를 계산하시오.",
+   "hint": "특이점 $z=\\pm4i$ 와 중심 $3i$ 사이의 거리를 반지름 $2$ 와 비교해 안에 있는 점만 남겨요.",
+   "ans": "$-4\\pi$",
    "sol": [
-    "특이점 $z = \\pm 3i$ 중 중심 $2i$, 반지름 $4$ 원 내부에 있는 점은 $z = 3i$뿐입니다 ($|-3i - 2i| = 5 > 4$는 외부).",
-    "$f(z) = \\frac{z}{z+3i}$로 두면 $\\oint_C \\frac{f(z)}{z-3i}\\,dz = 2\\pi i\\,f(3i) = 2\\pi i \\cdot \\frac{3i}{6i} = \\mathbf{\\pi i}$."
+    "특이점 $z = \\pm 4i$ 중 중심 $3i$, 반지름 $2$ 원 내부에 있는 점은 $z = 4i$뿐입니다 ($|-4i - 3i| = 7 > 2$는 외부).",
+    "$f(z) = \\frac{z^2}{z+4i}$로 두면 $\\oint_C \\frac{f(z)}{z-4i}\\,dz = 2\\pi i\\,f(4i) = 2\\pi i \\cdot \\frac{-16}{8i} = \\mathbf{-4\\pi}$."
    ]
   },
   {
@@ -1984,13 +1987,13 @@ window.CM_DATA = {
    "ch": 18,
    "sec": "18.4",
    "type": "18-cif",
-   "src": "Zill 18.4 · 옛 기말 문제 은행 b18-2",
-   "q": "반시계 방향 원 $|z| = 2$ 위에서 $\\oint_{|z|=2} \\frac{z^2 - 4z + 4}{z + i}\\,dz$ 를 계산하시오.",
-   "hint": "$z_0=-i$ 가 원 안에 있는지 확인하고, 분자 $f(z)=z^2-4z+4$ 에 코시 적분 공식 $2\\pi i f(z_0)$ 를 써요.",
-   "ans": "$2\\pi(-4+3i)$",
+   "src": "Zill 18.4 · 옛 기말 문제 은행 b18-2 · 숫자 바꾼 문제",
+   "q": "반시계 방향 원 $|z| = 2$ 위에서 $\\oint_{|z|=2} \\frac{z^2 - 3z + 2}{z - i}\\,dz$ 를 계산하시오.",
+   "hint": "$z_0=i$ 가 원 안에 있는지 확인하고, 분자 $f(z)=z^2-3z+2$ 에 코시 적분 공식 $2\\pi i f(z_0)$ 를 써요.",
+   "ans": "$6\\pi+2\\pi i$",
    "sol": [
-    "$z_0 = -i$ 는 $|z|=2$ 내부에 있으며 $f(z) = z^2 - 4z + 4$ 는 해석적입니다.",
-    "코시 적분 공식에 의해 적분값은 $2\\pi i f(-i) = 2\\pi i((-i)^2 - 4(-i) + 4) = 2\\pi i(3 + 4i) = 2\\pi(-4 + 3i)$ 입니다."
+    "$z_0 = i$ 는 $|z|=2$ 내부에 있으며 $f(z) = z^2 - 3z + 2$ 는 해석적입니다.",
+    "코시 적분 공식에 의해 적분값은 $2\\pi i f(i) = 2\\pi i(i^2 - 3i + 2) = 2\\pi i(1 - 3i) = 6\\pi + 2\\pi i$ 입니다."
    ]
   },
   {
@@ -1999,14 +2002,14 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.3",
    "type": "19-laurent",
-   "src": "Zill 19.3 · 옛 기말 문제 은행 b19-1 (개념 정리 예상 문제 19-1과 같은 문제)",
-   "q": "$f(z) = \\frac{8z+1}{z(1-z)}$ 을 부분분수로 나눈 뒤, (a) $0 \\lt  |z| \\lt  1$ 과 (b) $|z| > 1$ 에서 로랑 급수를 구하시오.",
-   "hint": "부분분수 $\\frac1z+\\frac{9}{1-z}$ 로 나눈 뒤, $|z|>1$ 에서는 $\\frac{1}{1-1/z}$ 꼴로 바꿔 공비의 크기가 $1$ 보다 작게 만들어요.",
-   "ans": "(a) $\\frac1z+9\\sum_{k=0}^\\infty z^k$ $\\quad$ (b) $-\\frac8z-9\\sum_{k=2}^\\infty\\frac1{z^k}$",
+   "src": "Zill 19.3 · 옛 기말 문제 은행 b19-1 · 숫자 바꾼 문제",
+   "q": "$f(z) = \\frac{5z+2}{z(1-z)}$ 을 부분분수로 나눈 뒤, (a) $0 \\lt  |z| \\lt  1$ 과 (b) $|z| > 1$ 에서 로랑 급수를 구하시오.",
+   "hint": "부분분수 $\\frac2z+\\frac{7}{1-z}$ 로 나눈 뒤, $|z|>1$ 에서는 $\\frac{1}{1-1/z}$ 꼴로 바꿔 공비의 크기가 $1$ 보다 작게 만들어요.",
+   "ans": "(a) $\\frac2z+7\\sum_{k=0}^\\infty z^k$ $\\quad$ (b) $-\\frac5z-7\\sum_{k=2}^\\infty\\frac1{z^k}$",
    "sol": [
-    "$\\frac{8z+1}{z(1-z)} = \\frac{1}{z} + \\frac{9}{1-z}$.",
-    "• (a) $0 \\lt  |z| \\lt  1$: $|z| \\lt  1$ 이므로 $\\frac{9}{1-z} = 9\\sum_{k=0}^{\\infty} z^k \\implies f(z) = \\frac{1}{z} + 9\\sum_{k=0}^{\\infty} z^k$.",
-    "• (b) $|z| > 1$: $\\left|\\frac{1}{z}\\right| \\lt  1$ 이므로 $\\frac{9}{1-z} = -\\frac{9}{z}\\frac{1}{1 - 1/z} = -\\sum_{k=1}^{\\infty} \\frac{9}{z^k}$. 따라서 $f(z) = \\frac{1}{z} - \\sum_{k=1}^{\\infty} \\frac{9}{z^k} = -\\frac{8}{z} - 9\\sum_{k=2}^{\\infty}\\frac{1}{z^k}$."
+    "$\\frac{5z+2}{z(1-z)} = \\frac{2}{z} + \\frac{7}{1-z}$ ($z=0$ 과 $z=1$ 을 넣어 계수를 구해요).",
+    "• (a) $0 \\lt  |z| \\lt  1$: $|z| \\lt  1$ 이므로 $\\frac{7}{1-z} = 7\\sum_{k=0}^{\\infty} z^k \\implies f(z) = \\frac{2}{z} + 7\\sum_{k=0}^{\\infty} z^k$.",
+    "• (b) $|z| > 1$: $\\left|\\frac{1}{z}\\right| \\lt  1$ 이므로 $\\frac{7}{1-z} = -\\frac{7}{z}\\frac{1}{1 - 1/z} = -\\sum_{k=1}^{\\infty} \\frac{7}{z^k}$. 따라서 $f(z) = \\frac{2}{z} - \\sum_{k=1}^{\\infty} \\frac{7}{z^k} = -\\frac{5}{z} - 7\\sum_{k=2}^{\\infty}\\frac{1}{z^k}$."
    ]
   },
   {
@@ -2109,13 +2112,13 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.3",
    "type": "15-fint",
-   "src": "Zill 15.3 예제 유형 · 새 문제",
-   "q": "$f(x)=e^{-x}\\ (x>0)$ 의 푸리에 사인 적분 표현을 구하고, 이를 이용해 $\\displaystyle\\int_0^\\infty\\frac{\\alpha\\sin\\alpha}{1+\\alpha^2}\\,d\\alpha$ 를 구하시오.",
-   "hint": "사인 적분: $f(x)=\\frac2\\pi\\int_0^\\infty B(\\alpha)\\sin\\alpha x\\,d\\alpha$, $B(\\alpha)=\\int_0^\\infty e^{-x}\\sin\\alpha x\\,dx$. 그다음 $x=1$ 을 넣어요.",
-   "ans": "$e^{-x}=\\dfrac2\\pi\\displaystyle\\int_0^\\infty\\frac{\\alpha\\sin\\alpha x}{1+\\alpha^2}d\\alpha\\ (x>0)$, $\\ \\displaystyle\\int_0^\\infty\\frac{\\alpha\\sin\\alpha}{1+\\alpha^2}d\\alpha=\\frac{\\pi}{2e}$",
+   "src": "Zill 15.3 예제 유형 · 숫자 바꾼 문제",
+   "q": "$f(x)=e^{-5x}\\ (x>0)$ 의 푸리에 사인 적분 표현을 구하고, 이를 이용해 $\\displaystyle\\int_0^\\infty\\frac{\\alpha\\sin\\alpha}{25+\\alpha^2}\\,d\\alpha$ 를 구하시오.",
+   "hint": "사인 적분: $f(x)=\\frac2\\pi\\int_0^\\infty B(\\alpha)\\sin\\alpha x\\,d\\alpha$, $B(\\alpha)=\\int_0^\\infty e^{-5x}\\sin\\alpha x\\,dx$. 그다음 $x=1$ 을 넣어요.",
+   "ans": "$e^{-5x}=\\dfrac2\\pi\\displaystyle\\int_0^\\infty\\frac{\\alpha\\sin\\alpha x}{25+\\alpha^2}d\\alpha\\ (x>0)$, $\\ \\displaystyle\\int_0^\\infty\\frac{\\alpha\\sin\\alpha}{25+\\alpha^2}d\\alpha=\\frac{\\pi}{2e^5}$",
    "sol": [
-    "$B(\\alpha)=\\int_0^\\infty e^{-x}\\sin\\alpha x\\,dx=\\frac{\\alpha}{1+\\alpha^2}$",
-    "$e^{-x}=\\frac2\\pi\\int_0^\\infty\\frac{\\alpha\\sin\\alpha x}{1+\\alpha^2}d\\alpha$, $\\ x=1$: $e^{-1}=\\frac2\\pi\\int_0^\\infty\\frac{\\alpha\\sin\\alpha}{1+\\alpha^2}d\\alpha$ → $\\frac{\\pi}{2e}$"
+    "$B(\\alpha)=\\int_0^\\infty e^{-5x}\\sin\\alpha x\\,dx=\\frac{\\alpha}{25+\\alpha^2}$",
+    "$e^{-5x}=\\frac2\\pi\\int_0^\\infty\\frac{\\alpha\\sin\\alpha x}{25+\\alpha^2}d\\alpha$, $\\ x=1$: $e^{-5}=\\frac2\\pi\\int_0^\\infty\\frac{\\alpha\\sin\\alpha}{25+\\alpha^2}d\\alpha$ → $\\frac{\\pi}{2e^5}$"
    ]
   },
   {
@@ -2681,12 +2684,12 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.3",
    "type": "15-fint",
-   "src": "Zill 15.3 연습문제 유형 · 새 문제",
-   "q": "$f(x)=xe^{-2x}\\ (x>0)$ 의 푸리에 코사인 적분 표현을 구하시오.",
-   "hint": "$\\int_0^\\infty xe^{-(2-i\\alpha)x}\\,dx=\\frac{1}{(2-i\\alpha)^2}$ 의 실수부를 취하면 편해요.",
-   "ans": "$xe^{-2x}=\\dfrac2\\pi\\displaystyle\\int_0^\\infty\\frac{4-\\alpha^2}{(4+\\alpha^2)^2}\\cos\\alpha x\\,d\\alpha$",
+   "src": "Zill 15.3 연습문제 유형 · 숫자 바꾼 문제",
+   "q": "$f(x)=xe^{-3x}\\ (x>0)$ 의 푸리에 코사인 적분 표현을 구하시오.",
+   "hint": "$\\int_0^\\infty xe^{-(3-i\\alpha)x}\\,dx=\\frac{1}{(3-i\\alpha)^2}$ 의 실수부를 취하면 편해요.",
+   "ans": "$xe^{-3x}=\\dfrac2\\pi\\displaystyle\\int_0^\\infty\\frac{9-\\alpha^2}{(9+\\alpha^2)^2}\\cos\\alpha x\\,d\\alpha$",
    "sol": [
-    "$A(\\alpha)=\\int_0^\\infty xe^{-2x}\\cos\\alpha x\\,dx=\\operatorname{Re}\\frac{1}{(2-i\\alpha)^2}=\\operatorname{Re}\\frac{(2+i\\alpha)^2}{(4+\\alpha^2)^2}=\\frac{4-\\alpha^2}{(4+\\alpha^2)^2}$",
+    "$A(\\alpha)=\\int_0^\\infty xe^{-3x}\\cos\\alpha x\\,dx=\\operatorname{Re}\\frac{1}{(3-i\\alpha)^2}=\\operatorname{Re}\\frac{(3+i\\alpha)^2}{(9+\\alpha^2)^2}=\\frac{9-\\alpha^2}{(9+\\alpha^2)^2}$",
     "$f(x)=\\frac2\\pi\\int_0^\\infty A(\\alpha)\\cos\\alpha x\\,d\\alpha$"
    ]
   },
@@ -2833,13 +2836,13 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "Zill 15.3 연습문제 유형 · 새 문제",
-   "q": "적분방정식 $\\displaystyle\\int_0^\\infty f(x)\\sin\\alpha x\\,dx=\\begin{cases}1,&amp;0\\lt \\alpha\\lt 1\\\\0,&amp;\\alpha>1\\end{cases}$ 을 만족하는 $f(x)$ 를 구하시오.",
-   "hint": "좌변은 $\\mathcal F_s\\{f\\}$. 사인 역변환 $f(x)=\\frac2\\pi\\int_0^\\infty F(\\alpha)\\sin\\alpha x\\,d\\alpha$ 에서 $F=1$ 인 구간만 적분해요.",
-   "ans": "$f(x)=\\dfrac{2(1-\\cos x)}{\\pi x}$",
+   "src": "Zill 15.3 연습문제 유형 · 숫자 바꾼 문제",
+   "q": "적분방정식 $\\displaystyle\\int_0^\\infty f(x)\\sin\\alpha x\\,dx=\\begin{cases}2,&amp;0\\lt \\alpha\\lt 3\\\\0,&amp;\\alpha>3\\end{cases}$ 을 만족하는 $f(x)$ 를 구하시오.",
+   "hint": "좌변은 $\\mathcal F_s\\{f\\}$. 사인 역변환 $f(x)=\\frac2\\pi\\int_0^\\infty F(\\alpha)\\sin\\alpha x\\,d\\alpha$ 에서 $F=2$ 인 구간만 적분해요.",
+   "ans": "$f(x)=\\dfrac{4(1-\\cos3x)}{\\pi x}$",
    "sol": [
-    "$f(x)=\\frac2\\pi\\int_0^1\\sin\\alpha x\\,d\\alpha=\\frac2\\pi\\left[-\\frac{\\cos\\alpha x}{x}\\right]_0^1$",
-    "$=\\frac{2(1-\\cos x)}{\\pi x}$"
+    "$f(x)=\\frac2\\pi\\int_0^3 2\\sin\\alpha x\\,d\\alpha=\\frac4\\pi\\left[-\\frac{\\cos\\alpha x}{x}\\right]_0^3$",
+    "$=\\frac{4(1-\\cos3x)}{\\pi x}$"
    ]
   },
   {
@@ -3034,12 +3037,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-cr",
-   "src": "Zill 17.5 예제 유형 · 새 문제",
-   "q": "$f(z)=|z|^2$ 이 미분가능한 점과 해석적인 점을 모두 구하시오.",
-   "hint": "$u=x^2+y^2$, $v=0$ 으로 두고 C-R 방정식이 성립하는 점을 찾아요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
+   "src": "Zill 17.5 예제 유형 · 숫자 바꾼 문제",
+   "q": "$f(z)=\\bar z^{\\,2}$ 이 미분가능한 점과 해석적인 점을 모두 구하시오.",
+   "hint": "$\\bar z^{\\,2}=(x-iy)^2$ 을 $u+iv$ 로 나누고 C-R 방정식이 성립하는 점을 찾아요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
    "ans": "미분가능: $z=0$ 한 점뿐 ($f'(0)=0$),&emsp;해석적인 점: 없음",
    "sol": [
-    "$u_x=2x$, $u_y=2y$, $v_x=v_y=0$ → C-R: $2x=0$, $2y=0$ → 원점에서만 성립",
+    "$\\bar z^{\\,2}=(x-iy)^2=(x^2-y^2)-2ixy$ → $u=x^2-y^2$, $v=-2xy$",
+    "$u_x=2x$, $v_y=-2x$ → $x=0$. $\\ u_y=-2y$, $-v_x=2y$ → $y=0$. C-R 은 원점에서만 성립",
     "편도함수가 연속이므로 $z=0$ 에서 미분가능, $f'(0)=u_x+iv_x=0$",
     "원점의 어떤 근방에서도 다른 점은 미분불가능 → 해석적인 점은 없어요."
    ]
@@ -3050,13 +3054,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-cr",
-   "src": "Zill 17.5 예제 유형 · 새 문제",
-   "q": "$f(z)=(2x^2+y)+i(y^2-x)$ 가 미분가능한 점의 집합을 구하고, 그 위에서 $f'(z)$ 를 구하시오. 또 $f$ 가 해석적인 점이 있는지 말하시오.",
+   "src": "Zill 17.5 예제 유형 · 숫자 바꾼 문제",
+   "q": "$f(z)=(x^2+2y)+i(3y^2-2x)$ 가 미분가능한 점의 집합을 구하고, 그 위에서 $f'(z)$ 를 구하시오. 또 $f$ 가 해석적인 점이 있는지 말하시오.",
    "hint": "C-R 두 식 중 하나는 항상 성립하고, 다른 하나가 조건을 줘요.",
-   "ans": "직선 $y=2x$ 위에서만 미분가능, $f'(z)=4x-i$, 해석적인 점은 없음",
+   "ans": "직선 $x=3y$ 위에서만 미분가능, $f'(z)=2x-2i$, 해석적인 점은 없음",
    "sol": [
-    "$u_y=1=-v_x$ → 항상 성립.&emsp;$u_x=4x$, $v_y=2y$ → $4x=2y$, 곧 $y=2x$",
-    "직선 $y=2x$ 위에서 $f'(z)=u_x+iv_x=4x-i$",
+    "$u_y=2=-v_x$ → 항상 성립.&emsp;$u_x=2x$, $v_y=6y$ → $2x=6y$, 곧 $x=3y$",
+    "직선 $x=3y$ 위에서 $f'(z)=u_x+iv_x=2x-2i$",
     "직선은 어떤 점의 근방(원판)도 포함하지 못하므로 해석적인 점은 없어요."
    ]
   },
@@ -3082,15 +3086,15 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-harmonic",
-   "src": "Zill 17.5 예제 유형 · 새 문제",
-   "q": "$u(x,y)=x^3-3xy^2-5y$ 가 조화함수임을 보이고, $v(0,0)=0$ 인 조화켤레함수 $v$ 와 해석함수 $f=u+iv$ 를 $z$ 의 식으로 구하시오.",
-   "hint": "$v_y=u_x$ 를 $y$ 로 적분 → $v_x=-u_y$ 로 $h(x)$ 결정. $z^3=(x^3-3xy^2)+i(3x^2y-y^3)$ 을 기억해요.",
-   "ans": "$v=3x^2y-y^3+5x$, $\\ f(z)=z^3+5iz$",
+   "src": "Zill 17.5 예제 유형 · 숫자 바꾼 문제",
+   "q": "$u(x,y)=x^3-3xy^2+6xy$ 가 조화함수임을 보이고, $v(0,0)=0$ 인 조화켤레함수 $v$ 와 해석함수 $f=u+iv$ 를 $z$ 의 식으로 구하시오.",
+   "hint": "$v_y=u_x$ 를 $y$ 로 적분 → $v_x=-u_y$ 로 $h(x)$ 결정. $z^3=(x^3-3xy^2)+i(3x^2y-y^3)$, $z^2=(x^2-y^2)+2ixy$ 를 기억해요.",
+   "ans": "$v=3x^2y-y^3+3y^2-3x^2$, $\\ f(z)=z^3-3iz^2$",
    "sol": [
     "$u_{xx}=6x$, $u_{yy}=-6x$ → $u_{xx}+u_{yy}=0$",
-    "$v=\\int(3x^2-3y^2)\\,dy=3x^2y-y^3+h(x)$",
-    "$v_x=6xy+h'(x)=-u_y=6xy+5$ → $h(x)=5x$ ($v(0,0)=0$)",
-    "$f=(x^3-3xy^2)+i(3x^2y-y^3)+5i(x+iy)=z^3+5iz$"
+    "$v=\\int(3x^2-3y^2+6y)\\,dy=3x^2y-y^3+3y^2+h(x)$",
+    "$v_x=6xy+h'(x)=-u_y=6xy-6x$ → $h(x)=-3x^2$ ($v(0,0)=0$)",
+    "$f=(x^3-3xy^2)+i(3x^2y-y^3)+6xy-3i(x^2-y^2)=z^3-3iz^2$"
    ]
   },
   {
@@ -3161,14 +3165,14 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.7",
    "type": "17-trans",
-   "src": "Zill 17.7 예제 유형 · 새 문제",
-   "q": "방정식 $\\sin z=2$ 를 만족하는 복소수 $z$ 를 모두 구하시오.",
-   "hint": "$\\sin z=\\frac{e^{iz}-e^{-iz}}{2i}=2$ 에서 $w=e^{iz}$ 로 두면 $w^2-4iw-1=0$ 이에요.",
-   "ans": "$z=\\dfrac\\pi2+2n\\pi\\pm i\\ln(2+\\sqrt3)\\ (n\\in\\mathbb Z)$",
+   "src": "Zill 17.7 예제 유형 · 숫자 바꾼 문제",
+   "q": "방정식 $\\sin z=3$ 을 만족하는 복소수 $z$ 를 모두 구하시오.",
+   "hint": "$\\sin z=\\frac{e^{iz}-e^{-iz}}{2i}=3$ 에서 $w=e^{iz}$ 로 두면 $w^2-6iw-1=0$ 이에요.",
+   "ans": "$z=\\dfrac\\pi2+2n\\pi\\pm i\\ln(3+2\\sqrt2)\\ (n\\in\\mathbb Z)$",
    "sol": [
-    "$w=e^{iz}$: $w-\\frac1w=4i$ → $w^2-4iw-1=0$ → $w=\\frac{4i\\pm\\sqrt{-12}}{2}=(2\\pm\\sqrt3)i$",
-    "$iz=\\ln(2\\pm\\sqrt3)+i\\left(\\frac\\pi2+2n\\pi\\right)$ → $z=\\frac\\pi2+2n\\pi-i\\ln(2\\pm\\sqrt3)$",
-    "$\\ln(2-\\sqrt3)=-\\ln(2+\\sqrt3)$ 이므로 $z=\\frac\\pi2+2n\\pi\\pm i\\ln(2+\\sqrt3)$ (실수해는 없어요)"
+    "$w=e^{iz}$: $w-\\frac1w=6i$ → $w^2-6iw-1=0$ → $w=\\frac{6i\\pm\\sqrt{-32}}{2}=(3\\pm2\\sqrt2)i$",
+    "$iz=\\ln(3\\pm2\\sqrt2)+i\\left(\\frac\\pi2+2n\\pi\\right)$ → $z=\\frac\\pi2+2n\\pi-i\\ln(3\\pm2\\sqrt2)$",
+    "$(3-2\\sqrt2)(3+2\\sqrt2)=1$ 이라 $\\ln(3-2\\sqrt2)=-\\ln(3+2\\sqrt2)$ → $z=\\frac\\pi2+2n\\pi\\pm i\\ln(3+2\\sqrt2)$ (실수해는 없어요)"
    ]
   },
   {
@@ -3457,13 +3461,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.1",
    "type": "19-laurent",
-   "src": "Zill 19.1 예제 유형 · 새 문제",
-   "q": "급수 $\\displaystyle\\sum_{k=1}^\\infty\\frac{(1+2i)^k}{5^k}$ 가 수렴함을 보이고 합을 구하시오.",
-   "hint": "공비 $z=\\frac{1+2i}{5}$ 인 기하급수예요. $k=1$ 부터 시작하니 합은 $\\frac{z}{1-z}$.",
-   "ans": "$\\dfrac i2$",
+   "src": "Zill 19.1 예제 유형 · 숫자 바꾼 문제",
+   "q": "급수 $\\displaystyle\\sum_{k=1}^\\infty\\frac{(2+i)^k}{4^k}$ 가 수렴함을 보이고 합을 구하시오.",
+   "hint": "공비 $z=\\frac{2+i}{4}$ 인 기하급수예요. $k=1$ 부터 시작하니 합은 $\\frac{z}{1-z}$.",
+   "ans": "$\\dfrac{3+4i}{5}$",
    "sol": [
-    "$|z|=\\frac{\\sqrt5}{5}\\lt 1$ → 수렴",
-    "$\\frac{z}{1-z}=\\frac{(1+2i)/5}{(4-2i)/5}=\\frac{1+2i}{4-2i}=\\frac{(1+2i)(4+2i)}{20}=\\frac{10i}{20}=\\frac i2$"
+    "$|z|=\\frac{\\sqrt5}{4}\\lt 1$ → 수렴",
+    "$\\frac{z}{1-z}=\\frac{(2+i)/4}{(2-i)/4}=\\frac{2+i}{2-i}=\\frac{(2+i)^2}{5}=\\frac{3+4i}{5}$"
    ]
   },
   {
@@ -3502,13 +3506,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.2",
    "type": "19-laurent",
-   "src": "Zill 19.2 예제 유형 · 새 문제",
-   "q": "$\\dfrac{1}{1-z}=\\displaystyle\\sum_{k=0}^\\infty z^k$ 를 항별로 미분해 $f(z)=\\dfrac{1}{(1-z)^2}$ 의 매클로린 급수를 구하시오.",
-   "hint": "멱급수는 수렴원 안에서 항별 미분이 돼요. $\\left(\\frac{1}{1-z}\\right)'=\\frac{1}{(1-z)^2}$.",
-   "ans": "$\\dfrac{1}{(1-z)^2}=\\sum_{k=0}^\\infty(k+1)z^k=1+2z+3z^2+\\cdots\\ \\ (|z|\\lt 1)$",
+   "src": "Zill 19.2 예제 유형 · 숫자 바꾼 문제",
+   "q": "$\\dfrac{1}{1-z}=\\displaystyle\\sum_{k=0}^\\infty z^k$ 를 항별로 두 번 미분해 $f(z)=\\dfrac{1}{(1-z)^3}$ 의 매클로린 급수를 구하시오.",
+   "hint": "멱급수는 수렴원 안에서 항별 미분이 돼요. $\\left(\\frac{1}{1-z}\\right)''=\\frac{2}{(1-z)^3}$.",
+   "ans": "$\\dfrac{1}{(1-z)^3}=\\sum_{k=0}^\\infty\\dfrac{(k+1)(k+2)}{2}z^k=1+3z+6z^2+\\cdots\\ \\ (|z|\\lt 1)$",
    "sol": [
-    "$\\frac{d}{dz}\\sum_{k=0}^\\infty z^k=\\sum_{k=1}^\\infty kz^{k-1}$",
-    "지수를 맞추면 $\\sum_{k=0}^\\infty(k+1)z^k$, 수렴 반지름은 그대로 $1$"
+    "$\\frac{d^2}{dz^2}\\sum_{k=0}^\\infty z^k=\\sum_{k=2}^\\infty k(k-1)z^{k-2}$ 이고 좌변은 $\\frac{2}{(1-z)^3}$",
+    "지수를 맞추면($k\\to k+2$) $\\frac{2}{(1-z)^3}=\\sum_{k=0}^\\infty(k+2)(k+1)z^k$ → 양변을 $2$ 로 나눠요. 수렴 반지름은 그대로 $1$"
    ]
   },
   {
@@ -3608,14 +3612,14 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.3",
    "type": "19-laurent",
-   "src": "Zill 19.3 예제 유형 · 새 문제",
-   "q": "$f(z)=e^{-1/z^2}$ 의 $0\\lt |z|$ 에서의 로랑 급수를 구하고, $z=0$ 의 특이점 종류와 $\\operatorname{Res}(f,0)$ 을 쓰시오.",
-   "hint": "$e^w=\\sum\\frac{w^k}{k!}$ 에 $w=-\\frac{1}{z^2}$ 을 넣어요.",
-   "ans": "$\\sum_{k=0}^\\infty\\dfrac{(-1)^k}{k!\\,z^{2k}}=1-\\dfrac{1}{z^2}+\\dfrac{1}{2z^4}-\\cdots$, 본질적 특이점, $\\operatorname{Res}(f,0)=0$",
+   "src": "Zill 19.3 예제 유형 · 숫자 바꾼 문제",
+   "q": "$f(z)=e^{-1/z^3}$ 의 $0\\lt |z|$ 에서의 로랑 급수를 구하고, $z=0$ 의 특이점 종류와 $\\operatorname{Res}(f,0)$ 을 쓰시오.",
+   "hint": "$e^w=\\sum\\frac{w^k}{k!}$ 에 $w=-\\frac{1}{z^3}$ 을 넣어요.",
+   "ans": "$\\sum_{k=0}^\\infty\\dfrac{(-1)^k}{k!\\,z^{3k}}=1-\\dfrac{1}{z^3}+\\dfrac{1}{2z^6}-\\cdots$, 본질적 특이점, $\\operatorname{Res}(f,0)=0$",
    "sol": [
-    "$e^{-1/z^2}=1-\\frac{1}{z^2}+\\frac{1}{2!z^4}-\\frac{1}{3!z^6}+\\cdots$",
+    "$e^{-1/z^3}=1-\\frac{1}{z^3}+\\frac{1}{2!z^6}-\\frac{1}{3!z^9}+\\cdots$",
     "음의 거듭제곱 항이 무한히 많아 본질적 특이점",
-    "$\\frac1z$ 항이 없으므로(짝수 차만 있음) 유수는 $0$"
+    "$\\frac1z$ 항이 없으므로(차수가 모두 $3$ 의 배수) 유수는 $0$"
    ]
   },
   {
@@ -3639,13 +3643,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.4",
    "type": "19-res",
-   "src": "Zill 19.4 예제 유형 · 새 문제",
-   "q": "$z=0$ 이 다음 함수의 몇 차 영점인지 구하시오.<br>(a) $f(z)=e^z-1-z$&emsp;(b) $g(z)=z\\sin z^2$",
-   "hint": "매클로린 급수의 가장 낮은 차수 항을 찾아요.",
+   "src": "Zill 19.4 예제 유형 · 숫자 바꾼 문제",
+   "q": "$z=0$ 이 다음 함수의 몇 차 영점인지 구하시오.<br>(a) $f(z)=e^z-1-z$&emsp;(b) $g(z)=(1-\\cos z)\\sin z$",
+   "hint": "매클로린 급수의 가장 낮은 차수 항을 찾아요. 곱이면 두 인수의 차수를 더해요.",
    "ans": "(a) 2차 영점 $\\quad$ (b) 3차 영점",
    "sol": [
     "(a) $e^z-1-z=\\frac{z^2}{2!}+\\frac{z^3}{3!}+\\cdots$ → 가장 낮은 차수 $z^2$ → 2차",
-    "(b) $z\\sin z^2=z\\left(z^2-\\frac{z^6}{6}+\\cdots\\right)=z^3-\\cdots$ → 3차"
+    "(b) $1-\\cos z=\\frac{z^2}{2}-\\cdots$ (2차), $\\sin z=z-\\cdots$ (1차) → 곱은 $\\frac{z^3}{2}-\\cdots$ → 3차"
    ]
   },
   {
@@ -3715,14 +3719,14 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.5",
    "type": "19-res",
-   "src": "Zill 19.5 예제 유형 · 새 문제",
-   "q": "양의 방향 원 $|z-i|=2$ 에 대하여 $\\displaystyle\\oint\\frac{2z+6}{z^2+4}\\,dz$ 를 유수 정리로 구하시오.",
-   "hint": "극점 $\\pm2i$ 중 원 $|z-i|=2$ 안에 있는 것만 써요: $|2i-i|=1$, $|-2i-i|=3$.",
-   "ans": "$3\\pi+2\\pi i$",
+   "src": "Zill 19.5 예제 유형 · 숫자 바꾼 문제",
+   "q": "양의 방향 원 $|z-2i|=2$ 에 대하여 $\\displaystyle\\oint\\frac{3z+2}{z^2+9}\\,dz$ 를 유수 정리로 구하시오.",
+   "hint": "극점 $\\pm3i$ 중 원 $|z-2i|=2$ 안에 있는 것만 써요: $|3i-2i|=1$, $|-3i-2i|=5$.",
+   "ans": "$\\dfrac{2\\pi}{3}+3\\pi i$",
    "sol": [
-    "$z=2i$ 는 원 안($1\\lt 2$), $z=-2i$ 는 원 밖($3>2$)",
-    "$\\operatorname{Res}(f,2i)=\\frac{4i+6}{4i}=1-\\frac32i$",
-    "$2\\pi i\\left(1-\\frac32i\\right)=2\\pi i+3\\pi$"
+    "$z=3i$ 는 원 안($1\\lt 2$), $z=-3i$ 는 원 밖($5>2$)",
+    "$\\operatorname{Res}(f,3i)=\\frac{9i+2}{6i}=\\frac32-\\frac{i}{3}$",
+    "$2\\pi i\\left(\\frac32-\\frac i3\\right)=3\\pi i+\\frac{2\\pi}3$"
    ]
   },
   {
@@ -3779,12 +3783,13 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.1",
    "type": "12-ortho",
-   "src": "Zill 12.1 · 옛 개념 정리 참·거짓 TF-8",
-   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>$\\{f_1, f_2, \\dots, f_n\\}$ ($f_i \\ne 0$)이 구간 $[a,b]$에서 직교집합(orthogonal set)이면 정규직교집합(orthonormal set)을 항상 만들 수 있다.",
-   "hint": "직교집합의 각 함수를 자기 노름으로 나누면 되는지, 노름이 $0$ 이 될 수 있는지 생각해요.",
+   "src": "Zill 12.1 · 직교집합의 정의 · 숫자 바꾼 문제",
+   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>$\\{\\phi_1, \\phi_2, \\dots\\}$ 가 구간 $[a,b]$ 에서 직교집합이면, 각 함수에 $0$ 이 아닌 상수 $c_n$ 을 곱한 $\\{c_1\\phi_1, c_2\\phi_2, \\dots\\}$ 도 $[a,b]$ 에서 직교집합이다.",
+   "hint": "$m\\ne n$ 일 때 $(c_m\\phi_m, c_n\\phi_n)$ 을 내적의 성질로 정리해 봐요.",
    "ans": "참 (T)",
    "sol": [
-    "$f_i \\ne 0$이고 연속이면 노름 $\\|f_i\\| > 0$이므로 $\\phi_i = f_i / \\|f_i\\|$로 정규화 가능함."
+    "$m\\ne n$ 이면 $(c_m\\phi_m,c_n\\phi_n)=\\int_a^bc_mc_n\\phi_m\\phi_n\\,dx=c_mc_n(\\phi_m,\\phi_n)=0$ 이므로 여전히 직교해요.",
+    "$c_n\\ne0$ 이라 함수가 $0$ 이 되지도 않아요. 정규화($c_n=\\frac{1}{\\|\\phi_n\\|}$)도 이 성질의 한 경우예요."
    ]
   },
   {
@@ -3824,12 +3829,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.4",
    "type": "17-cr",
-   "src": "Zill 17.4 · 옛 개념 정리 참·거짓 TF-1",
-   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f$가 영역(domain) $D$의 모든 점에서 미분가능(differentiable)하면 $D$에서 해석적(analytic)이다.",
-   "hint": "영역(domain)은 열린 연결집합이라는 점과 해석성의 정의(한 점의 근방 전체에서 미분가능)를 비교해요.",
-   "ans": "참 (T)",
+   "src": "Zill 17.4 · 해석성의 정의 · 숫자 바꾼 문제",
+   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f$ 가 한 점 $z_0$ 에서 미분가능하면 $f$ 는 $z_0$ 에서 해석적(analytic)이다.",
+   "hint": "해석성의 정의(그 점의 근방 전체에서 미분가능)와 비교하고, 한 점에서만 미분가능한 함수를 떠올려 봐요.",
+   "ans": "거짓 (F)",
    "sol": [
-    "Domain은 열린 연결집합이므로 모든 점의 근방에서도 미분가능함. (한 점이나 직선 위에서만 미분가능하면 F)"
+    "$z_0$ 에서 해석적이려면 $z_0$ 의 어떤 근방의 모든 점에서 미분가능해야 해요. 한 점에서의 미분가능성만으로는 부족해요.",
+    "반례: $f(z)=|z|^2$ 은 $u=x^2+y^2$, $v=0$ 이라 C-R 방정식이 원점에서만 성립해요. $z=0$ 에서 미분가능하지만 해석적인 점은 없어요."
    ]
   },
   {
@@ -3855,12 +3861,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-harmonic",
-   "src": "Zill 17.5 · 옛 개념 정리 참·거짓 TF-3",
-   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>실함수 $u(x,y) = \\tan^{-1}(y/x)$ ($x>0$)는 조화함수(harmonic function)이다.",
-   "hint": "$u_{xx}+u_{yy}$ 를 직접 계산하거나, $\\operatorname{Ln}z$ 의 허수부와 비교해요.",
+   "src": "Zill 17.5 · 조화함수의 정의 · 숫자 바꾼 문제",
+   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>실함수 $u(x,y) = e^{-y}\\sin x$ 는 모든 점에서 조화함수(harmonic function)이다.",
+   "hint": "$u_{xx}+u_{yy}$ 를 직접 계산하거나, 전해석함수 $e^{iz}$ 의 허수부와 비교해요.",
    "ans": "참 (T)",
    "sol": [
-    "$x>0$에서 해석적인 $\\text{Ln}\\,z = \\ln r + i\\theta$의 허수부 $\\theta = \\tan^{-1}(y/x)$이므로 $u_{xx}+u_{yy}=0$ 성립."
+    "$u_{xx}=-e^{-y}\\sin x$, $u_{yy}=e^{-y}\\sin x$ → $u_{xx}+u_{yy}=0$ 이고 2계 편도함수가 연속이에요.",
+    "실제로 $e^{iz}=e^{-y}(\\cos x+i\\sin x)$ 의 허수부라서 조화함수예요."
    ]
   },
   {
@@ -3869,12 +3876,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.6",
    "type": "17-trans",
-   "src": "Zill 17.6 · 옛 개념 정리 참·거짓 TF-2",
-   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>$0$이 아닌 임의의 복소수 $z_1, z_2$에 대해 $\\text{Ln}(z_1 z_2) = \\text{Ln}(z_1) + \\text{Ln}(z_2)$가 항상 성립한다.",
-   "hint": "$z_1=z_2=-1$ 처럼 편각의 합이 $(-\\pi,\\pi]$ 를 벗어나는 예를 넣어 봐요.",
+   "src": "Zill 17.6 · 로그의 주값 · 숫자 바꾼 문제",
+   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>$0$이 아닌 임의의 복소수 $z$에 대해 $\\operatorname{Ln}\\bar z = \\overline{\\operatorname{Ln}z}$ 가 항상 성립한다.",
+   "hint": "$z=-1$ 처럼 $\\operatorname{Arg}z=\\pi$ 인 음의 실수를 넣어 봐요. 주편각의 범위는 $-\\pi\\lt \\operatorname{Arg}z\\le\\pi$ 예요.",
    "ans": "거짓 (F)",
    "sol": [
-    "주분지 편각 $\\text{Arg} \\in (-\\pi, \\pi]$ 제한 때문에 $2\\pi i$만큼 차이가 날 수 있음. (예: $z_1 = z_2 = -1$)"
+    "$\\operatorname{Ln}z=\\ln|z|+i\\operatorname{Arg}z$ 이고 $|\\bar z|=|z|$ 이므로, 성립하려면 $\\operatorname{Arg}\\bar z=-\\operatorname{Arg}z$ 여야 해요.",
+    "음의 실수에서는 깨져요. 반례 $z=-1$: $\\operatorname{Ln}\\bar z=\\operatorname{Ln}(-1)=\\pi i$ 이지만 $\\overline{\\operatorname{Ln}(-1)}=-\\pi i$. (음의 실수축 밖에서는 성립해요.)"
    ]
   },
   {
@@ -3883,14 +3891,14 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.7",
    "type": "17-trans",
-   "src": "Zill 17.7 · 옛 기말 문제 은행 b17-4 (개념 정리 예상 문제 17-3과 같은 문제)",
-   "q": "방정식 $\\cos z = 10$ 을 만족하는 모든 복소수 $z$ 를 구하시오.",
-   "hint": "$\\cos z=\\frac{e^{iz}+e^{-iz}}{2}$ 에서 $t=e^{iz}$ 로 두면 $t^2-20t+1=0$ 이에요.",
-   "ans": "$z=2n\\pi\\pm i\\ln(10+3\\sqrt{11})\\ (n\\in\\mathbb Z)$",
+   "src": "Zill 17.7 · 옛 기말 문제 은행 b17-4 · 숫자 바꾼 문제",
+   "q": "방정식 $\\cos z = 5$ 를 만족하는 모든 복소수 $z$ 를 구하시오.",
+   "hint": "$\\cos z=\\frac{e^{iz}+e^{-iz}}{2}$ 에서 $t=e^{iz}$ 로 두면 $t^2-10t+1=0$ 이에요.",
+   "ans": "$z=2n\\pi\\pm i\\ln(5+2\\sqrt{6})\\ (n\\in\\mathbb Z)$",
    "sol": [
-    "$\\frac{e^{iz}+e^{-iz}}{2} = 10 \\implies (e^{iz})^2 - 20(e^{iz}) + 1 = 0$.",
-    "$e^{iz} = 10 \\pm 3\\sqrt{11}$ (두 근의 곱이 $1$ 이므로 서로 역수 관계).",
-    "$iz = \\ln(10 \\pm 3\\sqrt{11}) + 2n\\pi i \\implies z = 2n\\pi \\mp i\\ln(10 + 3\\sqrt{11})$ ($n \\in \\mathbb{Z}$), 부호 정리 시 $z = 2n\\pi \\pm i\\ln(10 + 3\\sqrt{11})$ 입니다."
+    "$\\frac{e^{iz}+e^{-iz}}{2} = 5 \\implies (e^{iz})^2 - 10(e^{iz}) + 1 = 0$.",
+    "$e^{iz} = 5 \\pm 2\\sqrt{6}$ (두 근의 곱이 $1$ 이므로 서로 역수 관계).",
+    "$iz = \\ln(5 \\pm 2\\sqrt{6}) + 2n\\pi i \\implies z = 2n\\pi \\mp i\\ln(5 + 2\\sqrt{6})$ ($n \\in \\mathbb{Z}$), 부호 정리 시 $z = 2n\\pi \\pm i\\ln(5 + 2\\sqrt{6})$ 입니다."
    ]
   },
   {
@@ -3930,12 +3938,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.3",
    "type": "19-laurent",
-   "src": "Zill 19.3 · 옛 개념 정리 참·거짓 TF-6",
-   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f(z) = \\dfrac{e^z}{(z-1)(z+i)^2}$를 $0 \\lt  |z-1| \\lt  1$에서 로랑 급수 전개하면 해석부와 주부가 모두 존재한다.",
-   "hint": "$z=1$ 이 어떤 특이점인지, $0\\lt |z-1|\\lt 1$ 안에 다른 특이점($z=-i$)이 들어오는지 확인해요.",
+   "src": "Zill 19.3 · 로랑 급수의 주부 · 숫자 바꾼 문제",
+   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f(z) = \\dfrac{e^z}{z^2(z-1)}$를 $0 \\lt  |z| \\lt  1$에서 로랑 급수로 전개하면 주부(principal part)는 항이 정확히 두 개다.",
+   "hint": "$\\frac{e^z}{z-1}=-e^z\\cdot\\frac{1}{1-z}$ 의 매클로린 급수를 처음 몇 항만 구한 뒤 $z^2$ 으로 나눠요.",
    "ans": "참 (T)",
    "sol": [
-    "$z=1$이 단순극점이므로 주부 $\\frac{a_{-1}}{z-1}$가 있고, 나머지 해석함수의 테일러 항들이 해석부를 구성함."
+    "$\\frac{e^z}{1-z}=\\left(1+z+\\frac{z^2}{2}+\\cdots\\right)(1+z+z^2+\\cdots)=1+2z+\\frac52z^2+\\cdots$",
+    "$f(z)=-\\frac{1}{z^2}\\cdot\\frac{e^z}{1-z}=-\\frac{1}{z^2}-\\frac{2}{z}-\\frac52-\\cdots$ → 주부는 $-\\frac1{z^2}-\\frac2z$ 두 항이고, 해석부도 있어요."
    ]
   },
   {
@@ -3959,12 +3968,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.4",
    "type": "19-res",
-   "src": "Zill 19.4 · 옛 개념 정리 참·거짓 TF-5",
-   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f(z) = \\dfrac{\\cos^2 z}{(z - \\pi/2)^3}$에 대하여 $z = \\dfrac{\\pi}{2}$는 차수(order)가 $3$인 극점(pole)이다.",
-   "hint": "분자 $\\cos^2z$ 가 $z=\\frac\\pi2$ 에서 몇 차 영점인지 먼저 세요.",
+   "src": "Zill 19.4 · 극점의 차수 · 숫자 바꾼 문제",
+   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>함수 $f(z) = \\dfrac{\\sin^2 z}{z^3}$에 대하여 $z = 0$는 차수(order)가 $3$인 극점(pole)이다.",
+   "hint": "분자 $\\sin^2z$ 가 $z=0$ 에서 몇 차 영점인지 먼저 세요.",
    "ans": "거짓 (F)",
    "sol": [
-    "분자 $\\cos^2 z$가 $z=\\pi/2$에서 2차 영점(zero)을 가지므로 약분되어 <b>1차 극점(simple pole)</b>이 됨."
+    "분자 $\\sin^2 z$가 $z=0$에서 2차 영점이므로 분모의 3차 영점과 약분되어 <b>1차 극점(simple pole)</b>이 됨.",
+    "실제로 $\\frac{\\sin^2z}{z^3}=\\frac{z^2-\\frac{z^4}{3}+\\cdots}{z^3}=\\frac1z-\\frac z3+\\cdots$"
    ]
   },
   {
@@ -3973,12 +3983,13 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.6",
    "type": "19-indent",
-   "src": "Zill 19.6 · 옛 개념 정리 참·거짓 TF-7",
-   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>이상적분 $\\displaystyle\\int_{-\\infty}^{\\infty} \\frac{x^2 \\cos 3x}{(x-1)(x-2)(x-3)}\\,dx$는 복소적분(유수정리)을 이용해 계산할 수 있다.",
-   "hint": "분모와 분자의 차수 차이($e^{i\\alpha z}$ 꼴은 분모 차수가 $1$ 만 높아도 큰 반원 위 적분이 $0$ 으로 가요)와, 실축 위 극점을 우회 경로로 처리할 수 있는지 봐요.",
+   "src": "Zill 19.6 · 우회 경로 · 숫자 바꾼 문제",
+   "q": "다음 명제가 참인지 거짓인지 판별하고, 그 근거를 쓰시오.<br>코시 주값 $\\displaystyle\\text{P.V.}\\int_{-\\infty}^{\\infty} \\frac{x \\sin 2x}{(x-1)(x+3)}\\,dx$ 는 우회 경로와 유수 정리를 이용해 계산할 수 있다.",
+   "hint": "분모와 분자의 차수 차이($e^{i\\alpha z}$ 꼴은 분모 차수가 $1$ 만 높아도 큰 반원 위 적분이 $0$ 으로 가요)와, 실축 위 극점이 단순극점인지 봐요.",
    "ans": "참 (T)",
    "sol": [
-    "분모 차수(3) $-$ 분자 차수(2) $\\ge 1$이므로 Jordan's Lemma가 성립하며, 실축 극점은 Indented contour로 계산 가능."
+    "$f(z)=\\frac{ze^{2iz}}{(z-1)(z+3)}$ 로 두면 분모 차수(2) $-$ 분자 차수(1) $=1$ 이고 $\\alpha=2>0$ 이라 큰 반원 위 적분이 $0$ 으로 가요.",
+    "실축 위의 $z=1,\\ -3$ 은 단순극점이라 작은 반원으로 우회하면 각각 $\\pi i\\operatorname{Res}$ 만큼 더해져요. 마지막에 허수부를 취하면 돼요."
    ]
   },
   {
@@ -4002,14 +4013,14 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.2",
    "type": "12-fs",
-   "src": "Zill 12.2 연습문제 유형 · 새 문제",
-   "q": "$f(x)=x+\\pi\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수를 구하시오. 또 (a) 급수가 $x=\\pi$ 에서 수렴하는 값과 (b) $x=\\frac\\pi2$ 를 대입해 얻는 $\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^k}{2k+1}$ 의 값을 구하시오.",
-   "hint": "$x+\\pi$ 에서 $\\pi$ 는 상수항, $x$ 는 기함수 부분이에요. $x=\\pi$ 는 주기 확장의 불연속점이에요.",
-   "ans": "$x+\\pi\\sim\\pi+2\\sum_{n=1}^\\infty\\dfrac{(-1)^{n+1}}{n}\\sin nx$, $\\ $ (a) $\\pi$ $\\ $ (b) $\\dfrac\\pi4$",
+   "src": "Zill 12.2 연습문제 유형 · 숫자 바꾼 문제",
+   "q": "$f(x)=\\pi-2x\\ (-\\pi\\lt x\\lt \\pi)$ 의 푸리에 급수를 구하시오. 또 (a) 급수가 $x=\\pi$ 에서 수렴하는 값과 (b) $x=\\frac\\pi2$ 를 대입해 얻는 $\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^k}{2k+1}$ 의 값을 구하시오.",
+   "hint": "$\\pi-2x$ 에서 $\\pi$ 는 상수항, $-2x$ 는 기함수 부분이에요. $x=\\pi$ 는 주기 확장의 불연속점이에요.",
+   "ans": "$\\pi-2x\\sim\\pi+4\\sum_{n=1}^\\infty\\dfrac{(-1)^{n}}{n}\\sin nx$, $\\ $ (a) $\\pi$ $\\ $ (b) $\\dfrac\\pi4$",
    "sol": [
-    "$a_0=\\frac1\\pi\\int_{-\\pi}^\\pi(x+\\pi)dx=2\\pi$ → 상수항 $\\pi$, $\\ a_n=0$, $\\ b_n=\\frac1\\pi\\int_{-\\pi}^\\pi x\\sin nx\\,dx=\\frac{2(-1)^{n+1}}{n}$",
-    "(a) $x=\\pi$: $\\frac{f(\\pi^-)+f(-\\pi^+)}{2}=\\frac{2\\pi+0}{2}=\\pi$",
-    "(b) $x=\\frac\\pi2$: $\\frac{3\\pi}2=\\pi+2\\left(1-\\frac13+\\frac15-\\cdots\\right)$ → $\\sum_{k=0}^\\infty\\frac{(-1)^k}{2k+1}=\\frac\\pi4$"
+    "$a_0=\\frac1\\pi\\int_{-\\pi}^\\pi(\\pi-2x)dx=2\\pi$ → 상수항 $\\pi$, $\\ a_n=0$, $\\ b_n=\\frac1\\pi\\int_{-\\pi}^\\pi(-2x)\\sin nx\\,dx=-2\\cdot\\frac{2(-1)^{n+1}}{n}=\\frac{4(-1)^n}{n}$",
+    "(a) $x=\\pi$: $\\frac{f(\\pi^-)+f(-\\pi^+)}{2}=\\frac{-\\pi+3\\pi}{2}=\\pi$",
+    "(b) $x=\\frac\\pi2$: $f=0$, $n=2k+1$ 에서 $(-1)^n\\sin\\frac{n\\pi}{2}=-(-1)^k$ 이므로 $0=\\pi-4\\left(1-\\frac13+\\frac15-\\cdots\\right)$ → $\\sum_{k=0}^\\infty\\frac{(-1)^k}{2k+1}=\\frac\\pi4$"
    ]
   },
   {
@@ -4201,14 +4212,14 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.5",
    "type": "19-res",
-   "src": "Zill 19.5 연습문제 유형 · 새 문제",
-   "q": "양의 방향 원 $|z|=2$ 에 대하여 $\\displaystyle\\oint\\tan z\\,dz$ 를 구하시오.",
-   "hint": "$\\tan z=\\frac{\\sin z}{\\cos z}$ 의 극점은 $\\cos z=0$ 인 $\\frac\\pi2+n\\pi$. 원 안에는 $\\pm\\frac\\pi2$ 만 있어요. 단순극점 유수는 $\\frac{g(z_0)}{h'(z_0)}$.",
-   "ans": "$-4\\pi i$",
+   "src": "Zill 19.5 연습문제 유형 · 숫자 바꾼 문제",
+   "q": "양의 방향 원 $|z|=5$ 에 대하여 $\\displaystyle\\oint\\tan z\\,dz$ 를 구하시오.",
+   "hint": "$\\tan z=\\frac{\\sin z}{\\cos z}$ 의 극점은 $\\cos z=0$ 인 $\\frac\\pi2+n\\pi$. $\\frac{3\\pi}2\\approx4.71\\lt 5\\lt \\frac{5\\pi}{2}$ 예요. 단순극점 유수는 $\\frac{g(z_0)}{h'(z_0)}$.",
+   "ans": "$-8\\pi i$",
    "sol": [
-    "원 안의 극점 $\\pm\\frac\\pi2$ ($\\frac{3\\pi}2>2$), 모두 단순극점",
-    "$\\operatorname{Res}=\\frac{\\sin z_0}{-\\sin z_0}=-1$ (두 점 모두)",
-    "$\\oint\\tan z\\,dz=2\\pi i(-1-1)=-4\\pi i$"
+    "원 안의 극점 $\\pm\\frac\\pi2,\\ \\pm\\frac{3\\pi}2$ (네 개, $\\frac{5\\pi}2>5$ 는 밖), 모두 단순극점",
+    "$\\operatorname{Res}=\\frac{\\sin z_0}{-\\sin z_0}=-1$ (네 점 모두)",
+    "$\\oint\\tan z\\,dz=2\\pi i\\cdot4\\cdot(-1)=-8\\pi i$"
    ]
   },
   {
@@ -4860,13 +4871,13 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.4",
    "type": "17-cr",
-   "src": "Zill 17.4 예제 (사상) 유형 · 새 문제",
-   "q": "사상 $w=z^2$ 에 의해 $z$ 평면의 직선 $\\operatorname{Re}z=1$ 이 $w$ 평면($w=u+iv$)에서 어떤 곡선으로 옮겨지는지 구하시오.",
-   "hint": "$z=1+iy$ 를 넣어 $u,\\ v$ 를 $y$ 로 나타낸 뒤 $y$ 를 소거해요.",
-   "ans": "포물선 $u=1-\\dfrac{v^2}{4}$",
+   "src": "Zill 17.4 예제 (사상) 유형 · 숫자 바꾼 문제",
+   "q": "사상 $w=z^2$ 에 의해 $z$ 평면의 직선 $\\operatorname{Re}z=2$ 가 $w$ 평면($w=u+iv$)에서 어떤 곡선으로 옮겨지는지 구하시오.",
+   "hint": "$z=2+iy$ 를 넣어 $u,\\ v$ 를 $y$ 로 나타낸 뒤 $y$ 를 소거해요.",
+   "ans": "포물선 $u=4-\\dfrac{v^2}{16}$",
    "sol": [
-    "$w=(1+iy)^2=1-y^2+2iy$ → $u=1-y^2$, $v=2y$",
-    "$y=\\frac v2$ 를 넣으면 $u=1-\\frac{v^2}{4}$: 꼭짓점 $(1,0)$, 왼쪽으로 열린 포물선"
+    "$w=(2+iy)^2=4-y^2+4iy$ → $u=4-y^2$, $v=4y$",
+    "$y=\\frac v4$ 를 넣으면 $u=4-\\frac{v^2}{16}$: 꼭짓점 $(4,0)$, 왼쪽으로 열린 포물선"
    ]
   },
   {
@@ -5740,15 +5751,15 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.6",
    "type": "19-indent",
-   "src": "Zill 19.6 · 옛 기말 문제 은행 b19-3",
-   "q": "유수 정리를 이용하여 $\\int_0^{\\infty} \\frac{dx}{x^4 + 1}$ 의 값을 구하시오.",
-   "hint": "$\\int_{-\\infty}^\\infty$ 를 상반평면 반원 경로로 구한 뒤 우함수라서 반으로 나눠요. 상반평면 극점은 $e^{i\\pi/4},\\ e^{i3\\pi/4}$ 예요.",
-   "ans": "$\\dfrac{\\pi}{2\\sqrt2}$",
+   "src": "Zill 19.6 · 옛 기말 문제 은행 b19-3 · 숫자 바꾼 문제",
+   "q": "유수 정리를 이용하여 $\\int_0^{\\infty} \\frac{dx}{x^4 + 4}$ 의 값을 구하시오.",
+   "hint": "$\\int_{-\\infty}^\\infty$ 를 상반평면 반원 경로로 구한 뒤 우함수라서 반으로 나눠요. $z^4=-4$ 의 근은 $\\pm1\\pm i$ 이고, 상반평면 극점은 $1+i,\\ -1+i$ 예요.",
+   "ans": "$\\dfrac{\\pi}{8}$",
    "sol": [
-    "$f(z) = \\frac{1}{z^4 + 1}$ 의 상반평면($\\text{Im}\\,z > 0$) 극점은 $z_1 = e^{i\\pi/4}$ 와 $z_2 = e^{i3\\pi/4}$ 입니다.",
-    "$\\text{Res}(f, e^{i\\pi/4}) = \\frac{1}{4(e^{i\\pi/4})^3} = \\frac{1}{4e^{i3\\pi/4}} = \\frac{1}{4}e^{-i3\\pi/4}$.",
-    "$\\text{Res}(f, e^{i3\\pi/4}) = \\frac{1}{4(e^{i3\\pi/4})^3} = \\frac{1}{4e^{i9\\pi/4}} = \\frac{1}{4}e^{-i\\pi/4}$.",
-    "두 유수의 합은 $\\frac{1}{4}\\left(-\\frac{1}{\\sqrt{2}} - \\frac{i}{\\sqrt{2}}\\right) + \\frac{1}{4}\\left(\\frac{1}{\\sqrt{2}} - \\frac{i}{\\sqrt{2}}\\right) = -\\frac{\\sqrt{2}}{4}i$ 이므로 $\\int_{-\\infty}^{\\infty}\\frac{dx}{x^4+1} = 2\\pi i \\cdot \\left(-\\frac{\\sqrt{2}}{4}i\\right) = \\frac{\\pi}{\\sqrt{2}}$, 따라서 $\\int_0^{\\infty}\\frac{dx}{x^4+1} = \\frac{\\pi}{2\\sqrt{2}}$ 입니다."
+    "$f(z) = \\frac{1}{z^4 + 4}$ 의 상반평면($\\text{Im}\\,z > 0$) 극점은 $z_1 = 1+i$ 와 $z_2 = -1+i$ 입니다.",
+    "단순극점이므로 $\\text{Res}(f, z_k) = \\frac{1}{4z_k^3}$. $(1+i)^3=-2+2i$ 이라 $\\text{Res}(f,1+i)=\\frac{1}{4(-2+2i)}=-\\frac{1+i}{16}$.",
+    "$(-1+i)^3=2+2i$ 이라 $\\text{Res}(f,-1+i)=\\frac{1}{4(2+2i)}=\\frac{1-i}{16}$.",
+    "두 유수의 합은 $-\\frac{i}{8}$ 이므로 $\\int_{-\\infty}^{\\infty}\\frac{dx}{x^4+4} = 2\\pi i \\cdot \\left(-\\frac{i}{8}\\right) = \\frac{\\pi}{4}$, 따라서 $\\int_0^{\\infty}\\frac{dx}{x^4+4} = \\frac{\\pi}{8}$ 입니다."
    ]
   },
   {
@@ -5757,19 +5768,19 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.6",
    "type": "19-indent",
-   "src": "Zill 19.6 · 옛 개념 정리 예상 문제 19-2",
-   "q": "우회 경로(Indented contour)를 이용하여 다음 코시 주값(Cauchy Principal Value)을 구하시오.<br> $$\\text{P.V.} \\int_{-\\infty}^{\\infty} \\frac{\\sin x}{x(x^2 - 2x + 2)}\\,dx$$",
-   "hint": "$g(z)=\\frac{e^{iz}}{z(z^2-2z+2)}$ 로 두고, 상반평면 극점 $1+i$ 는 $2\\pi i\\operatorname{Res}$, 실축 위 극점 $0$ 은 $\\pi i\\operatorname{Res}$ 로 더한 뒤 허수부를 취해요.",
-   "ans": "$\\dfrac{\\pi}{2}\\left\\{1+e^{-1}(\\sin1-\\cos1)\\right\\}$",
+   "src": "Zill 19.6 · 옛 개념 정리 예상 문제 19-2 · 숫자 바꾼 문제",
+   "q": "우회 경로(Indented contour)를 이용하여 다음 코시 주값(Cauchy Principal Value)을 구하시오.<br> $$\\text{P.V.} \\int_{-\\infty}^{\\infty} \\frac{\\sin x}{x(x^2 - 4x + 5)}\\,dx$$",
+   "hint": "$g(z)=\\frac{e^{iz}}{z(z^2-4z+5)}$ 로 두고, 상반평면 극점 $2+i$ 는 $2\\pi i\\operatorname{Res}$, 실축 위 극점 $0$ 은 $\\pi i\\operatorname{Res}$ 로 더한 뒤 허수부를 취해요.",
+   "ans": "$\\dfrac{\\pi}{5}\\left\\{1+e^{-1}(2\\sin2-\\cos2)\\right\\}$",
    "sol": [
-    "복소함수 $g(z) = \\frac{e^{iz}}{z(z^2 - 2z + 2)} = \\frac{e^{iz}}{z(z - (1+i))(z - (1-i))}$로 둡니다.",
-    "① 상반평면($\\text{Im}\\,z > 0$) 내부 극점: $z = 1+i$.",
-    "$\\text{Res}(g, 1+i) = \\frac{e^{i(1+i)}}{(1+i)(2i)} = \\frac{e^{-1+i}}{-2+2i} = -\\frac{e^{-1+i}(1+i)}{4}$.",
+    "복소함수 $g(z) = \\frac{e^{iz}}{z(z^2 - 4z + 5)} = \\frac{e^{iz}}{z(z - (2+i))(z - (2-i))}$로 둡니다.",
+    "① 상반평면($\\text{Im}\\,z > 0$) 내부 극점: $z = 2+i$.",
+    "$\\text{Res}(g, 2+i) = \\frac{e^{i(2+i)}}{(2+i)(2i)} = \\frac{e^{-1+2i}}{-2+4i} = -\\frac{(1+2i)e^{-1+2i}}{10}$.",
     "② 실축 위 단순극점: $z = 0$.",
-    "$\\text{Res}(g, 0) = \\frac{e^0}{2} = \\frac{1}{2}$.",
-    "③ 주값 공식 적용: $\\text{P.V.}\\int_{-\\infty}^\\infty g(x)\\,dx = 2\\pi i\\,\\text{Res}(g, 1+i) + \\pi i\\,\\text{Res}(g, 0)$",
-    "$= -\\frac{\\pi i}{2}(1+i)e^{-1}(\\cos 1 + i\\sin 1) + \\frac{\\pi i}{2}$.",
-    "양변의 허수부($\\text{Im}$)를 취하면: $\\mathbf{\\frac{\\pi}{2}\\big\\{1 + e^{-1}(\\sin 1 - \\cos 1)\\big\\}}$."
+    "$\\text{Res}(g, 0) = \\frac{e^0}{5} = \\frac{1}{5}$.",
+    "③ 주값 공식 적용: $\\text{P.V.}\\int_{-\\infty}^\\infty g(x)\\,dx = 2\\pi i\\,\\text{Res}(g, 2+i) + \\pi i\\,\\text{Res}(g, 0)$",
+    "$= -\\frac{\\pi i}{5}(1+2i)e^{-1}(\\cos 2 + i\\sin 2) + \\frac{\\pi i}{5}$.",
+    "$(1+2i)(\\cos2+i\\sin2)$ 의 실수부가 $\\cos2-2\\sin2$ 이므로 양변의 허수부($\\text{Im}$)를 취하면: $\\mathbf{\\frac{\\pi}{5}\\big\\{1 + e^{-1}(2\\sin 2 - \\cos 2)\\big\\}}$."
    ]
   },
   {
@@ -5794,15 +5805,17 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.2",
    "type": "12-fs",
-   "src": "수업 12.2 예제 1 · 새 문제",
-   "q": "$f(x)=\\begin{cases}0,&amp;-\\pi\\lt x\\lt 0\\\\\\pi-x,&amp;0\\le x\\lt \\pi\\end{cases}$ 의 푸리에 급수를 구하고, (a) $x=0$ 에서의 수렴값으로 $\\displaystyle\\sum_{k=0}^\\infty\\frac{1}{(2k+1)^2}$ 을, (b) $x=\\dfrac\\pi2$ 를 대입해 $\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^k}{2k+1}$ 을 구하시오.",
-   "hint": "$a_n=\\frac1\\pi\\int_0^\\pi(\\pi-x)\\cos nx\\,dx$, $b_n=\\frac1\\pi\\int_0^\\pi(\\pi-x)\\sin nx\\,dx$. $x=0$ 은 불연속점이라 급수는 $\\frac{f(0+)+f(0-)}{2}$ 로 수렴해요.",
-   "ans": "$f(x)\\sim\\dfrac\\pi4+\\displaystyle\\sum_{n=1}^\\infty\\left[\\frac{1-(-1)^n}{n^2\\pi}\\cos nx+\\frac1n\\sin nx\\right]$ $\\quad$ (a) $\\dfrac{\\pi^2}{8}$ $\\quad$ (b) $\\dfrac\\pi4$",
+   "src": "수업 12.2 예제 1 유형 · 숫자 바꾼 문제",
+   "q": "$f(x)=\\begin{cases}-\\pi,&amp;-\\pi\\lt x\\lt 0\\\\\\pi-x,&amp;0\\le x\\lt \\pi\\end{cases}$ 의 푸리에 급수를 구하고, (a) $x=0$ 에서의 수렴값으로 $\\displaystyle\\sum_{k=0}^\\infty\\frac{1}{(2k+1)^2}$ 을, (b) $x=\\dfrac\\pi2$ 를 대입해 $\\displaystyle\\sum_{k=0}^\\infty\\frac{(-1)^k}{2k+1}$ 을 구하시오.",
+   "hint": "두 구간으로 나눠 적분해요: $a_n=\\frac1\\pi\\left[\\int_{-\\pi}^0(-\\pi)\\cos nx\\,dx+\\int_0^\\pi(\\pi-x)\\cos nx\\,dx\\right]$. $x=0$ 은 불연속점이라 급수는 $\\frac{f(0+)+f(0-)}{2}$ 로 수렴해요.",
+   "ans": "$f(x)\\sim-\\dfrac\\pi4+\\displaystyle\\sum_{n=1}^\\infty\\left[\\frac{1-(-1)^n}{n^2\\pi}\\cos nx+\\frac{2-(-1)^n}{n}\\sin nx\\right]$ $\\quad$ (a) $\\dfrac{\\pi^2}{8}$ $\\quad$ (b) $\\dfrac\\pi4$",
    "sol": [
-    "$a_0=\\frac1\\pi\\int_0^\\pi(\\pi-x)\\,dx=\\frac\\pi2$, $\\ a_n=\\frac{1-(-1)^n}{n^2\\pi}$, $\\ b_n=\\frac1n$",
-    "(a) $x=0$: $\\frac{\\pi+0}{2}=\\frac\\pi4+\\frac2\\pi\\sum_{k=0}^\\infty\\frac{1}{(2k+1)^2}$ → $\\sum\\frac{1}{(2k+1)^2}=\\frac{\\pi^2}{8}$",
-    "(b) $x=\\frac\\pi2$ (연속, $f=\\frac\\pi2$): $a_n\\ne0$ 인 홀수 $n$ 에서 $\\cos\\frac{n\\pi}2=0$ 이라 코사인 항이 모두 사라짐",
-    "$\\frac\\pi2=\\frac\\pi4+\\sum_{n=1}^\\infty\\frac{\\sin\\frac{n\\pi}{2}}{n}=\\frac\\pi4+\\left(1-\\frac13+\\frac15-\\cdots\\right)$ → $\\frac\\pi4$"
+    "$a_0=\\frac1\\pi\\left(-\\pi^2+\\frac{\\pi^2}{2}\\right)=-\\frac\\pi2$ → 상수항 $-\\frac\\pi4$",
+    "$a_n$: 왼쪽 구간의 $\\int_{-\\pi}^0\\cos nx\\,dx=0$ 이라 $\\frac1\\pi\\int_0^\\pi(\\pi-x)\\cos nx\\,dx=\\frac{1-(-1)^n}{n^2\\pi}$",
+    "$b_n=\\frac1\\pi\\int_0^\\pi(\\pi-x)\\sin nx\\,dx-\\int_{-\\pi}^0\\sin nx\\,dx=\\frac1n+\\frac{1-(-1)^n}{n}=\\frac{2-(-1)^n}{n}$",
+    "(a) $x=0$: $\\frac{-\\pi+\\pi}{2}=0=-\\frac\\pi4+\\frac2\\pi\\sum_{k=0}^\\infty\\frac{1}{(2k+1)^2}$ → $\\sum\\frac{1}{(2k+1)^2}=\\frac{\\pi^2}{8}$",
+    "(b) $x=\\frac\\pi2$ (연속, $f=\\frac\\pi2$): 홀수 $n$ 에서 $\\cos\\frac{n\\pi}2=0$, 짝수 $n$ 에서 $\\sin\\frac{n\\pi}2=0$ 이고 홀수 $n$ 의 $b_n=\\frac3n$",
+    "$\\frac\\pi2=-\\frac\\pi4+3\\left(1-\\frac13+\\frac15-\\cdots\\right)$ → $\\sum_{k=0}^\\infty\\frac{(-1)^k}{2k+1}=\\frac\\pi4$"
    ]
   },
   {
@@ -5827,15 +5840,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.3",
    "type": "12-half",
-   "src": "숙제 12.3 #54 유형 · 새 문제",
-   "q": "$f(x)=e^x\\ (0\\lt x\\lt \\pi)$ 를 푸리에 코사인 급수로 전개하시오. 또 이 급수가 (a) 구간 $-\\pi\\lt x\\lt 0$ 에서 나타내는 함수와 (b) $x=0$, $x=\\pi$ 에서 수렴하는 값을 쓰시오.",
-   "hint": "$\\int e^x\\cos nx\\,dx=\\frac{e^x(\\cos nx+n\\sin nx)}{1+n^2}$. 코사인 급수는 우함수 확장을 나타내고, 우함수 확장은 $x=0$, $x=\\pm\\pi$ 에서 연속이에요.",
-   "ans": "$e^x\\sim\\dfrac{e^\\pi-1}{\\pi}+\\dfrac2\\pi\\displaystyle\\sum_{n=1}^\\infty\\frac{(-1)^ne^\\pi-1}{1+n^2}\\cos nx$ $\\quad$ (a) $e^{-x}$ $\\quad$ (b) $x=0$ 에서 $1$, $x=\\pi$ 에서 $e^\\pi$",
+   "src": "숙제 12.3 #54 유형 · 숫자 바꾼 문제",
+   "q": "$f(x)=e^{-x}\\ (0\\lt x\\lt \\pi)$ 를 푸리에 코사인 급수로 전개하시오. 또 이 급수가 (a) 구간 $-\\pi\\lt x\\lt 0$ 에서 나타내는 함수와 (b) $x=0$, $x=\\pi$ 에서 수렴하는 값을 쓰시오.",
+   "hint": "$\\int e^{-x}\\cos nx\\,dx=\\frac{e^{-x}(n\\sin nx-\\cos nx)}{1+n^2}$. 코사인 급수는 우함수 확장을 나타내고, 우함수 확장은 $x=0$, $x=\\pm\\pi$ 에서 연속이에요.",
+   "ans": "$e^{-x}\\sim\\dfrac{1-e^{-\\pi}}{\\pi}+\\dfrac2\\pi\\displaystyle\\sum_{n=1}^\\infty\\frac{1-(-1)^ne^{-\\pi}}{1+n^2}\\cos nx$ $\\quad$ (a) $e^{x}$ $\\quad$ (b) $x=0$ 에서 $1$, $x=\\pi$ 에서 $e^{-\\pi}$",
    "sol": [
-    "$a_0=\\frac2\\pi\\int_0^\\pi e^x\\,dx=\\frac{2(e^\\pi-1)}{\\pi}$ → 상수항 $\\frac{e^\\pi-1}{\\pi}$",
-    "$a_n=\\frac2\\pi\\left[\\frac{e^x(\\cos nx+n\\sin nx)}{1+n^2}\\right]_0^\\pi=\\frac{2\\left((-1)^ne^\\pi-1\\right)}{\\pi(1+n^2)}$",
-    "(a) 우함수 확장: $-\\pi\\lt x\\lt 0$ 에서 $f(x)=f(-x)=e^{-x}$",
-    "(b) 우함수 확장 $e^{|x|}$ 는 $x=0$ 과 $x=\\pm\\pi$ 에서 연속 → $e^0=1$, $e^\\pi$"
+    "$a_0=\\frac2\\pi\\int_0^\\pi e^{-x}\\,dx=\\frac{2(1-e^{-\\pi})}{\\pi}$ → 상수항 $\\frac{1-e^{-\\pi}}{\\pi}$",
+    "$a_n=\\frac2\\pi\\left[\\frac{e^{-x}(n\\sin nx-\\cos nx)}{1+n^2}\\right]_0^\\pi=\\frac{2\\left(1-(-1)^ne^{-\\pi}\\right)}{\\pi(1+n^2)}$",
+    "(a) 우함수 확장: $-\\pi\\lt x\\lt 0$ 에서 $f(x)=f(-x)=e^{x}$",
+    "(b) 우함수 확장 $e^{-|x|}$ 는 $x=0$ 과 $x=\\pm\\pi$ 에서 연속 → $e^0=1$, $e^{-\\pi}$"
    ]
   },
   {
@@ -5956,15 +5969,15 @@ window.CM_DATA = {
    "ch": 17,
    "sec": "17.5",
    "type": "17-cr",
-   "src": "수업 17.5 복습문제 유형 · 새 문제",
-   "q": "$f(z)=3x^2y^2-6ix^2y^2$ 이 미분가능한 점을 모두 구하고, 그 점에서 $f'(z)$ 의 값을 구하시오. 또 $f$ 가 해석적인 점이 있는지 판단하시오.",
-   "hint": "$u=3x^2y^2$, $v=-6x^2y^2$ 로 코시-리만 방정식 두 개를 인수분해해요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
+   "src": "수업 17.5 복습문제 유형 · 숫자 바꾼 문제",
+   "q": "$f(z)=4x^2y^3-6ix^3y^2$ 이 미분가능한 점을 모두 구하고, 그 점에서 $f'(z)$ 의 값을 구하시오. 또 $f$ 가 해석적인 점이 있는지 판단하시오.",
+   "hint": "$u=4x^2y^3$, $v=-6x^3y^2$ 로 코시-리만 방정식 두 개를 인수분해해요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
    "ans": "좌표축 위의 점 ($x=0$ 또는 $y=0$) 에서만 미분가능하고 거기서 $f'(z)=0$; 해석적인 점은 없음",
    "sol": [
-    "$u_x=6xy^2$, $v_y=-12x^2y$ → $u_x=v_y$: $6xy(y+2x)=0$",
-    "$u_y=6x^2y$, $-v_x=12xy^2$ → $u_y=-v_x$: $6xy(x-2y)=0$",
-    "두 식을 모두 만족: $xy=0$, 또는 $y=-2x$ 이고 $x=2y$ (원점뿐). 편도함수가 연속이므로 $x$ 축과 $y$ 축 위에서 미분가능",
-    "그 점에서 $f'=u_x+iv_x=6xy^2-12ixy^2=0$. 좌표축 위 어느 점의 근방에도 미분불가능한 점이 있으므로 해석적인 점은 없어요."
+    "$u_x=8xy^3$, $v_y=-12x^3y$ → $u_x=v_y$: $8xy^3+12x^3y=4xy(2y^2+3x^2)=0$",
+    "$u_y=12x^2y^2$, $-v_x=18x^2y^2$ → $u_y=-v_x$: $6x^2y^2=0$",
+    "$2y^2+3x^2=0$ 은 원점뿐이므로 두 식 모두 $xy=0$, 곧 $x$ 축과 $y$ 축 위의 점이에요. 편도함수가 연속이므로 거기서 미분가능해요.",
+    "그 점에서 $f'=u_x+iv_x=8xy^3-18ix^2y^2=0$. 좌표축 위 어느 점의 근방에도 미분불가능한 점이 있으므로 해석적인 점은 없어요."
    ]
   },
   {
@@ -6005,13 +6018,13 @@ window.CM_DATA = {
    "ch": 18,
    "sec": "18.1",
    "type": "18-path",
-   "src": "Zill 18.1 심화 (ML 부등식) · 새 문제",
-   "q": "$C$ 가 양의 방향 원 $|z|=3$ 일 때 (a) ML 부등식으로 $\\left|\\displaystyle\\oint_C\\frac{dz}{z^2+1}\\right|$ 의 상계를 구하고, (b) 실제 값을 구하시오.",
-   "hint": "$|z|=3$ 위에서 $|z^2+1|\\ge|z|^2-1=8$, 원의 길이 $L=6\\pi$. (b) 는 두 극점 $\\pm i$ 의 유수 합이에요.",
-   "ans": "(a) $\\dfrac{3\\pi}4$ 이하 $\\quad$ (b) $0$",
+   "src": "Zill 18.1 심화 (ML 부등식) · 숫자 바꾼 문제",
+   "q": "$C$ 가 양의 방향 원 $|z|=3$ 일 때 (a) ML 부등식으로 $\\left|\\displaystyle\\oint_C\\frac{dz}{z^2+4}\\right|$ 의 상계를 구하고, (b) 실제 값을 구하시오.",
+   "hint": "$|z|=3$ 위에서 $|z^2+4|\\ge|z|^2-4=5$, 원의 길이 $L=6\\pi$. (b) 는 부분분수로 두 특이점 $\\pm2i$ 둘레의 적분을 더해요.",
+   "ans": "(a) $\\dfrac{6\\pi}5$ 이하 $\\quad$ (b) $0$",
    "sol": [
-    "(a) $\\left|\\frac1{z^2+1}\\right|\\le\\frac18=M$, $L=6\\pi$ → $\\left|\\oint\\right|\\le ML=\\frac{3\\pi}4$",
-    "(b) $\\operatorname{Res}(\\pm i)=\\pm\\frac1{2i}$, 합 $0$ → $\\oint=0$ (상계 $\\frac{3\\pi}4$ 안에 있어요)"
+    "(a) $\\left|\\frac1{z^2+4}\\right|\\le\\frac15=M$, $L=6\\pi$ → $\\left|\\oint\\right|\\le ML=\\frac{6\\pi}5$",
+    "(b) $\\frac{1}{z^2+4}=\\frac{1}{4i}\\left(\\frac{1}{z-2i}-\\frac{1}{z+2i}\\right)$, 두 점 모두 원 안 → $\\frac{1}{4i}(2\\pi i-2\\pi i)=0$ (상계 $\\frac{6\\pi}5$ 안에 있어요)"
    ]
   },
   {
@@ -6112,14 +6125,14 @@ window.CM_DATA = {
    "ch": 19,
    "sec": "19.6",
    "type": "19-indent",
-   "src": "Zill 19.6 심화 · 새 문제",
-   "q": "유수 정리를 이용해 $\\displaystyle\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+9}\\,dx$ 를 구하시오.",
-   "hint": "$\\oint\\frac{ze^{iz}}{z^2+9}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 뿐이지만 $e^{iz}$ 가 곱해져 있어서 큰 반원 위 적분이 $0$ 으로 가요.",
-   "ans": "$\\dfrac{\\pi}{e^3}$",
+   "src": "Zill 19.6 심화 · 숫자 바꾼 문제",
+   "q": "유수 정리를 이용해 $\\displaystyle\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+4}\\,dx$ 를 구하시오.",
+   "hint": "$\\oint\\frac{ze^{iz}}{z^2+4}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 뿐이지만 $e^{iz}$ 가 곱해져 있어서 큰 반원 위 적분이 $0$ 으로 가요.",
+   "ans": "$\\dfrac{\\pi}{e^2}$",
    "sol": [
-    "상반평면 극점 $z=3i$: $\\operatorname{Res}=\\frac{3ie^{-3}}{6i}=\\frac{e^{-3}}2$",
-    "$\\int_{-\\infty}^\\infty\\frac{xe^{ix}}{x^2+9}dx=2\\pi i\\cdot\\frac{e^{-3}}2=\\pi ie^{-3}$ ($e^{iz}$ 꼴이고 분모 차수가 $1$ 높아 $R\\to\\infty$ 에서 큰 반원 위 적분은 $0$)",
-    "허수부: $\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+9}dx=\\pi e^{-3}$"
+    "상반평면 극점 $z=2i$: $\\operatorname{Res}=\\frac{2ie^{-2}}{4i}=\\frac{e^{-2}}2$",
+    "$\\int_{-\\infty}^\\infty\\frac{xe^{ix}}{x^2+4}dx=2\\pi i\\cdot\\frac{e^{-2}}2=\\pi ie^{-2}$ ($e^{iz}$ 꼴이고 분모 차수가 $1$ 높아 $R\\to\\infty$ 에서 큰 반원 위 적분은 $0$)",
+    "허수부: $\\int_{-\\infty}^\\infty\\frac{x\\sin x}{x^2+4}dx=\\pi e^{-2}$"
    ]
   },
   {
@@ -6128,14 +6141,14 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.1",
    "type": "12-ortho",
-   "src": "숙제 12.1 #17 유형 · 새 문제",
-   "q": "$\\{\\phi_n(x)\\}$ 가 구간 $[a,b]$ 에서 직교집합일 때 $m\\ne n$ 이면 $\\|\\phi_m+\\phi_n\\|^2=\\|\\phi_m\\|^2+\\|\\phi_n\\|^2$ 임을 보이고, 이를 이용해 구간 $[0,\\pi]$ 에서 $\\|\\sin x+\\sin2x+\\sin3x\\|$ 를 구하시오.",
-   "hint": "$\\|f\\|^2=(f,f)$ 를 전개하면 교차항 $2(\\phi_m,\\phi_n)$ 이 직교성으로 사라져요. $\\|\\sin nx\\|^2=\\frac\\pi2$.",
-   "ans": "$\\|\\sin x+\\sin2x+\\sin3x\\|=\\sqrt{\\dfrac{3\\pi}{2}}$",
+   "src": "Zill 12.1 연습문제 유형 · 숫자 바꾼 문제",
+   "q": "$\\{\\phi_n(x)\\}$ 가 구간 $[a,b]$ 에서 직교집합일 때, $m\\ne n$ 이고 $a_1,\\ a_2$ 가 실수이면 $\\|a_1\\phi_m+a_2\\phi_n\\|^2=a_1^2\\|\\phi_m\\|^2+a_2^2\\|\\phi_n\\|^2$ 임을 보이고, 이를 이용해 구간 $[0,\\pi]$ 에서 $\\|2\\sin x-3\\sin2x+\\sin3x\\|$ 를 구하시오.",
+   "hint": "$\\|f\\|^2=(f,f)$ 를 전개하면 교차항 $2a_1a_2(\\phi_m,\\phi_n)$ 이 직교성으로 사라져요. $\\|\\sin nx\\|^2=\\frac\\pi2$.",
+   "ans": "$\\|2\\sin x-3\\sin2x+\\sin3x\\|=\\sqrt{7\\pi}$",
    "sol": [
-    "$\\|\\phi_m+\\phi_n\\|^2=\\int_a^b(\\phi_m^2+2\\phi_m\\phi_n+\\phi_n^2)\\,dx=\\|\\phi_m\\|^2+2(\\phi_m,\\phi_n)+\\|\\phi_n\\|^2=\\|\\phi_m\\|^2+\\|\\phi_n\\|^2$",
+    "$\\|a_1\\phi_m+a_2\\phi_n\\|^2=\\int_a^b(a_1^2\\phi_m^2+2a_1a_2\\phi_m\\phi_n+a_2^2\\phi_n^2)\\,dx=a_1^2\\|\\phi_m\\|^2+2a_1a_2(\\phi_m,\\phi_n)+a_2^2\\|\\phi_n\\|^2$, 가운데 항은 $0$",
     "$\\{\\sin nx\\}$ 는 $[0,\\pi]$ 에서 직교집합이고 $\\|\\sin nx\\|^2=\\frac\\pi2$. 같은 계산을 세 항에 적용하면 교차항이 모두 $0$",
-    "$\\|\\sin x+\\sin2x+\\sin3x\\|^2=3\\cdot\\frac\\pi2$ → $\\sqrt{\\frac{3\\pi}2}$"
+    "$\\|2\\sin x-3\\sin2x+\\sin3x\\|^2=(4+9+1)\\cdot\\frac\\pi2=7\\pi$ → $\\sqrt{7\\pi}$"
    ]
   },
   {
@@ -6191,15 +6204,15 @@ window.CM_DATA = {
    "ch": 12,
    "sec": "12.3",
    "type": "12-fs",
-   "src": "숙제 12.3 #35 유형 · 새 문제",
-   "q": "$f(x)=x^2\\ (0\\lt x\\lt 2\\pi)$ 를 주기 $2\\pi$ 인 푸리에 급수로 전개하고, 이 급수가 $x=0$ 에서 수렴하는 값을 이용해 $\\displaystyle\\sum_{n=1}^\\infty\\frac{1}{n^2}$ 을 구하시오.",
-   "hint": "한 주기 $(0,2\\pi)$ 에서 적분해요: $a_n=\\frac1\\pi\\int_0^{2\\pi}x^2\\cos nx\\,dx$, $b_n=\\frac1\\pi\\int_0^{2\\pi}x^2\\sin nx\\,dx$. $x=0$ 은 주기 확장의 불연속점이에요.",
-   "ans": "$f(x)\\sim\\dfrac{4\\pi^2}{3}+\\displaystyle\\sum_{n=1}^\\infty\\left(\\frac{4}{n^2}\\cos nx-\\frac{4\\pi}{n}\\sin nx\\right)$, $\\ \\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}{6}$",
+   "src": "Zill 12.3 연습문제 유형 · 숫자 바꾼 문제",
+   "q": "$f(x)=x^2\\ (0\\lt x\\lt 2)$ 를 주기 $2$ 인 푸리에 급수로 전개하고, 이 급수가 $x=0$ 에서 수렴하는 값을 이용해 $\\displaystyle\\sum_{n=1}^\\infty\\frac{1}{n^2}$ 을 구하시오.",
+   "hint": "주기 $2p=2$ 이므로 $p=1$. 한 주기 $(0,2)$ 에서 적분해요: $a_n=\\int_0^{2}x^2\\cos n\\pi x\\,dx$, $b_n=\\int_0^{2}x^2\\sin n\\pi x\\,dx$. $x=0$ 은 주기 확장의 불연속점이에요.",
+   "ans": "$f(x)\\sim\\dfrac{4}{3}+\\displaystyle\\sum_{n=1}^\\infty\\left(\\frac{4}{n^2\\pi^2}\\cos n\\pi x-\\frac{4}{n\\pi}\\sin n\\pi x\\right)$, $\\ \\displaystyle\\sum_{n=1}^\\infty\\frac1{n^2}=\\frac{\\pi^2}{6}$",
    "sol": [
-    "$a_0=\\frac1\\pi\\int_0^{2\\pi}x^2\\,dx=\\frac{8\\pi^2}{3}$ → 상수항 $\\frac{4\\pi^2}{3}$",
-    "$a_n=\\frac1\\pi\\left[\\frac{2x\\cos nx}{n^2}\\right]_0^{2\\pi}=\\frac{4}{n^2}$, $\\ b_n=\\frac1\\pi\\left[-\\frac{x^2\\cos nx}{n}\\right]_0^{2\\pi}=-\\frac{4\\pi}{n}$ (나머지 경계항은 $0$)",
-    "$x=0$: $f(0+)=0$, $f(0-)=f(2\\pi-)=4\\pi^2$ → 급수는 $2\\pi^2$ 로 수렴",
-    "$2\\pi^2=\\frac{4\\pi^2}{3}+4\\sum\\frac{1}{n^2}$ → $\\sum\\frac1{n^2}=\\frac{\\pi^2}{6}$"
+    "$a_0=\\int_0^{2}x^2\\,dx=\\frac{8}{3}$ → 상수항 $\\frac{4}{3}$",
+    "$a_n=\\left[\\frac{2x\\cos n\\pi x}{n^2\\pi^2}\\right]_0^{2}=\\frac{4}{n^2\\pi^2}$, $\\ b_n=\\left[-\\frac{x^2\\cos n\\pi x}{n\\pi}\\right]_0^{2}=-\\frac{4}{n\\pi}$ (나머지 경계항은 $0$)",
+    "$x=0$: $f(0+)=0$, $f(0-)=f(2-)=4$ → 급수는 $2$ 로 수렴",
+    "$2=\\frac{4}{3}+\\frac{4}{\\pi^2}\\sum\\frac{1}{n^2}$ → $\\sum\\frac1{n^2}=\\frac{\\pi^2}{6}$"
    ]
   },
   {
@@ -6564,14 +6577,14 @@ window.CM_DATA = {
    "ch": 15,
    "sec": "15.4",
    "type": "15-ftrans",
-   "src": "숙제 15.4 #28 유형 · 새 문제",
-   "q": "적분방정식 $\\displaystyle\\int_0^\\infty f(x)\\cos\\alpha x\\,dx=\\begin{cases}1-\\alpha,&amp;0\\le\\alpha\\le1\\\\0,&amp;\\alpha>1\\end{cases}$ 을 만족하는 $f(x)$ 를 구하고, 이 결과를 이용해 $\\displaystyle\\int_0^\\infty\\frac{\\sin^2x}{x^2}\\,dx=\\frac\\pi2$ 임을 보이시오.",
-   "hint": "좌변은 $\\mathcal F_c\\{f\\}$ 이므로 역변환 $f(x)=\\frac2\\pi\\int_0^\\infty F(\\alpha)\\cos\\alpha x\\,d\\alpha$ 를 써요. 그다음 주어진 식에 $\\alpha=0$ 을 대입하고 $1-\\cos x=2\\sin^2\\frac x2$.",
-   "ans": "$f(x)=\\dfrac{2(1-\\cos x)}{\\pi x^2}$",
+   "src": "숙제 15.4 #28 유형 · 숫자 바꾼 문제",
+   "q": "적분방정식 $\\displaystyle\\int_0^\\infty f(x)\\cos\\alpha x\\,dx=\\begin{cases}2-\\alpha,&amp;0\\le\\alpha\\le2\\\\0,&amp;\\alpha>2\\end{cases}$ 을 만족하는 $f(x)$ 를 구하고, 이 결과에 $\\alpha=1$ 을 대입해 $\\displaystyle\\int_0^\\infty\\frac{\\sin^2x\\cos x}{x^2}\\,dx$ 의 값을 구하시오.",
+   "hint": "좌변은 $\\mathcal F_c\\{f\\}$ 이므로 역변환 $f(x)=\\frac2\\pi\\int_0^\\infty F(\\alpha)\\cos\\alpha x\\,d\\alpha$ 를 써요. 그다음 $1-\\cos2x=2\\sin^2x$.",
+   "ans": "$f(x)=\\dfrac{2(1-\\cos2x)}{\\pi x^2}=\\dfrac{4\\sin^2x}{\\pi x^2}$, $\\ \\displaystyle\\int_0^\\infty\\frac{\\sin^2x\\cos x}{x^2}\\,dx=\\frac\\pi4$",
    "sol": [
-    "$f(x)=\\frac2\\pi\\int_0^1(1-\\alpha)\\cos\\alpha x\\,d\\alpha=\\frac2\\pi\\left[\\frac{(1-\\alpha)\\sin\\alpha x}{x}-\\frac{\\cos\\alpha x}{x^2}\\right]_0^1=\\frac{2(1-\\cos x)}{\\pi x^2}$",
-    "$\\alpha=0$ 대입: $\\int_0^\\infty\\frac{2(1-\\cos x)}{\\pi x^2}\\,dx=1$ → $\\int_0^\\infty\\frac{1-\\cos x}{x^2}\\,dx=\\frac\\pi2$",
-    "$1-\\cos x=2\\sin^2\\frac x2$, $x=2u$: $\\int_0^\\infty\\frac{2\\sin^2u}{4u^2}\\cdot2\\,du=\\int_0^\\infty\\frac{\\sin^2u}{u^2}\\,du=\\frac\\pi2$"
+    "$f(x)=\\frac2\\pi\\int_0^2(2-\\alpha)\\cos\\alpha x\\,d\\alpha=\\frac2\\pi\\left[\\frac{(2-\\alpha)\\sin\\alpha x}{x}-\\frac{\\cos\\alpha x}{x^2}\\right]_0^2=\\frac{2(1-\\cos2x)}{\\pi x^2}$",
+    "$1-\\cos2x=2\\sin^2x$ 이므로 $f(x)=\\frac{4\\sin^2x}{\\pi x^2}$",
+    "주어진 식에 $\\alpha=1$: $\\int_0^\\infty\\frac{4\\sin^2x}{\\pi x^2}\\cos x\\,dx=2-1=1$ → $\\int_0^\\infty\\frac{\\sin^2x\\cos x}{x^2}\\,dx=\\frac\\pi4$"
    ]
   },
   {
@@ -7190,14 +7203,14 @@ window.CM_DATA = {
    "ch": 18,
    "sec": "18.4",
    "type": "18-cif",
-   "src": "수업 18장 복습문제 유형 · 새 문제",
-   "q": "$\\displaystyle\\oint_C\\frac{dz}{(z-2)^2(z-4)}$ 를 (a) $C:|z-2|=1$, (b) $C:|z-4|=1$, (c) $C:|z|=5$ 에 대하여 각각 구하시오. (모두 반시계 방향)",
-   "hint": "(a) 는 $f(z)=\\frac{1}{z-4}$ 로 도함수에 대한 코시 적분 공식, (b) 는 $f(z)=\\frac{1}{(z-2)^2}$ 로 코시 적분 공식. (c) 는 두 특이점을 각각 감싸는 작은 원으로 나눠요.",
-   "ans": "(a) $-\\dfrac{\\pi i}{2}$ $\\quad$ (b) $\\dfrac{\\pi i}{2}$ $\\quad$ (c) $0$",
+   "src": "수업 18장 복습문제 유형 · 숫자 바꾼 문제",
+   "q": "$\\displaystyle\\oint_C\\frac{dz}{(z+1)^2(z-2)}$ 를 (a) $C:|z+1|=1$, (b) $C:|z-2|=1$, (c) $C:|z|=4$ 에 대하여 각각 구하시오. (모두 반시계 방향)",
+   "hint": "(a) 는 $f(z)=\\frac{1}{z-2}$ 로 도함수에 대한 코시 적분 공식, (b) 는 $f(z)=\\frac{1}{(z+1)^2}$ 로 코시 적분 공식. (c) 는 두 특이점을 각각 감싸는 작은 원으로 나눠요.",
+   "ans": "(a) $-\\dfrac{2\\pi i}{9}$ $\\quad$ (b) $\\dfrac{2\\pi i}{9}$ $\\quad$ (c) $0$",
    "sol": [
-    "(a) $\\oint\\frac{f(z)}{(z-2)^2}dz=2\\pi if'(2)$, $f'(z)=-\\frac{1}{(z-4)^2}$ → $2\\pi i\\cdot\\left(-\\frac14\\right)=-\\frac{\\pi i}{2}$",
-    "(b) $\\oint\\frac{f(z)}{z-4}dz=2\\pi if(4)=2\\pi i\\cdot\\frac{1}{4}=\\frac{\\pi i}{2}$",
-    "(c) 다중연결 영역에 대한 코시-구르사 정리: $|z|=5$ 위의 적분 = (a) + (b) $=0$"
+    "(a) $\\oint\\frac{f(z)}{(z+1)^2}dz=2\\pi if'(-1)$, $f'(z)=-\\frac{1}{(z-2)^2}$ → $2\\pi i\\cdot\\left(-\\frac19\\right)=-\\frac{2\\pi i}{9}$",
+    "(b) $\\oint\\frac{f(z)}{z-2}dz=2\\pi if(2)=2\\pi i\\cdot\\frac{1}{9}=\\frac{2\\pi i}{9}$",
+    "(c) 다중연결 영역에 대한 코시-구르사 정리: $|z|=4$ 위의 적분 = (a) + (b) $=0$"
    ]
   },
   {

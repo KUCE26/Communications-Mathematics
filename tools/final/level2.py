@@ -8,19 +8,20 @@ from lib import *  # noqa: F401,F403
 def _c():
     L = symbols('L', positive=True)
     m = symbols('m', integer=True, positive=True)
-    assert EQ(2/L*integrate(x**2, (x, 0, L)), 2*L**2/3)
-    assert EQ(2/L*integrate(x**2*cos(m*pi*x/L), (x, 0, L)), 4*L**2*(-1)**m/(m**2*pi**2))
+    assert EQ(2/L*integrate((L - x)**2, (x, 0, L)), 2*L**2/3)
+    assert EQ(2/L*integrate((L - x)**2*cos(m*pi*x/L), (x, 0, L)), 4*L**2/(m**2*pi**2))
     assert EQ(Sum((-1)**(m - 1)/m**2, (m, 1, oo)).doit(), pi**2/12)
     assert EQ(Sum(1/m**2, (m, 1, oo)).doit(), pi**2/6)
 P(id="F2-01", old="b12-2", ch=12, sec="12.3", type="12-half",
-  src=r"Zill 12.3 · 옛 기말 문제 은행 b12-2 (개념 정리 예상 문제 12-1과 같은 문제)",
-  q=r"구간 $0 < x < L$ 에서 $f(x) = x^2$ 을 푸리에 코사인 급수(FCS)로 전개하고, $x=0$ 과 $x=L$ 을 대입하여 $\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^2}$ 과 $\sum_{n=1}^{\infty} \frac{1}{n^2}$ 의 합을 구하시오.",
-  hint=r"우함수로 확장해 $p=L$ 로 계수를 구하고, 급수에 $x=0$ 과 $x=L$ 을 넣어요. 상수항은 $\frac{a_0}{2}$ 예요.",
-  ans=r"$x^2\sim\frac{L^2}{3}+\frac{4L^2}{\pi^2}\sum_{n=1}^\infty\frac{(-1)^n}{n^2}\cos\frac{n\pi x}{L}$, $\ \sum_{n=1}^\infty\frac{(-1)^{n-1}}{n^2}=\frac{\pi^2}{12}$, $\ \sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6}$",
-  sol=[r"우함수 확장으로 $a_0 = \frac{2}{L}\int_0^L x^2\,dx = \frac{2L^2}{3}$ (상수항 $\frac{a_0}{2} = \frac{L^2}{3}$), $a_n = \frac{2}{L}\int_0^L x^2\cos\left(\frac{n\pi x}{L}\right)dx = \frac{4L^2}{n^2\pi^2}(-1)^n$.",
-       r"따라서 $f(x) \sim \frac{L^2}{3} + \frac{4L^2}{\pi^2}\sum_{n=1}^{\infty} \frac{(-1)^n}{n^2}\cos\left(\frac{n\pi x}{L}\right)$.",
-       r"• $x=0$: $0 = \frac{L^2}{3} + \frac{4L^2}{\pi^2}\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2} \implies \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^2} = \frac{\pi^2}{12}$.",
-       r"• $x=L$: $L^2 = \frac{L^2}{3} + \frac{4L^2}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{n^2} \implies \sum_{n=1}^{\infty}\frac{1}{n^2} = \frac{\pi^2}{6}$."],
+  src=r"Zill 12.3 · 옛 기말 문제 은행 b12-2 · 숫자 바꾼 문제",
+  q=r"구간 $0 < x < L$ 에서 $f(x) = (L-x)^2$ 을 푸리에 코사인 급수(FCS)로 전개하고, $x=0$ 과 $x=L$ 을 대입하여 $\sum_{n=1}^{\infty} \frac{1}{n^2}$ 과 $\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n^2}$ 의 합을 구하시오.",
+  hint=r"우함수로 확장해 $p=L$ 로 계수를 구해요. $u=L-x$ 로 치환하면 $\cos\frac{n\pi x}{L}=(-1)^n\cos\frac{n\pi u}{L}$ 예요. 상수항은 $\frac{a_0}{2}$ 예요.",
+  ans=r"$(L-x)^2\sim\frac{L^2}{3}+\frac{4L^2}{\pi^2}\sum_{n=1}^\infty\frac{1}{n^2}\cos\frac{n\pi x}{L}$, $\ \sum_{n=1}^\infty\frac{1}{n^2}=\frac{\pi^2}{6}$, $\ \sum_{n=1}^\infty\frac{(-1)^{n-1}}{n^2}=\frac{\pi^2}{12}$",
+  sol=[r"우함수 확장으로 $a_0 = \frac{2}{L}\int_0^L (L-x)^2\,dx = \frac{2L^2}{3}$ (상수항 $\frac{a_0}{2} = \frac{L^2}{3}$).",
+       r"$u=L-x$ 로 치환하면 $a_n = \frac{2}{L}\int_0^L u^2(-1)^n\cos\frac{n\pi u}{L}\,du=(-1)^n\cdot\frac{4L^2(-1)^n}{n^2\pi^2}=\frac{4L^2}{n^2\pi^2}$.",
+       r"따라서 $f(x) \sim \frac{L^2}{3} + \frac{4L^2}{\pi^2}\sum_{n=1}^{\infty} \frac{1}{n^2}\cos\frac{n\pi x}{L}$.",
+       r"• $x=0$ (연속, $f=L^2$): $L^2 = \frac{L^2}{3} + \frac{4L^2}{\pi^2}\sum_{n=1}^{\infty}\frac{1}{n^2} \implies \sum_{n=1}^{\infty}\frac{1}{n^2} = \frac{\pi^2}{6}$.",
+       r"• $x=L$ (연속, $f=0$): $0 = \frac{L^2}{3} + \frac{4L^2}{\pi^2}\sum_{n=1}^{\infty}\frac{(-1)^n}{n^2} \implies \sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^2} = \frac{\pi^2}{12}$."],
   check=_c)
 
 
@@ -39,65 +40,65 @@ P(id="F2-02", old="b15-1", ch=15, sec="15.4", type="15-ftrans",
 
 
 def _c():
-    u, v = 3*xr**2*yr**2, -6*xr**2*yr**2
+    u, v = xr**3*yr, xr*yr**3
     e1, e2 = diff(u, xr) - diff(v, yr), diff(u, yr) + diff(v, xr)
-    assert EQ(e1 - 6*xr*yr*(yr + 2*xr), 0) and EQ(e2 - 6*xr*yr*(xr - 2*yr), 0)
+    assert EQ(e1 - 3*xr*yr*(xr - yr), 0) and EQ(e2 - (xr**3 + yr**3), 0)
     sols = solve([e1, e2], [xr, yr], dict=True)
-    assert all(sd.get(xr, xr) == 0 or sd.get(yr, yr) == 0 for sd in sols)   # 축 위의 점뿐
-    assert e1.subs(xr, 0) == 0 and e2.subs(xr, 0) == 0 and e1.subs(yr, 0) == 0 and e2.subs(yr, 0) == 0
+    assert all(sd.get(xr, xr) == 0 and sd.get(yr, yr) == 0 for sd in sols)   # 원점뿐
+    assert (diff(u, xr) + I*diff(v, xr)).subs({xr: 0, yr: 0}) == 0
 P(id="F2-03", old="b17-2", ch=17, sec="17.5", type="17-cr",
-  src=r"Zill 17.5 · 옛 기말 문제 은행 b17-2 (개념 정리 예상 문제 17-2와 같은 문제)",
-  q=r"$f(z) = 3x^2y^2 - i(6x^2y^2)$ 에 대하여 코시-리만(C-R) 방정식을 적용해 미분가능한 점과 해석적인 점의 집합을 구하시오.",
-  hint=r"$u=3x^2y^2,\ v=-6x^2y^2$ 로 나누고 $u_x=v_y$, $u_y=-v_x$ 를 동시에 만족하는 점을 찾아요. 해석적이려면 그 점의 근방 전체에서 성립해야 해요.",
-  ans=r"미분가능: $x$축과 $y$축 위의 점 ($xy=0$), 해석적인 점: 없음 (nowhere analytic)",
-  sol=[r"$u = 3x^2y^2$, $v = -6x^2y^2$. $u_x = 6xy^2$, $u_y = 6x^2y$, $v_x = -12xy^2$, $v_y = -12x^2y$.",
-       r"• $u_x = v_y \implies 6xy^2 = -12x^2y \implies 6xy(y+2x) = 0$.",
-       r"• $u_y = -v_x \implies 6x^2y = 12xy^2 \implies 6xy(x-2y) = 0$.",
-       r"두 조건을 동시에 만족하는 점은 $x=0$ (허수축) 또는 $y=0$ (실수축) 위입니다. 각 점의 열린 근방(open disk)에 C-R 방정식이 성립하지 않는 점이 있으므로 <b>해석적인 점은 없음(nowhere analytic)</b>입니다."],
+  src=r"Zill 17.5 · 옛 기말 문제 은행 b17-2 · 숫자 바꾼 문제",
+  q=r"$f(z) = x^3y + i\,xy^3$ 에 대하여 코시-리만(C-R) 방정식을 적용해 미분가능한 점과 해석적인 점의 집합을 구하시오.",
+  hint=r"$u=x^3y,\ v=xy^3$ 로 나누고 $u_x=v_y$, $u_y=-v_x$ 를 동시에 만족하는 점을 찾아요. 해석적이려면 그 점의 근방 전체에서 성립해야 해요.",
+  ans=r"미분가능: 원점 $z=0$ 한 점 ($f'(0)=0$), 해석적인 점: 없음 (nowhere analytic)",
+  sol=[r"$u = x^3y$, $v = xy^3$. $u_x = 3x^2y$, $u_y = x^3$, $v_x = y^3$, $v_y = 3xy^2$.",
+       r"• $u_x = v_y \implies 3x^2y = 3xy^2 \implies 3xy(x-y) = 0$.",
+       r"• $u_y = -v_x \implies x^3 = -y^3 \implies y=-x$.",
+       r"$y=-x$ 를 첫 식에 넣으면 $-3x^2\cdot2x=0$ → $x=0$. 두 조건을 함께 만족하는 점은 원점뿐이고, 편도함수가 연속이라 $z=0$ 에서 미분가능하며 $f'(0)=u_x+iv_x=0$.",
+       r"원점의 어떤 열린 근방에서도 다른 점은 미분불가능하므로 <b>해석적인 점은 없음(nowhere analytic)</b>입니다."],
   check=_c)
 
 
 def _c():
-    assert abs(3j - 2j) < 4 < abs(-3j - 2j)
-    assert NEAR(contour(lambda w: w/(w**2 + 9), 2j, 4), complex(pi*I))
+    assert abs(4j - 3j) < 2 < abs(-4j - 3j)
+    assert NEAR(contour(lambda w: w*w/(w**2 + 16), 3j, 2), complex(-4*pi))
 P(id="F2-04", old="ex18-1a", ch=18, sec="18.4", type="18-cif",
-  src=r"Zill 18.4 · 옛 개념 정리 예상 문제 18-1(a) ((b)는 3단계 코시 적분 공식 문제와 같아요)",
-  q=r"양의 방향 원 $C: |z - 2i| = 4$에 대하여 $\displaystyle\oint_C \frac{z}{z^2 + 9}\,dz$ 를 계산하시오.",
-  hint=r"특이점 $z=\pm3i$ 와 중심 $2i$ 사이의 거리를 반지름 $4$ 와 비교해 안에 있는 점만 남겨요.",
-  ans=r"$\pi i$",
-  sol=[r"특이점 $z = \pm 3i$ 중 중심 $2i$, 반지름 $4$ 원 내부에 있는 점은 $z = 3i$뿐입니다 ($|-3i - 2i| = 5 > 4$는 외부).",
-       r"$f(z) = \frac{z}{z+3i}$로 두면 $\oint_C \frac{f(z)}{z-3i}\,dz = 2\pi i\,f(3i) = 2\pi i \cdot \frac{3i}{6i} = \mathbf{\pi i}$."],
+  src=r"Zill 18.4 · 옛 개념 정리 예상 문제 18-1(a) · 숫자 바꾼 문제",
+  q=r"양의 방향 원 $C: |z - 3i| = 2$에 대하여 $\displaystyle\oint_C \frac{z^2}{z^2 + 16}\,dz$ 를 계산하시오.",
+  hint=r"특이점 $z=\pm4i$ 와 중심 $3i$ 사이의 거리를 반지름 $2$ 와 비교해 안에 있는 점만 남겨요.",
+  ans=r"$-4\pi$",
+  sol=[r"특이점 $z = \pm 4i$ 중 중심 $3i$, 반지름 $2$ 원 내부에 있는 점은 $z = 4i$뿐입니다 ($|-4i - 3i| = 7 > 2$는 외부).",
+       r"$f(z) = \frac{z^2}{z+4i}$로 두면 $\oint_C \frac{f(z)}{z-4i}\,dz = 2\pi i\,f(4i) = 2\pi i \cdot \frac{-16}{8i} = \mathbf{-4\pi}$."],
   check=_c)
 
 
 def _c():
-    assert EQ(2*pi*I*((-I)**2 - 4*(-I) + 4), 2*pi*(-4 + 3*I))
-    assert NEAR(contour(lambda w: (w**2 - 4*w + 4)/(w + 1j), 0, 2), complex(2*pi*(-4 + 3*I)))
+    assert EQ(2*pi*I*(I**2 - 3*I + 2), 6*pi + 2*pi*I)
+    assert NEAR(contour(lambda w: (w**2 - 3*w + 2)/(w - 1j), 0, 2), complex(6*pi + 2*pi*I))
 P(id="F2-05", old="b18-2", ch=18, sec="18.4", type="18-cif",
-  src=r"Zill 18.4 · 옛 기말 문제 은행 b18-2",
-  q=r"반시계 방향 원 $|z| = 2$ 위에서 $\oint_{|z|=2} \frac{z^2 - 4z + 4}{z + i}\,dz$ 를 계산하시오.",
-  hint=r"$z_0=-i$ 가 원 안에 있는지 확인하고, 분자 $f(z)=z^2-4z+4$ 에 코시 적분 공식 $2\pi i f(z_0)$ 를 써요.",
-  ans=r"$2\pi(-4+3i)$",
-  sol=[r"$z_0 = -i$ 는 $|z|=2$ 내부에 있으며 $f(z) = z^2 - 4z + 4$ 는 해석적입니다.",
-       r"코시 적분 공식에 의해 적분값은 $2\pi i f(-i) = 2\pi i((-i)^2 - 4(-i) + 4) = 2\pi i(3 + 4i) = 2\pi(-4 + 3i)$ 입니다."],
+  src=r"Zill 18.4 · 옛 기말 문제 은행 b18-2 · 숫자 바꾼 문제",
+  q=r"반시계 방향 원 $|z| = 2$ 위에서 $\oint_{|z|=2} \frac{z^2 - 3z + 2}{z - i}\,dz$ 를 계산하시오.",
+  hint=r"$z_0=i$ 가 원 안에 있는지 확인하고, 분자 $f(z)=z^2-3z+2$ 에 코시 적분 공식 $2\pi i f(z_0)$ 를 써요.",
+  ans=r"$6\pi+2\pi i$",
+  sol=[r"$z_0 = i$ 는 $|z|=2$ 내부에 있으며 $f(z) = z^2 - 3z + 2$ 는 해석적입니다.",
+       r"코시 적분 공식에 의해 적분값은 $2\pi i f(i) = 2\pi i(i^2 - 3i + 2) = 2\pi i(1 - 3i) = 6\pi + 2\pi i$ 입니다."],
   check=_c)
 
 
 def _c():
-    f = (8*z + 1)/(z*(1 - z))
-    assert EQ(f - (1/z + 9/(1 - z)), 0)
-    # (a) |z|<1 의 합 1/z + 9/(1-z), (b) |z|>1 의 합 -8/z - 9 (1/z^2)/(1-1/z)
-    assert EQ(-8/z - 9*(1/z**2)/(1 - 1/z) - f, 0)
+    f = (5*z + 2)/(z*(1 - z))
+    assert EQ(f - (2/z + 7/(1 - z)), 0)
+    assert EQ(-5/z - 7*(1/z**2)/(1 - 1/z) - f, 0)
     z0 = mp.mpf(3)
-    assert abs(-8/z0 - 9*mp.nsum(lambda kk: z0**(-kk), [2, mp.inf]) - (8*z0 + 1)/(z0*(1 - z0))) < 1e-12
+    assert abs(-5/z0 - 7*mp.nsum(lambda kk: z0**(-kk), [2, mp.inf]) - (5*z0 + 2)/(z0*(1 - z0))) < 1e-12
 P(id="F2-06", old="b19-1", ch=19, sec="19.3", type="19-laurent",
-  src=r"Zill 19.3 · 옛 기말 문제 은행 b19-1 (개념 정리 예상 문제 19-1과 같은 문제)",
-  q=r"$f(z) = \frac{8z+1}{z(1-z)}$ 을 부분분수로 나눈 뒤, (a) $0 < |z| < 1$ 과 (b) $|z| > 1$ 에서 로랑 급수를 구하시오.",
-  hint=r"부분분수 $\frac1z+\frac{9}{1-z}$ 로 나눈 뒤, $|z|>1$ 에서는 $\frac{1}{1-1/z}$ 꼴로 바꿔 공비의 크기가 $1$ 보다 작게 만들어요.",
-  ans=r"(a) $\frac1z+9\sum_{k=0}^\infty z^k$ $\quad$ (b) $-\frac8z-9\sum_{k=2}^\infty\frac1{z^k}$",
-  sol=[r"$\frac{8z+1}{z(1-z)} = \frac{1}{z} + \frac{9}{1-z}$.",
-       r"• (a) $0 < |z| < 1$: $|z| < 1$ 이므로 $\frac{9}{1-z} = 9\sum_{k=0}^{\infty} z^k \implies f(z) = \frac{1}{z} + 9\sum_{k=0}^{\infty} z^k$.",
-       r"• (b) $|z| > 1$: $\left|\frac{1}{z}\right| < 1$ 이므로 $\frac{9}{1-z} = -\frac{9}{z}\frac{1}{1 - 1/z} = -\sum_{k=1}^{\infty} \frac{9}{z^k}$. 따라서 $f(z) = \frac{1}{z} - \sum_{k=1}^{\infty} \frac{9}{z^k} = -\frac{8}{z} - 9\sum_{k=2}^{\infty}\frac{1}{z^k}$."],
+  src=r"Zill 19.3 · 옛 기말 문제 은행 b19-1 · 숫자 바꾼 문제",
+  q=r"$f(z) = \frac{5z+2}{z(1-z)}$ 을 부분분수로 나눈 뒤, (a) $0 < |z| < 1$ 과 (b) $|z| > 1$ 에서 로랑 급수를 구하시오.",
+  hint=r"부분분수 $\frac2z+\frac{7}{1-z}$ 로 나눈 뒤, $|z|>1$ 에서는 $\frac{1}{1-1/z}$ 꼴로 바꿔 공비의 크기가 $1$ 보다 작게 만들어요.",
+  ans=r"(a) $\frac2z+7\sum_{k=0}^\infty z^k$ $\quad$ (b) $-\frac5z-7\sum_{k=2}^\infty\frac1{z^k}$",
+  sol=[r"$\frac{5z+2}{z(1-z)} = \frac{2}{z} + \frac{7}{1-z}$ ($z=0$ 과 $z=1$ 을 넣어 계수를 구해요).",
+       r"• (a) $0 < |z| < 1$: $|z| < 1$ 이므로 $\frac{7}{1-z} = 7\sum_{k=0}^{\infty} z^k \implies f(z) = \frac{2}{z} + 7\sum_{k=0}^{\infty} z^k$.",
+       r"• (b) $|z| > 1$: $\left|\frac{1}{z}\right| < 1$ 이므로 $\frac{7}{1-z} = -\frac{7}{z}\frac{1}{1 - 1/z} = -\sum_{k=1}^{\infty} \frac{7}{z^k}$. 따라서 $f(z) = \frac{2}{z} - \sum_{k=1}^{\infty} \frac{7}{z^k} = -\frac{5}{z} - 7\sum_{k=2}^{\infty}\frac{1}{z^k}$."],
   check=_c)
 
 
@@ -192,16 +193,16 @@ P(id="F2-12", ch=15, sec="15.3", type="15-fint",
 
 
 def _c():
-    assert EQ(integrate(exp(-x)*sin(A*x), (x, 0, oo), conds='none'), A/(1 + A**2))
-    v = mp.quadosc(lambda a: a*mp.sin(a)/(1 + a*a), [0, mp.inf], omega=1)
-    assert abs(v - mp.pi/2*mp.e**-1) < 1e-9
+    assert EQ(integrate(exp(-5*x)*sin(A*x), (x, 0, oo), conds='none'), A/(25 + A**2))
+    v = mp.quadosc(lambda a: a*mp.sin(a)/(25 + a*a), [0, mp.inf], omega=1)
+    assert abs(v - mp.pi/2*mp.e**-5) < 1e-9
 P(id="F2-13", ch=15, sec="15.3", type="15-fint",
-  src=r"Zill 15.3 예제 유형 · 새 문제",
-  q=r"$f(x)=e^{-x}\ (x>0)$ 의 푸리에 사인 적분 표현을 구하고, 이를 이용해 $\displaystyle\int_0^\infty\frac{\alpha\sin\alpha}{1+\alpha^2}\,d\alpha$ 를 구하시오.",
-  hint=r"사인 적분: $f(x)=\frac2\pi\int_0^\infty B(\alpha)\sin\alpha x\,d\alpha$, $B(\alpha)=\int_0^\infty e^{-x}\sin\alpha x\,dx$. 그다음 $x=1$ 을 넣어요.",
-  ans=r"$e^{-x}=\dfrac2\pi\displaystyle\int_0^\infty\frac{\alpha\sin\alpha x}{1+\alpha^2}d\alpha\ (x>0)$, $\ \displaystyle\int_0^\infty\frac{\alpha\sin\alpha}{1+\alpha^2}d\alpha=\frac{\pi}{2e}$",
-  sol=[r"$B(\alpha)=\int_0^\infty e^{-x}\sin\alpha x\,dx=\frac{\alpha}{1+\alpha^2}$",
-       r"$e^{-x}=\frac2\pi\int_0^\infty\frac{\alpha\sin\alpha x}{1+\alpha^2}d\alpha$, $\ x=1$: $e^{-1}=\frac2\pi\int_0^\infty\frac{\alpha\sin\alpha}{1+\alpha^2}d\alpha$ → $\frac{\pi}{2e}$"],
+  src=r"Zill 15.3 예제 유형 · 숫자 바꾼 문제",
+  q=r"$f(x)=e^{-5x}\ (x>0)$ 의 푸리에 사인 적분 표현을 구하고, 이를 이용해 $\displaystyle\int_0^\infty\frac{\alpha\sin\alpha}{25+\alpha^2}\,d\alpha$ 를 구하시오.",
+  hint=r"사인 적분: $f(x)=\frac2\pi\int_0^\infty B(\alpha)\sin\alpha x\,d\alpha$, $B(\alpha)=\int_0^\infty e^{-5x}\sin\alpha x\,dx$. 그다음 $x=1$ 을 넣어요.",
+  ans=r"$e^{-5x}=\dfrac2\pi\displaystyle\int_0^\infty\frac{\alpha\sin\alpha x}{25+\alpha^2}d\alpha\ (x>0)$, $\ \displaystyle\int_0^\infty\frac{\alpha\sin\alpha}{25+\alpha^2}d\alpha=\frac{\pi}{2e^5}$",
+  sol=[r"$B(\alpha)=\int_0^\infty e^{-5x}\sin\alpha x\,dx=\frac{\alpha}{25+\alpha^2}$",
+       r"$e^{-5x}=\frac2\pi\int_0^\infty\frac{\alpha\sin\alpha x}{25+\alpha^2}d\alpha$, $\ x=1$: $e^{-5}=\frac2\pi\int_0^\infty\frac{\alpha\sin\alpha}{25+\alpha^2}d\alpha$ → $\frac{\pi}{2e^5}$"],
   check=_c)
 
 
