@@ -138,32 +138,34 @@ P(id="F2-72", ch=17, sec="17.4", type="17-cr",
 
 # ───────── 17.5 코시-리만 방정식 ─────────
 def _c():
-    u, v = xr**2 + yr**2, sympify(0)
+    u, v = xr**2 - yr**2, -2*xr*yr
+    assert EQ(expand((xr - I*yr)**2) - (u + I*v), 0)
     sol = solve([diff(u, xr) - diff(v, yr), diff(u, yr) + diff(v, xr)], [xr, yr])
     assert sol == {xr: 0, yr: 0}
 P(id="F2-73", ch=17, sec="17.5", type="17-cr",
-  src=r"Zill 17.5 예제 유형 · 새 문제",
-  q=r"$f(z)=|z|^2$ 이 미분가능한 점과 해석적인 점을 모두 구하시오.",
-  hint=r"$u=x^2+y^2$, $v=0$ 으로 두고 C-R 방정식이 성립하는 점을 찾아요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
+  src=r"Zill 17.5 예제 유형 · 숫자 바꾼 문제",
+  q=r"$f(z)=\bar z^{\,2}$ 이 미분가능한 점과 해석적인 점을 모두 구하시오.",
+  hint=r"$\bar z^{\,2}=(x-iy)^2$ 을 $u+iv$ 로 나누고 C-R 방정식이 성립하는 점을 찾아요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
   ans=r"미분가능: $z=0$ 한 점뿐 ($f'(0)=0$),  해석적인 점: 없음",
-  sol=[r"$u_x=2x$, $u_y=2y$, $v_x=v_y=0$ → C-R: $2x=0$, $2y=0$ → 원점에서만 성립",
+  sol=[r"$\bar z^{\,2}=(x-iy)^2=(x^2-y^2)-2ixy$ → $u=x^2-y^2$, $v=-2xy$",
+       r"$u_x=2x$, $v_y=-2x$ → $x=0$. $\ u_y=-2y$, $-v_x=2y$ → $y=0$. C-R 은 원점에서만 성립",
        r"편도함수가 연속이므로 $z=0$ 에서 미분가능, $f'(0)=u_x+iv_x=0$",
        r"원점의 어떤 근방에서도 다른 점은 미분불가능 → 해석적인 점은 없어요."],
   check=_c)
 
 
 def _c():
-    u, v = 2*xr**2 + yr, yr**2 - xr
+    u, v = xr**2 + 2*yr, 3*yr**2 - 2*xr
     assert EQ(diff(u, yr) + diff(v, xr), 0)
-    assert solve(diff(u, xr) - diff(v, yr), yr) == [2*xr]
-    assert diff(u, xr) + I*diff(v, xr) == 4*xr - I
+    assert solve(diff(u, xr) - diff(v, yr), xr) == [3*yr]
+    assert diff(u, xr) + I*diff(v, xr) == 2*xr - 2*I
 P(id="F2-74", ch=17, sec="17.5", type="17-cr",
-  src=r"Zill 17.5 예제 유형 · 새 문제",
-  q=r"$f(z)=(2x^2+y)+i(y^2-x)$ 가 미분가능한 점의 집합을 구하고, 그 위에서 $f'(z)$ 를 구하시오. 또 $f$ 가 해석적인 점이 있는지 말하시오.",
+  src=r"Zill 17.5 예제 유형 · 숫자 바꾼 문제",
+  q=r"$f(z)=(x^2+2y)+i(3y^2-2x)$ 가 미분가능한 점의 집합을 구하고, 그 위에서 $f'(z)$ 를 구하시오. 또 $f$ 가 해석적인 점이 있는지 말하시오.",
   hint=r"C-R 두 식 중 하나는 항상 성립하고, 다른 하나가 조건을 줘요.",
-  ans=r"직선 $y=2x$ 위에서만 미분가능, $f'(z)=4x-i$, 해석적인 점은 없음",
-  sol=[r"$u_y=1=-v_x$ → 항상 성립.  $u_x=4x$, $v_y=2y$ → $4x=2y$, 곧 $y=2x$",
-       r"직선 $y=2x$ 위에서 $f'(z)=u_x+iv_x=4x-i$",
+  ans=r"직선 $x=3y$ 위에서만 미분가능, $f'(z)=2x-2i$, 해석적인 점은 없음",
+  sol=[r"$u_y=2=-v_x$ → 항상 성립.  $u_x=2x$, $v_y=6y$ → $2x=6y$, 곧 $x=3y$",
+       r"직선 $x=3y$ 위에서 $f'(z)=u_x+iv_x=2x-2i$",
        r"직선은 어떤 점의 근방(원판)도 포함하지 못하므로 해석적인 점은 없어요."],
   check=_c)
 
@@ -186,20 +188,20 @@ P(id="F2-75", ch=17, sec="17.5", type="17-cr",
 
 
 def _c():
-    u, v = xr**3 - 3*xr*yr**2 - 5*yr, 3*xr**2*yr - yr**3 + 5*xr
+    u, v = xr**3 - 3*xr*yr**2 + 6*xr*yr, 3*xr**2*yr - yr**3 + 3*yr**2 - 3*xr**2
     assert EQ(diff(u, xr, 2) + diff(u, yr, 2), 0)
     assert EQ(diff(u, xr) - diff(v, yr), 0) and EQ(diff(u, yr) + diff(v, xr), 0)
     zz = xr + I*yr
-    assert EQ(expand(zz**3 + 5*I*zz) - (u + I*v), 0)
+    assert EQ(expand(zz**3 - 3*I*zz**2) - (u + I*v), 0) and v.subs({xr: 0, yr: 0}) == 0
 P(id="F2-76", ch=17, sec="17.5", type="17-harmonic",
-  src=r"Zill 17.5 예제 유형 · 새 문제",
-  q=r"$u(x,y)=x^3-3xy^2-5y$ 가 조화함수임을 보이고, $v(0,0)=0$ 인 조화켤레함수 $v$ 와 해석함수 $f=u+iv$ 를 $z$ 의 식으로 구하시오.",
-  hint=r"$v_y=u_x$ 를 $y$ 로 적분 → $v_x=-u_y$ 로 $h(x)$ 결정. $z^3=(x^3-3xy^2)+i(3x^2y-y^3)$ 을 기억해요.",
-  ans=r"$v=3x^2y-y^3+5x$, $\ f(z)=z^3+5iz$",
+  src=r"Zill 17.5 예제 유형 · 숫자 바꾼 문제",
+  q=r"$u(x,y)=x^3-3xy^2+6xy$ 가 조화함수임을 보이고, $v(0,0)=0$ 인 조화켤레함수 $v$ 와 해석함수 $f=u+iv$ 를 $z$ 의 식으로 구하시오.",
+  hint=r"$v_y=u_x$ 를 $y$ 로 적분 → $v_x=-u_y$ 로 $h(x)$ 결정. $z^3=(x^3-3xy^2)+i(3x^2y-y^3)$, $z^2=(x^2-y^2)+2ixy$ 를 기억해요.",
+  ans=r"$v=3x^2y-y^3+3y^2-3x^2$, $\ f(z)=z^3-3iz^2$",
   sol=[r"$u_{xx}=6x$, $u_{yy}=-6x$ → $u_{xx}+u_{yy}=0$",
-       r"$v=\int(3x^2-3y^2)\,dy=3x^2y-y^3+h(x)$",
-       r"$v_x=6xy+h'(x)=-u_y=6xy+5$ → $h(x)=5x$ ($v(0,0)=0$)",
-       r"$f=(x^3-3xy^2)+i(3x^2y-y^3)+5i(x+iy)=z^3+5iz$"],
+       r"$v=\int(3x^2-3y^2+6y)\,dy=3x^2y-y^3+3y^2+h(x)$",
+       r"$v_x=6xy+h'(x)=-u_y=6xy-6x$ → $h(x)=-3x^2$ ($v(0,0)=0$)",
+       r"$f=(x^3-3xy^2)+i(3x^2y-y^3)+6xy-3i(x^2-y^2)=z^3-3iz^2$"],
   check=_c)
 
 
@@ -268,14 +270,14 @@ P(id="F2-80", ch=17, sec="17.6", type="17-trans",
 def _c():
     for kk in (0, 1):
         for sg in (1, -1):
-            zz = pi/2 + 2*kk*pi + sg*I*log(2 + sqrt(3))
-            assert EQ(sin(zz), 2)
+            zz = pi/2 + 2*kk*pi + sg*I*log(3 + 2*sqrt(2))
+            assert EQ(sin(zz), 3)
 P(id="F2-81", ch=17, sec="17.7", type="17-trans",
-  src=r"Zill 17.7 예제 유형 · 새 문제",
-  q=r"방정식 $\sin z=2$ 를 만족하는 복소수 $z$ 를 모두 구하시오.",
-  hint=r"$\sin z=\frac{e^{iz}-e^{-iz}}{2i}=2$ 에서 $w=e^{iz}$ 로 두면 $w^2-4iw-1=0$ 이에요.",
-  ans=r"$z=\dfrac\pi2+2n\pi\pm i\ln(2+\sqrt3)\ (n\in\mathbb Z)$",
-  sol=[r"$w=e^{iz}$: $w-\frac1w=4i$ → $w^2-4iw-1=0$ → $w=\frac{4i\pm\sqrt{-12}}{2}=(2\pm\sqrt3)i$",
-       r"$iz=\ln(2\pm\sqrt3)+i\left(\frac\pi2+2n\pi\right)$ → $z=\frac\pi2+2n\pi-i\ln(2\pm\sqrt3)$",
-       r"$\ln(2-\sqrt3)=-\ln(2+\sqrt3)$ 이므로 $z=\frac\pi2+2n\pi\pm i\ln(2+\sqrt3)$ (실수해는 없어요)"],
+  src=r"Zill 17.7 예제 유형 · 숫자 바꾼 문제",
+  q=r"방정식 $\sin z=3$ 을 만족하는 복소수 $z$ 를 모두 구하시오.",
+  hint=r"$\sin z=\frac{e^{iz}-e^{-iz}}{2i}=3$ 에서 $w=e^{iz}$ 로 두면 $w^2-6iw-1=0$ 이에요.",
+  ans=r"$z=\dfrac\pi2+2n\pi\pm i\ln(3+2\sqrt2)\ (n\in\mathbb Z)$",
+  sol=[r"$w=e^{iz}$: $w-\frac1w=6i$ → $w^2-6iw-1=0$ → $w=\frac{6i\pm\sqrt{-32}}{2}=(3\pm2\sqrt2)i$",
+       r"$iz=\ln(3\pm2\sqrt2)+i\left(\frac\pi2+2n\pi\right)$ → $z=\frac\pi2+2n\pi-i\ln(3\pm2\sqrt2)$",
+       r"$(3-2\sqrt2)(3+2\sqrt2)=1$ 이라 $\ln(3-2\sqrt2)=-\ln(3+2\sqrt2)$ → $z=\frac\pi2+2n\pi\pm i\ln(3+2\sqrt2)$ (실수해는 없어요)"],
   check=_c)

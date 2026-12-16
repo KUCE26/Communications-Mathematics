@@ -104,45 +104,45 @@ P(id="F4-06", old="PB-6", ch=19, sec="19.6", type="19-indent",
 
 
 def _c():
-    z1, z2 = exp(I*pi/4), exp(3*I*pi/4)
+    z1, z2 = 1 + I, -1 + I
     r1, r2 = 1/(4*z1**3), 1/(4*z2**3)
-    assert EQ(r1, exp(-3*I*pi/4)/4) and EQ(r2, exp(-I*pi/4)/4)
-    assert EQ(r1 + r2, -sqrt(2)*I/4)
-    assert EQ(2*pi*I*(r1 + r2), pi/sqrt(2))
-    assert EQ(integrate(1/(x**4 + 1), (x, 0, oo)), pi/(2*sqrt(2)))
+    assert EQ(r1, -(1 + I)/16) and EQ(r2, (1 - I)/16)
+    assert EQ(r1 + r2, -I/8)
+    assert EQ(2*pi*I*(r1 + r2), pi/4)
+    assert EQ(integrate(1/(x**4 + 4), (x, 0, oo)), pi/8)
 P(id="F4-07", old="b19-3", ch=19, sec="19.6", type="19-indent",
-  src=r"Zill 19.6 · 옛 기말 문제 은행 b19-3",
-  q=r"유수 정리를 이용하여 $\int_0^{\infty} \frac{dx}{x^4 + 1}$ 의 값을 구하시오.",
-  hint=r"$\int_{-\infty}^\infty$ 를 상반평면 반원 경로로 구한 뒤 우함수라서 반으로 나눠요. 상반평면 극점은 $e^{i\pi/4},\ e^{i3\pi/4}$ 예요.",
-  ans=r"$\dfrac{\pi}{2\sqrt2}$",
-  sol=[r"$f(z) = \frac{1}{z^4 + 1}$ 의 상반평면($\text{Im}\,z > 0$) 극점은 $z_1 = e^{i\pi/4}$ 와 $z_2 = e^{i3\pi/4}$ 입니다.",
-       r"$\text{Res}(f, e^{i\pi/4}) = \frac{1}{4(e^{i\pi/4})^3} = \frac{1}{4e^{i3\pi/4}} = \frac{1}{4}e^{-i3\pi/4}$.",
-       r"$\text{Res}(f, e^{i3\pi/4}) = \frac{1}{4(e^{i3\pi/4})^3} = \frac{1}{4e^{i9\pi/4}} = \frac{1}{4}e^{-i\pi/4}$.",
-       r"두 유수의 합은 $\frac{1}{4}\left(-\frac{1}{\sqrt{2}} - \frac{i}{\sqrt{2}}\right) + \frac{1}{4}\left(\frac{1}{\sqrt{2}} - \frac{i}{\sqrt{2}}\right) = -\frac{\sqrt{2}}{4}i$ 이므로 $\int_{-\infty}^{\infty}\frac{dx}{x^4+1} = 2\pi i \cdot \left(-\frac{\sqrt{2}}{4}i\right) = \frac{\pi}{\sqrt{2}}$, 따라서 $\int_0^{\infty}\frac{dx}{x^4+1} = \frac{\pi}{2\sqrt{2}}$ 입니다."],
+  src=r"Zill 19.6 · 옛 기말 문제 은행 b19-3 · 숫자 바꾼 문제",
+  q=r"유수 정리를 이용하여 $\int_0^{\infty} \frac{dx}{x^4 + 4}$ 의 값을 구하시오.",
+  hint=r"$\int_{-\infty}^\infty$ 를 상반평면 반원 경로로 구한 뒤 우함수라서 반으로 나눠요. $z^4=-4$ 의 근은 $\pm1\pm i$ 이고, 상반평면 극점은 $1+i,\ -1+i$ 예요.",
+  ans=r"$\dfrac{\pi}{8}$",
+  sol=[r"$f(z) = \frac{1}{z^4 + 4}$ 의 상반평면($\text{Im}\,z > 0$) 극점은 $z_1 = 1+i$ 와 $z_2 = -1+i$ 입니다.",
+       r"단순극점이므로 $\text{Res}(f, z_k) = \frac{1}{4z_k^3}$. $(1+i)^3=-2+2i$ 이라 $\text{Res}(f,1+i)=\frac{1}{4(-2+2i)}=-\frac{1+i}{16}$.",
+       r"$(-1+i)^3=2+2i$ 이라 $\text{Res}(f,-1+i)=\frac{1}{4(2+2i)}=\frac{1-i}{16}$.",
+       r"두 유수의 합은 $-\frac{i}{8}$ 이므로 $\int_{-\infty}^{\infty}\frac{dx}{x^4+4} = 2\pi i \cdot \left(-\frac{i}{8}\right) = \frac{\pi}{4}$, 따라서 $\int_0^{\infty}\frac{dx}{x^4+4} = \frac{\pi}{8}$ 입니다."],
   check=_c)
 
 
 def _c():
-    g = exp(I*z)/(z*(z**2 - 2*z + 2))
-    tot = 2*pi*I*residue(g, z, 1 + I) + pi*I*residue(g, z, 0)
-    want = pi/2*(1 + exp(-1)*(sin(1) - cos(1)))
+    g = exp(I*z)/(z*(z**2 - 4*z + 5))
+    tot = 2*pi*I*residue(g, z, 2 + I) + pi*I*residue(g, z, 0)
+    want = pi/5*(1 + exp(-1)*(2*sin(2) - cos(2)))
     assert EQ(im(expand(tot, complex=True)), want)
-    f = lambda q: mp.sin(q)/(q*(q*q - 2*q + 2)) if q != 0 else mp.mpf(1)/2
+    f = lambda q: mp.sin(q)/(q*(q*q - 4*q + 5)) if q != 0 else mp.mpf(1)/5
     num = mp.quadosc(f, [-mp.inf, 0], omega=1) + mp.quadosc(f, [0, mp.inf], omega=1)
     assert abs(num - complex(N(want, 30)).real) < 1e-9
 P(id="F4-08", old="ex19-2", ch=19, sec="19.6", type="19-indent",
-  src=r"Zill 19.6 · 옛 개념 정리 예상 문제 19-2",
-  q=r"우회 경로(Indented contour)를 이용하여 다음 코시 주값(Cauchy Principal Value)을 구하시오.<br> $$\text{P.V.} \int_{-\infty}^{\infty} \frac{\sin x}{x(x^2 - 2x + 2)}\,dx$$",
-  hint=r"$g(z)=\frac{e^{iz}}{z(z^2-2z+2)}$ 로 두고, 상반평면 극점 $1+i$ 는 $2\pi i\operatorname{Res}$, 실축 위 극점 $0$ 은 $\pi i\operatorname{Res}$ 로 더한 뒤 허수부를 취해요.",
-  ans=r"$\dfrac{\pi}{2}\left\{1+e^{-1}(\sin1-\cos1)\right\}$",
-  sol=[r"복소함수 $g(z) = \frac{e^{iz}}{z(z^2 - 2z + 2)} = \frac{e^{iz}}{z(z - (1+i))(z - (1-i))}$로 둡니다.",
-       r"① 상반평면($\text{Im}\,z > 0$) 내부 극점: $z = 1+i$.",
-       r"$\text{Res}(g, 1+i) = \frac{e^{i(1+i)}}{(1+i)(2i)} = \frac{e^{-1+i}}{-2+2i} = -\frac{e^{-1+i}(1+i)}{4}$.",
+  src=r"Zill 19.6 · 옛 개념 정리 예상 문제 19-2 · 숫자 바꾼 문제",
+  q=r"우회 경로(Indented contour)를 이용하여 다음 코시 주값(Cauchy Principal Value)을 구하시오.<br> $$\text{P.V.} \int_{-\infty}^{\infty} \frac{\sin x}{x(x^2 - 4x + 5)}\,dx$$",
+  hint=r"$g(z)=\frac{e^{iz}}{z(z^2-4z+5)}$ 로 두고, 상반평면 극점 $2+i$ 는 $2\pi i\operatorname{Res}$, 실축 위 극점 $0$ 은 $\pi i\operatorname{Res}$ 로 더한 뒤 허수부를 취해요.",
+  ans=r"$\dfrac{\pi}{5}\left\{1+e^{-1}(2\sin2-\cos2)\right\}$",
+  sol=[r"복소함수 $g(z) = \frac{e^{iz}}{z(z^2 - 4z + 5)} = \frac{e^{iz}}{z(z - (2+i))(z - (2-i))}$로 둡니다.",
+       r"① 상반평면($\text{Im}\,z > 0$) 내부 극점: $z = 2+i$.",
+       r"$\text{Res}(g, 2+i) = \frac{e^{i(2+i)}}{(2+i)(2i)} = \frac{e^{-1+2i}}{-2+4i} = -\frac{(1+2i)e^{-1+2i}}{10}$.",
        r"② 실축 위 단순극점: $z = 0$.",
-       r"$\text{Res}(g, 0) = \frac{e^0}{2} = \frac{1}{2}$.",
-       r"③ 주값 공식 적용: $\text{P.V.}\int_{-\infty}^\infty g(x)\,dx = 2\pi i\,\text{Res}(g, 1+i) + \pi i\,\text{Res}(g, 0)$",
-       r"$= -\frac{\pi i}{2}(1+i)e^{-1}(\cos 1 + i\sin 1) + \frac{\pi i}{2}$.",
-       r"양변의 허수부($\text{Im}$)를 취하면: $\mathbf{\frac{\pi}{2}\big\{1 + e^{-1}(\sin 1 - \cos 1)\big\}}$."],
+       r"$\text{Res}(g, 0) = \frac{e^0}{5} = \frac{1}{5}$.",
+       r"③ 주값 공식 적용: $\text{P.V.}\int_{-\infty}^\infty g(x)\,dx = 2\pi i\,\text{Res}(g, 2+i) + \pi i\,\text{Res}(g, 0)$",
+       r"$= -\frac{\pi i}{5}(1+2i)e^{-1}(\cos 2 + i\sin 2) + \frac{\pi i}{5}$.",
+       r"$(1+2i)(\cos2+i\sin2)$ 의 실수부가 $\cos2-2\sin2$ 이므로 양변의 허수부($\text{Im}$)를 취하면: $\mathbf{\frac{\pi}{5}\big\{1 + e^{-1}(2\sin 2 - \cos 2)\big\}}$."],
   check=_c)
 
 
@@ -169,20 +169,25 @@ P(id="F4-09", ch=12, sec="12.1", type="12-ortho",
 
 
 def _c():
-    assert 1/pi*integrate(pi - x, (x, 0, pi)) == pi/2
-    assert EQ(1/pi*integrate((pi - x)*cos(nn*x), (x, 0, pi)), (1 - (-1)**nn)/(nn**2*pi))
-    assert EQ(1/pi*integrate((pi - x)*sin(nn*x), (x, 0, pi)), 1/nn)
+    f_l, f_r = -pi, pi - x
+    assert (integrate(f_l, (x, -pi, 0)) + integrate(f_r, (x, 0, pi)))/pi == -pi/2
+    assert EQ((integrate(f_l*cos(nn*x), (x, -pi, 0)) + integrate(f_r*cos(nn*x), (x, 0, pi)))/pi, (1 - (-1)**nn)/(nn**2*pi))
+    assert EQ((integrate(f_l*sin(nn*x), (x, -pi, 0)) + integrate(f_r*sin(nn*x), (x, 0, pi)))/pi, (2 - (-1)**nn)/nn)
     assert abs(mp.nsum(lambda k: 1/(2*k + 1)**2, [0, mp.inf]) - mp.pi**2/8) < 1e-10
-    assert abs(mp.nsum(lambda k: (-1)**k/(2*k + 1), [0, mp.inf]) - mp.pi/4) < 1e-10
+    xs = mp.mpf('1.0')                                  # 부분합이 f 로 가는지 한 점에서 확인
+    s = -mp.pi/4 + mp.fsum(((1 - (-1)**j)/(j*j*mp.pi))*mp.cos(j*xs) + ((2 - (-1)**j)/j)*mp.sin(j*xs) for j in range(1, 40001))
+    assert abs(s - (mp.pi - xs)) < 2e-3
 P(id="F4-10", ch=12, sec="12.2", type="12-fs",
-  src=r"수업 12.2 예제 1 · 새 문제",
-  q=r"$f(x)=\begin{cases}0,&-\pi<x<0\\\pi-x,&0\le x<\pi\end{cases}$ 의 푸리에 급수를 구하고, (a) $x=0$ 에서의 수렴값으로 $\displaystyle\sum_{k=0}^\infty\frac{1}{(2k+1)^2}$ 을, (b) $x=\dfrac\pi2$ 를 대입해 $\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}$ 을 구하시오.",
-  hint=r"$a_n=\frac1\pi\int_0^\pi(\pi-x)\cos nx\,dx$, $b_n=\frac1\pi\int_0^\pi(\pi-x)\sin nx\,dx$. $x=0$ 은 불연속점이라 급수는 $\frac{f(0+)+f(0-)}{2}$ 로 수렴해요.",
-  ans=r"$f(x)\sim\dfrac\pi4+\displaystyle\sum_{n=1}^\infty\left[\frac{1-(-1)^n}{n^2\pi}\cos nx+\frac1n\sin nx\right]$ $\quad$ (a) $\dfrac{\pi^2}{8}$ $\quad$ (b) $\dfrac\pi4$",
-  sol=[r"$a_0=\frac1\pi\int_0^\pi(\pi-x)\,dx=\frac\pi2$, $\ a_n=\frac{1-(-1)^n}{n^2\pi}$, $\ b_n=\frac1n$",
-       r"(a) $x=0$: $\frac{\pi+0}{2}=\frac\pi4+\frac2\pi\sum_{k=0}^\infty\frac{1}{(2k+1)^2}$ → $\sum\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}$",
-       r"(b) $x=\frac\pi2$ (연속, $f=\frac\pi2$): $a_n\ne0$ 인 홀수 $n$ 에서 $\cos\frac{n\pi}2=0$ 이라 코사인 항이 모두 사라짐",
-       r"$\frac\pi2=\frac\pi4+\sum_{n=1}^\infty\frac{\sin\frac{n\pi}{2}}{n}=\frac\pi4+\left(1-\frac13+\frac15-\cdots\right)$ → $\frac\pi4$"],
+  src=r"수업 12.2 예제 1 유형 · 숫자 바꾼 문제",
+  q=r"$f(x)=\begin{cases}-\pi,&-\pi<x<0\\\pi-x,&0\le x<\pi\end{cases}$ 의 푸리에 급수를 구하고, (a) $x=0$ 에서의 수렴값으로 $\displaystyle\sum_{k=0}^\infty\frac{1}{(2k+1)^2}$ 을, (b) $x=\dfrac\pi2$ 를 대입해 $\displaystyle\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}$ 을 구하시오.",
+  hint=r"두 구간으로 나눠 적분해요: $a_n=\frac1\pi\left[\int_{-\pi}^0(-\pi)\cos nx\,dx+\int_0^\pi(\pi-x)\cos nx\,dx\right]$. $x=0$ 은 불연속점이라 급수는 $\frac{f(0+)+f(0-)}{2}$ 로 수렴해요.",
+  ans=r"$f(x)\sim-\dfrac\pi4+\displaystyle\sum_{n=1}^\infty\left[\frac{1-(-1)^n}{n^2\pi}\cos nx+\frac{2-(-1)^n}{n}\sin nx\right]$ $\quad$ (a) $\dfrac{\pi^2}{8}$ $\quad$ (b) $\dfrac\pi4$",
+  sol=[r"$a_0=\frac1\pi\left(-\pi^2+\frac{\pi^2}{2}\right)=-\frac\pi2$ → 상수항 $-\frac\pi4$",
+       r"$a_n$: 왼쪽 구간의 $\int_{-\pi}^0\cos nx\,dx=0$ 이라 $\frac1\pi\int_0^\pi(\pi-x)\cos nx\,dx=\frac{1-(-1)^n}{n^2\pi}$",
+       r"$b_n=\frac1\pi\int_0^\pi(\pi-x)\sin nx\,dx-\int_{-\pi}^0\sin nx\,dx=\frac1n+\frac{1-(-1)^n}{n}=\frac{2-(-1)^n}{n}$",
+       r"(a) $x=0$: $\frac{-\pi+\pi}{2}=0=-\frac\pi4+\frac2\pi\sum_{k=0}^\infty\frac{1}{(2k+1)^2}$ → $\sum\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}$",
+       r"(b) $x=\frac\pi2$ (연속, $f=\frac\pi2$): 홀수 $n$ 에서 $\cos\frac{n\pi}2=0$, 짝수 $n$ 에서 $\sin\frac{n\pi}2=0$ 이고 홀수 $n$ 의 $b_n=\frac3n$",
+       r"$\frac\pi2=-\frac\pi4+3\left(1-\frac13+\frac15-\cdots\right)$ → $\sum_{k=0}^\infty\frac{(-1)^k}{2k+1}=\frac\pi4$"],
   check=_c)
 
 
@@ -205,21 +210,21 @@ P(id="F4-11", ch=12, sec="12.2", type="12-fs",
 
 
 def _c():
-    assert EQ(2/pi*integrate(exp(x), (x, 0, pi)), 2*(exp(pi) - 1)/pi)
-    assert EQ(2/pi*integrate(exp(x)*cos(nn*x), (x, 0, pi)), 2*(exp(pi)*(-1)**nn - 1)/(pi*(1 + nn**2)))
+    assert EQ(2/pi*integrate(exp(-x), (x, 0, pi)), 2*(1 - exp(-pi))/pi)
+    assert EQ(2/pi*integrate(exp(-x)*cos(nn*x), (x, 0, pi)), 2*(1 - (-1)**nn*exp(-pi))/(pi*(1 + nn**2)))
     x0 = mp.mpf('-0.8')
-    a = lambda j: 2*(mp.exp(mp.pi)*(-1)**j - 1)/(mp.pi*(1 + j*j))
-    s = (mp.exp(mp.pi) - 1)/mp.pi + mp.fsum(a(j)*mp.cos(j*x0) for j in range(1, 20001))
-    assert abs(s - mp.exp(-x0)) < 2e-3
+    a = lambda j: 2*(1 - (-1)**j*mp.exp(-mp.pi))/(mp.pi*(1 + j*j))
+    s = (1 - mp.exp(-mp.pi))/mp.pi + mp.fsum(a(j)*mp.cos(j*x0) for j in range(1, 20001))
+    assert abs(s - mp.exp(x0)) < 2e-3
 P(id="F4-12", ch=12, sec="12.3", type="12-half",
-  src=r"숙제 12.3 #54 유형 · 새 문제",
-  q=r"$f(x)=e^x\ (0<x<\pi)$ 를 푸리에 코사인 급수로 전개하시오. 또 이 급수가 (a) 구간 $-\pi<x<0$ 에서 나타내는 함수와 (b) $x=0$, $x=\pi$ 에서 수렴하는 값을 쓰시오.",
-  hint=r"$\int e^x\cos nx\,dx=\frac{e^x(\cos nx+n\sin nx)}{1+n^2}$. 코사인 급수는 우함수 확장을 나타내고, 우함수 확장은 $x=0$, $x=\pm\pi$ 에서 연속이에요.",
-  ans=r"$e^x\sim\dfrac{e^\pi-1}{\pi}+\dfrac2\pi\displaystyle\sum_{n=1}^\infty\frac{(-1)^ne^\pi-1}{1+n^2}\cos nx$ $\quad$ (a) $e^{-x}$ $\quad$ (b) $x=0$ 에서 $1$, $x=\pi$ 에서 $e^\pi$",
-  sol=[r"$a_0=\frac2\pi\int_0^\pi e^x\,dx=\frac{2(e^\pi-1)}{\pi}$ → 상수항 $\frac{e^\pi-1}{\pi}$",
-       r"$a_n=\frac2\pi\left[\frac{e^x(\cos nx+n\sin nx)}{1+n^2}\right]_0^\pi=\frac{2\left((-1)^ne^\pi-1\right)}{\pi(1+n^2)}$",
-       r"(a) 우함수 확장: $-\pi<x<0$ 에서 $f(x)=f(-x)=e^{-x}$",
-       r"(b) 우함수 확장 $e^{|x|}$ 는 $x=0$ 과 $x=\pm\pi$ 에서 연속 → $e^0=1$, $e^\pi$"],
+  src=r"숙제 12.3 #54 유형 · 숫자 바꾼 문제",
+  q=r"$f(x)=e^{-x}\ (0<x<\pi)$ 를 푸리에 코사인 급수로 전개하시오. 또 이 급수가 (a) 구간 $-\pi<x<0$ 에서 나타내는 함수와 (b) $x=0$, $x=\pi$ 에서 수렴하는 값을 쓰시오.",
+  hint=r"$\int e^{-x}\cos nx\,dx=\frac{e^{-x}(n\sin nx-\cos nx)}{1+n^2}$. 코사인 급수는 우함수 확장을 나타내고, 우함수 확장은 $x=0$, $x=\pm\pi$ 에서 연속이에요.",
+  ans=r"$e^{-x}\sim\dfrac{1-e^{-\pi}}{\pi}+\dfrac2\pi\displaystyle\sum_{n=1}^\infty\frac{1-(-1)^ne^{-\pi}}{1+n^2}\cos nx$ $\quad$ (a) $e^{x}$ $\quad$ (b) $x=0$ 에서 $1$, $x=\pi$ 에서 $e^{-\pi}$",
+  sol=[r"$a_0=\frac2\pi\int_0^\pi e^{-x}\,dx=\frac{2(1-e^{-\pi})}{\pi}$ → 상수항 $\frac{1-e^{-\pi}}{\pi}$",
+       r"$a_n=\frac2\pi\left[\frac{e^{-x}(n\sin nx-\cos nx)}{1+n^2}\right]_0^\pi=\frac{2\left(1-(-1)^ne^{-\pi}\right)}{\pi(1+n^2)}$",
+       r"(a) 우함수 확장: $-\pi<x<0$ 에서 $f(x)=f(-x)=e^{x}$",
+       r"(b) 우함수 확장 $e^{-|x|}$ 는 $x=0$ 과 $x=\pm\pi$ 에서 연속 → $e^0=1$, $e^{-\pi}$"],
   check=_c)
 
 
@@ -349,21 +354,22 @@ P(id="F4-19", ch=17, sec="17.5", type="17-harmonic",
 
 
 def _c():
-    u, v = 3*xr**2*yr**2, -6*xr**2*yr**2
+    u, v = 4*xr**2*yr**3, -6*xr**3*yr**2
     e1 = factor(diff(u, xr) - diff(v, yr)); e2 = factor(diff(u, yr) + diff(v, xr))
-    assert EQ(e1, 6*xr*yr*(yr + 2*xr)) and EQ(e2, 6*xr*yr*(xr - 2*yr))
-    sols = solve([e1, e2], [xr, yr], dict=True)
-    assert all(s_.get(xr, 1) == 0 or s_.get(yr, 1) == 0 for s_ in sols)
-    assert (diff(u, xr) + I*diff(v, xr)).subs(yr, 0) == 0 and (diff(u, xr) + I*diff(v, xr)).subs(xr, 0) == 0
+    assert EQ(e1, 4*xr*yr*(3*xr**2 + 2*yr**2)) and EQ(e2, -6*xr**2*yr**2)
+    for pt in ({xr: 0, yr: R(3)}, {xr: R(-2), yr: 0}):
+        assert e1.subs(pt) == 0 and e2.subs(pt) == 0
+        assert (diff(u, xr) + I*diff(v, xr)).subs(pt) == 0
+    assert e2.subs({xr: 1, yr: 1}) != 0
 P(id="F4-20", ch=17, sec="17.5", type="17-cr",
-  src=r"수업 17.5 복습문제 유형 · 새 문제",
-  q=r"$f(z)=3x^2y^2-6ix^2y^2$ 이 미분가능한 점을 모두 구하고, 그 점에서 $f'(z)$ 의 값을 구하시오. 또 $f$ 가 해석적인 점이 있는지 판단하시오.",
-  hint=r"$u=3x^2y^2$, $v=-6x^2y^2$ 로 코시-리만 방정식 두 개를 인수분해해요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
+  src=r"수업 17.5 복습문제 유형 · 숫자 바꾼 문제",
+  q=r"$f(z)=4x^2y^3-6ix^3y^2$ 이 미분가능한 점을 모두 구하고, 그 점에서 $f'(z)$ 의 값을 구하시오. 또 $f$ 가 해석적인 점이 있는지 판단하시오.",
+  hint=r"$u=4x^2y^3$, $v=-6x^3y^2$ 로 코시-리만 방정식 두 개를 인수분해해요. 해석적이려면 그 점의 근방 전체에서 미분가능해야 해요.",
   ans=r"좌표축 위의 점 ($x=0$ 또는 $y=0$) 에서만 미분가능하고 거기서 $f'(z)=0$; 해석적인 점은 없음",
-  sol=[r"$u_x=6xy^2$, $v_y=-12x^2y$ → $u_x=v_y$: $6xy(y+2x)=0$",
-       r"$u_y=6x^2y$, $-v_x=12xy^2$ → $u_y=-v_x$: $6xy(x-2y)=0$",
-       r"두 식을 모두 만족: $xy=0$, 또는 $y=-2x$ 이고 $x=2y$ (원점뿐). 편도함수가 연속이므로 $x$ 축과 $y$ 축 위에서 미분가능",
-       r"그 점에서 $f'=u_x+iv_x=6xy^2-12ixy^2=0$. 좌표축 위 어느 점의 근방에도 미분불가능한 점이 있으므로 해석적인 점은 없어요."],
+  sol=[r"$u_x=8xy^3$, $v_y=-12x^3y$ → $u_x=v_y$: $8xy^3+12x^3y=4xy(2y^2+3x^2)=0$",
+       r"$u_y=12x^2y^2$, $-v_x=18x^2y^2$ → $u_y=-v_x$: $6x^2y^2=0$",
+       r"$2y^2+3x^2=0$ 은 원점뿐이므로 두 식 모두 $xy=0$, 곧 $x$ 축과 $y$ 축 위의 점이에요. 편도함수가 연속이므로 거기서 미분가능해요.",
+       r"그 점에서 $f'=u_x+iv_x=8xy^3-18ix^2y^2=0$. 좌표축 위 어느 점의 근방에도 미분불가능한 점이 있으므로 해석적인 점은 없어요."],
   check=_c)
 
 
@@ -400,17 +406,17 @@ P(id="F4-22", ch=17, sec="17.8", type="17-trans",
 
 def _c():
     for th0 in (0.0, 0.7, 1.3, 2.9):
-        assert abs((3*mp.expj(th0))**2 + 1) >= 8 - 1e-12
-    assert EQ(6*pi*R(1, 8), 3*pi/4)
-    assert NEAR(contour(lambda w: 1/(w*w + 1), 0, 3), 0)
-    assert EQ(residue(1/(z**2 + 1), z, I) + residue(1/(z**2 + 1), z, -I), 0)
+        assert abs((3*mp.expj(th0))**2 + 4) >= 5 - 1e-12
+    assert EQ(6*pi*R(1, 5), 6*pi/5)
+    assert NEAR(contour(lambda w: 1/(w*w + 4), 0, 3), 0)
+    assert EQ(residue(1/(z**2 + 4), z, 2*I) + residue(1/(z**2 + 4), z, -2*I), 0)
 P(id="F4-23", ch=18, sec="18.1", type="18-path",
-  src=r"Zill 18.1 심화 (ML 부등식) · 새 문제",
-  q=r"$C$ 가 양의 방향 원 $|z|=3$ 일 때 (a) ML 부등식으로 $\left|\displaystyle\oint_C\frac{dz}{z^2+1}\right|$ 의 상계를 구하고, (b) 실제 값을 구하시오.",
-  hint=r"$|z|=3$ 위에서 $|z^2+1|\ge|z|^2-1=8$, 원의 길이 $L=6\pi$. (b) 는 두 극점 $\pm i$ 의 유수 합이에요.",
-  ans=r"(a) $\dfrac{3\pi}4$ 이하 $\quad$ (b) $0$",
-  sol=[r"(a) $\left|\frac1{z^2+1}\right|\le\frac18=M$, $L=6\pi$ → $\left|\oint\right|\le ML=\frac{3\pi}4$",
-       r"(b) $\operatorname{Res}(\pm i)=\pm\frac1{2i}$, 합 $0$ → $\oint=0$ (상계 $\frac{3\pi}4$ 안에 있어요)"],
+  src=r"Zill 18.1 심화 (ML 부등식) · 숫자 바꾼 문제",
+  q=r"$C$ 가 양의 방향 원 $|z|=3$ 일 때 (a) ML 부등식으로 $\left|\displaystyle\oint_C\frac{dz}{z^2+4}\right|$ 의 상계를 구하고, (b) 실제 값을 구하시오.",
+  hint=r"$|z|=3$ 위에서 $|z^2+4|\ge|z|^2-4=5$, 원의 길이 $L=6\pi$. (b) 는 부분분수로 두 특이점 $\pm2i$ 둘레의 적분을 더해요.",
+  ans=r"(a) $\dfrac{6\pi}5$ 이하 $\quad$ (b) $0$",
+  sol=[r"(a) $\left|\frac1{z^2+4}\right|\le\frac15=M$, $L=6\pi$ → $\left|\oint\right|\le ML=\frac{6\pi}5$",
+       r"(b) $\frac{1}{z^2+4}=\frac{1}{4i}\left(\frac{1}{z-2i}-\frac{1}{z+2i}\right)$, 두 점 모두 원 안 → $\frac{1}{4i}(2\pi i-2\pi i)=0$ (상계 $\frac{6\pi}5$ 안에 있어요)"],
   check=_c)
 
 
@@ -504,17 +510,17 @@ P(id="F4-29", ch=19, sec="19.3", type="19-laurent",
 
 
 def _c():
-    g = z*exp(I*z)/(z**2 + 9)
-    tot = 2*pi*I*residue(g, z, 3*I)
-    assert EQ(im(expand(tot, complex=True)), pi*exp(-3)) and EQ(re(expand(tot, complex=True)), 0)
-    v = 2*mp.quadosc(lambda q: q*mp.sin(q)/(q*q + 9), [0, mp.inf], omega=1)
-    assert abs(v - mp.pi*mp.e**-3) < 1e-8
+    g = z*exp(I*z)/(z**2 + 4)
+    tot = 2*pi*I*residue(g, z, 2*I)
+    assert EQ(im(expand(tot, complex=True)), pi*exp(-2)) and EQ(re(expand(tot, complex=True)), 0)
+    v = 2*mp.quadosc(lambda q: q*mp.sin(q)/(q*q + 4), [0, mp.inf], omega=1)
+    assert abs(v - mp.pi*mp.e**-2) < 1e-8
 P(id="F4-30", ch=19, sec="19.6", type="19-indent",
-  src=r"Zill 19.6 심화 · 새 문제",
-  q=r"유수 정리를 이용해 $\displaystyle\int_{-\infty}^\infty\frac{x\sin x}{x^2+9}\,dx$ 를 구하시오.",
-  hint=r"$\oint\frac{ze^{iz}}{z^2+9}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 뿐이지만 $e^{iz}$ 가 곱해져 있어서 큰 반원 위 적분이 $0$ 으로 가요.",
-  ans=r"$\dfrac{\pi}{e^3}$",
-  sol=[r"상반평면 극점 $z=3i$: $\operatorname{Res}=\frac{3ie^{-3}}{6i}=\frac{e^{-3}}2$",
-       r"$\int_{-\infty}^\infty\frac{xe^{ix}}{x^2+9}dx=2\pi i\cdot\frac{e^{-3}}2=\pi ie^{-3}$ ($e^{iz}$ 꼴이고 분모 차수가 $1$ 높아 $R\to\infty$ 에서 큰 반원 위 적분은 $0$)",
-       r"허수부: $\int_{-\infty}^\infty\frac{x\sin x}{x^2+9}dx=\pi e^{-3}$"],
+  src=r"Zill 19.6 심화 · 숫자 바꾼 문제",
+  q=r"유수 정리를 이용해 $\displaystyle\int_{-\infty}^\infty\frac{x\sin x}{x^2+4}\,dx$ 를 구하시오.",
+  hint=r"$\oint\frac{ze^{iz}}{z^2+4}dz$ 를 상반평면 반원으로 계산하고 허수부를 취해요. 분모·분자 차수 차가 $1$ 뿐이지만 $e^{iz}$ 가 곱해져 있어서 큰 반원 위 적분이 $0$ 으로 가요.",
+  ans=r"$\dfrac{\pi}{e^2}$",
+  sol=[r"상반평면 극점 $z=2i$: $\operatorname{Res}=\frac{2ie^{-2}}{4i}=\frac{e^{-2}}2$",
+       r"$\int_{-\infty}^\infty\frac{xe^{ix}}{x^2+4}dx=2\pi i\cdot\frac{e^{-2}}2=\pi ie^{-2}$ ($e^{iz}$ 꼴이고 분모 차수가 $1$ 높아 $R\to\infty$ 에서 큰 반원 위 적분은 $0$)",
+       r"허수부: $\int_{-\infty}^\infty\frac{x\sin x}{x^2+4}dx=\pi e^{-2}$"],
   check=_c)

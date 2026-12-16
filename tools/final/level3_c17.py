@@ -112,16 +112,16 @@ P(id="F3-70", ch=17, sec="17.5", type="17-cr",
 
 
 def _c():
-    u, v = 1 - yr**2, 2*yr               # x = 1 일 때 w = (1+iy)^2
-    assert expand((1 + I*yr)**2) == u + I*v
-    assert EQ(u - (1 - v**2/4), 0)
+    u, v = 4 - yr**2, 4*yr               # x = 2 일 때 w = (2+iy)^2
+    assert expand((2 + I*yr)**2) == u + I*v
+    assert EQ(u - (4 - v**2/16), 0)
 P(id="F3-71", ch=17, sec="17.4", type="17-cr",
-  src=r"Zill 17.4 예제 (사상) 유형 · 새 문제",
-  q=r"사상 $w=z^2$ 에 의해 $z$ 평면의 직선 $\operatorname{Re}z=1$ 이 $w$ 평면($w=u+iv$)에서 어떤 곡선으로 옮겨지는지 구하시오.",
-  hint=r"$z=1+iy$ 를 넣어 $u,\ v$ 를 $y$ 로 나타낸 뒤 $y$ 를 소거해요.",
-  ans=r"포물선 $u=1-\dfrac{v^2}{4}$",
-  sol=[r"$w=(1+iy)^2=1-y^2+2iy$ → $u=1-y^2$, $v=2y$",
-       r"$y=\frac v2$ 를 넣으면 $u=1-\frac{v^2}{4}$: 꼭짓점 $(1,0)$, 왼쪽으로 열린 포물선"],
+  src=r"Zill 17.4 예제 (사상) 유형 · 숫자 바꾼 문제",
+  q=r"사상 $w=z^2$ 에 의해 $z$ 평면의 직선 $\operatorname{Re}z=2$ 가 $w$ 평면($w=u+iv$)에서 어떤 곡선으로 옮겨지는지 구하시오.",
+  hint=r"$z=2+iy$ 를 넣어 $u,\ v$ 를 $y$ 로 나타낸 뒤 $y$ 를 소거해요.",
+  ans=r"포물선 $u=4-\dfrac{v^2}{16}$",
+  sol=[r"$w=(2+iy)^2=4-y^2+4iy$ → $u=4-y^2$, $v=4y$",
+       r"$y=\frac v4$ 를 넣으면 $u=4-\frac{v^2}{16}$: 꼭짓점 $(4,0)$, 왼쪽으로 열린 포물선"],
   check=_c)
 
 

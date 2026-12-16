@@ -23,13 +23,13 @@ P(id="F2-49", ch=15, sec="15.3", type="15-fint",
 
 
 def _c():
-    assert EQ(integrate(x*exp(-2*x)*cos(A*x), (x, 0, oo), conds='none'), (4 - A**2)/(4 + A**2)**2)
+    assert EQ(integrate(x*exp(-3*x)*cos(A*x), (x, 0, oo), conds='none'), (9 - A**2)/(9 + A**2)**2)
 P(id="F2-50", ch=15, sec="15.3", type="15-fint",
-  src=r"Zill 15.3 연습문제 유형 · 새 문제",
-  q=r"$f(x)=xe^{-2x}\ (x>0)$ 의 푸리에 코사인 적분 표현을 구하시오.",
-  hint=r"$\int_0^\infty xe^{-(2-i\alpha)x}\,dx=\frac{1}{(2-i\alpha)^2}$ 의 실수부를 취하면 편해요.",
-  ans=r"$xe^{-2x}=\dfrac2\pi\displaystyle\int_0^\infty\frac{4-\alpha^2}{(4+\alpha^2)^2}\cos\alpha x\,d\alpha$",
-  sol=[r"$A(\alpha)=\int_0^\infty xe^{-2x}\cos\alpha x\,dx=\operatorname{Re}\frac{1}{(2-i\alpha)^2}=\operatorname{Re}\frac{(2+i\alpha)^2}{(4+\alpha^2)^2}=\frac{4-\alpha^2}{(4+\alpha^2)^2}$",
+  src=r"Zill 15.3 연습문제 유형 · 숫자 바꾼 문제",
+  q=r"$f(x)=xe^{-3x}\ (x>0)$ 의 푸리에 코사인 적분 표현을 구하시오.",
+  hint=r"$\int_0^\infty xe^{-(3-i\alpha)x}\,dx=\frac{1}{(3-i\alpha)^2}$ 의 실수부를 취하면 편해요.",
+  ans=r"$xe^{-3x}=\dfrac2\pi\displaystyle\int_0^\infty\frac{9-\alpha^2}{(9+\alpha^2)^2}\cos\alpha x\,d\alpha$",
+  sol=[r"$A(\alpha)=\int_0^\infty xe^{-3x}\cos\alpha x\,dx=\operatorname{Re}\frac{1}{(3-i\alpha)^2}=\operatorname{Re}\frac{(3+i\alpha)^2}{(9+\alpha^2)^2}=\frac{9-\alpha^2}{(9+\alpha^2)^2}$",
        r"$f(x)=\frac2\pi\int_0^\infty A(\alpha)\cos\alpha x\,d\alpha$"],
   check=_c)
 
@@ -154,14 +154,14 @@ P(id="F2-59", ch=15, sec="15.4", type="15-ftrans",
 
 def _c():
     xx = symbols('xx', positive=True)
-    assert EQ(2/pi*integrate(sin(t*xx), (t, 0, 1)), 2*(1 - cos(xx))/(pi*xx))
+    assert EQ(2/pi*integrate(2*sin(t*xx), (t, 0, 3)), 4*(1 - cos(3*xx))/(pi*xx))
 P(id="F2-60", ch=15, sec="15.4", type="15-ftrans",
-  src=r"Zill 15.3 연습문제 유형 · 새 문제",
-  q=r"적분방정식 $\displaystyle\int_0^\infty f(x)\sin\alpha x\,dx=\begin{cases}1,&0<\alpha<1\\0,&\alpha>1\end{cases}$ 을 만족하는 $f(x)$ 를 구하시오.",
-  hint=r"좌변은 $\mathcal F_s\{f\}$. 사인 역변환 $f(x)=\frac2\pi\int_0^\infty F(\alpha)\sin\alpha x\,d\alpha$ 에서 $F=1$ 인 구간만 적분해요.",
-  ans=r"$f(x)=\dfrac{2(1-\cos x)}{\pi x}$",
-  sol=[r"$f(x)=\frac2\pi\int_0^1\sin\alpha x\,d\alpha=\frac2\pi\left[-\frac{\cos\alpha x}{x}\right]_0^1$",
-       r"$=\frac{2(1-\cos x)}{\pi x}$"],
+  src=r"Zill 15.3 연습문제 유형 · 숫자 바꾼 문제",
+  q=r"적분방정식 $\displaystyle\int_0^\infty f(x)\sin\alpha x\,dx=\begin{cases}2,&0<\alpha<3\\0,&\alpha>3\end{cases}$ 을 만족하는 $f(x)$ 를 구하시오.",
+  hint=r"좌변은 $\mathcal F_s\{f\}$. 사인 역변환 $f(x)=\frac2\pi\int_0^\infty F(\alpha)\sin\alpha x\,d\alpha$ 에서 $F=2$ 인 구간만 적분해요.",
+  ans=r"$f(x)=\dfrac{4(1-\cos3x)}{\pi x}$",
+  sol=[r"$f(x)=\frac2\pi\int_0^3 2\sin\alpha x\,d\alpha=\frac4\pi\left[-\frac{\cos\alpha x}{x}\right]_0^3$",
+       r"$=\frac{4(1-\cos3x)}{\pi x}$"],
   check=_c)
 
 

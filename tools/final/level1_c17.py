@@ -211,41 +211,41 @@ P(id="F1-78", ch=17, sec="17.6", type="17-trans",
 
 
 def _c():
-    assert EQ(log(-2), log(2) + I*pi)
-    assert EQ(log(1 - I), log(2)/2 - I*pi/4)
+    assert EQ(log(-3), log(3) + I*pi)
+    assert EQ(log(sqrt(3) - I), log(2) - I*pi/6)
 P(id="F1-79", ch=17, sec="17.6", type="17-trans",
-  src=r"Zill 17.6 기본 공식 · 새 문제",
-  q=r"로그의 주값 $\operatorname{Ln}(-2)$ 와 $\operatorname{Ln}(1-i)$ 를 구하시오.",
+  src=r"Zill 17.6 기본 공식 · 숫자 바꾼 문제",
+  q=r"로그의 주값 $\operatorname{Ln}(-3)$ 와 $\operatorname{Ln}(\sqrt3-i)$ 를 구하시오.",
   hint=r"$\operatorname{Ln}z=\ln|z|+i\operatorname{Arg}z$, $\ -\pi<\operatorname{Arg}z\le\pi$.",
-  ans=r"$\operatorname{Ln}(-2)=\ln2+\pi i$, $\ \operatorname{Ln}(1-i)=\dfrac12\ln2-\dfrac\pi4i$",
-  sol=[r"$|-2|=2$, $\operatorname{Arg}(-2)=\pi$ → $\ln2+\pi i$",
-       r"$|1-i|=\sqrt2$, $\operatorname{Arg}(1-i)=-\frac\pi4$ → $\ln\sqrt2-\frac\pi4i=\frac12\ln2-\frac\pi4i$"],
+  ans=r"$\operatorname{Ln}(-3)=\ln3+\pi i$, $\ \operatorname{Ln}(\sqrt3-i)=\ln2-\dfrac\pi6i$",
+  sol=[r"$|-3|=3$, $\operatorname{Arg}(-3)=\pi$ → $\ln3+\pi i$",
+       r"$|\sqrt3-i|=2$, $\operatorname{Arg}(\sqrt3-i)=-\frac\pi6$ → $\ln2-\frac\pi6i$"],
   check=_c)
 
 
 def _c():
     for kk in (-1, 0, 2):
-        assert EQ(exp(I*(pi/2 + 2*kk*pi)), I)
-    assert EQ(log(I), I*pi/2)
+        assert EQ(exp(I*(-pi/2 + 2*kk*pi)), -I)
+    assert EQ(log(-I), -I*pi/2)
 P(id="F1-80", ch=17, sec="17.6", type="17-trans",
-  src=r"Zill 17.6 기본 공식 · 새 문제",
-  q=r"$\ln i$ 의 모든 값과 주값 $\operatorname{Ln}i$ 를 구하시오.",
-  hint=r"$\ln z=\ln|z|+i(\operatorname{Arg}z+2n\pi)$. $|i|=1$, $\operatorname{Arg}i=\frac\pi2$.",
-  ans=r"$\ln i=i\left(\dfrac\pi2+2n\pi\right)\ (n\in\mathbb Z)$, $\ \operatorname{Ln}i=\dfrac{\pi}{2}i$",
-  sol=[r"$\ln|i|=\ln1=0$, $\ \arg i=\frac\pi2+2n\pi$",
-       r"$\ln i=i\left(\frac\pi2+2n\pi\right)$, 주값은 $n=0$: $\frac\pi2i$"],
+  src=r"Zill 17.6 기본 공식 · 숫자 바꾼 문제",
+  q=r"$\ln(-i)$ 의 모든 값과 주값 $\operatorname{Ln}(-i)$ 를 구하시오.",
+  hint=r"$\ln z=\ln|z|+i(\operatorname{Arg}z+2n\pi)$. $|-i|=1$, $\operatorname{Arg}(-i)=-\frac\pi2$.",
+  ans=r"$\ln(-i)=i\left(-\dfrac\pi2+2n\pi\right)\ (n\in\mathbb Z)$, $\ \operatorname{Ln}(-i)=-\dfrac{\pi}{2}i$",
+  sol=[r"$\ln|-i|=\ln1=0$, $\ \arg(-i)=-\frac\pi2+2n\pi$",
+       r"$\ln(-i)=i\left(-\frac\pi2+2n\pi\right)$, 주값은 $n=0$: $-\frac\pi2i$"],
   check=_c)
 
 
 # ───────── 17.7 삼각함수와 쌍곡선함수 ─────────
 def _c():
-    assert EQ(cos(I), cosh(1))
-    assert EQ(sin(pi/2 + I*log(2)), R(5, 4))
+    assert EQ(cos(2*I), cosh(2))
+    assert EQ(sin(pi/2 + I*log(3)), R(5, 3))
 P(id="F1-81", ch=17, sec="17.7", type="17-trans",
-  src=r"Zill 17.7 기본 공식 · 새 문제",
-  q=r"(a) $\cos i$ 와 (b) $\sin\left(\dfrac\pi2+i\ln2\right)$ 의 값을 구하시오.",
-  hint=r"$\cos(iy)=\cosh y$, $\ \sin(x+iy)=\sin x\cosh y+i\cos x\sinh y$, $\ \cosh(\ln2)=\frac{2+\frac12}{2}$.",
-  ans=r"(a) $\cosh1=\dfrac{e+e^{-1}}{2}$ $\quad$ (b) $\dfrac54$",
-  sol=[r"(a) $\cos i=\frac{e^{i\cdot i}+e^{-i\cdot i}}{2}=\frac{e^{-1}+e}{2}=\cosh1$ (실수이고 $1$ 보다 커요)",
-       r"(b) $\sin\frac\pi2\cosh(\ln2)+i\cos\frac\pi2\sinh(\ln2)=\cosh(\ln2)=\frac{2+1/2}{2}=\frac54$"],
+  src=r"Zill 17.7 기본 공식 · 숫자 바꾼 문제",
+  q=r"(a) $\cos 2i$ 와 (b) $\sin\left(\dfrac\pi2+i\ln3\right)$ 의 값을 구하시오.",
+  hint=r"$\cos(iy)=\cosh y$, $\ \sin(x+iy)=\sin x\cosh y+i\cos x\sinh y$, $\ \cosh(\ln3)=\frac{3+\frac13}{2}$.",
+  ans=r"(a) $\cosh2=\dfrac{e^2+e^{-2}}{2}$ $\quad$ (b) $\dfrac53$",
+  sol=[r"(a) $\cos 2i=\frac{e^{i\cdot 2i}+e^{-i\cdot 2i}}{2}=\frac{e^{-2}+e^2}{2}=\cosh2$ (실수이고 $1$ 보다 커요)",
+       r"(b) $\sin\frac\pi2\cosh(\ln3)+i\cos\frac\pi2\sinh(\ln3)=\cosh(\ln3)=\frac{3+1/3}{2}=\frac53$"],
   check=_c)

@@ -150,15 +150,15 @@ P(id="F1-110", ch=19, sec="19.3", type="19-laurent",
 
 def _c():
     w = symbols('w')
-    s = series(1/((w + 1)*w), w, 0, 4).removeO()
-    assert EQ(s - (1/w - 1 + w - w**2 + w**3), 0)
+    s = series(1/((w + 4)*w), w, 0, 4).removeO()
+    assert EQ(s - (1/(4*w) - R(1, 16) + w/64 - w**2/256 + w**3/1024), 0)
 P(id="F1-111", ch=19, sec="19.3", type="19-laurent",
-  src=r"Zill 19.3 기본 공식 · 새 문제",
-  q=r"$f(z)=\dfrac{1}{z(z-1)}$ 을 $0<|z-1|<1$ 에서 로랑 급수로 전개하시오.",
-  hint=r"중심이 $z=1$ 이에요. $\frac1z=\frac{1}{1+(z-1)}$ 을 $|z-1|<1$ 에서 기하급수로 펼쳐요.",
-  ans=r"$\dfrac{1}{z-1}-1+(z-1)-(z-1)^2+\cdots=\sum_{k=0}^\infty(-1)^k(z-1)^{k-1}$",
-  sol=[r"$\frac{1}{z(z-1)}=\frac{1}{z-1}\cdot\frac{1}{1+(z-1)}=\frac{1}{z-1}\sum_{k=0}^\infty(-1)^k(z-1)^k$",
-       r"$=\frac{1}{z-1}-1+(z-1)-(z-1)^2+\cdots$"],
+  src=r"Zill 19.3 기본 공식 · 숫자 바꾼 문제",
+  q=r"$f(z)=\dfrac{1}{z(z-4)}$ 을 $0<|z-4|<4$ 에서 로랑 급수로 전개하시오.",
+  hint=r"중심이 $z=4$ 예요. $\frac1z=\frac{1}{4+(z-4)}=\frac14\cdot\frac{1}{1+\frac{z-4}{4}}$ 을 $|z-4|<4$ 에서 기하급수로 펼쳐요.",
+  ans=r"$\dfrac{1}{4(z-4)}-\dfrac1{16}+\dfrac{z-4}{64}-\cdots=\sum_{k=0}^\infty\dfrac{(-1)^k(z-4)^{k-1}}{4^{k+1}}$",
+  sol=[r"$\frac{1}{z(z-4)}=\frac{1}{z-4}\cdot\frac{1}{4}\cdot\frac{1}{1+\frac{z-4}{4}}=\frac{1}{4(z-4)}\sum_{k=0}^\infty\frac{(-1)^k(z-4)^k}{4^k}$",
+       r"$=\frac{1}{4(z-4)}-\frac1{16}+\frac{z-4}{64}-\frac{(z-4)^2}{256}+\cdots$"],
   check=_c)
 
 
@@ -177,18 +177,18 @@ P(id="F1-112", ch=19, sec="19.4", type="19-res",
 
 
 def _c():
-    assert limit(sin(z)/z, z, 0) == 1
-    assert limit((z - 1)**3/(z - 1)**3, z, 1) == 1
+    assert limit((1 - cos(z))/z**2, z, 0) == R(1, 2)
+    assert limit((z + 2)**4/(z + 2)**4, z, -2) == 1
     w = symbols('w')
-    assert series(exp(w), w, 0, 5).removeO().coeff(w, 4) != 0   # e^{1/z} 의 주부는 끝없이 이어져요
+    assert series(sin(w), w, 0, 8).removeO().coeff(w, 7) != 0   # sin(1/z) 의 주부는 끝없이 이어져요
 P(id="F1-113", ch=19, sec="19.4", type="19-res",
-  src=r"Zill 19.4 기본 공식 · 새 문제",
-  q=r"다음 함수의 고립 특이점의 종류를 각각 말하시오.<br>(a) $\dfrac{\sin z}{z}$ ($z=0$)  (b) $\dfrac{1}{(z-1)^3}$ ($z=1$)  (c) $e^{1/z}$ ($z=0$)",
+  src=r"Zill 19.4 기본 공식 · 숫자 바꾼 문제",
+  q=r"다음 함수의 고립 특이점의 종류를 각각 말하시오.<br>(a) $\dfrac{1-\cos z}{z^2}$ ($z=0$)  (b) $\dfrac{1}{(z+2)^4}$ ($z=-2$)  (c) $\sin\dfrac1z$ ($z=0$)",
   hint=r"로랑 급수의 주부를 봐요: 주부 없음 → 제거가능, 유한 개 → 극점, 무한 개 → 본질적 특이점.",
-  ans=r"(a) 제거가능 특이점 $\quad$ (b) 3차 극점 $\quad$ (c) 본질적 특이점",
-  sol=[r"(a) $\frac{\sin z}{z}=1-\frac{z^2}{6}+\cdots$ → 주부 없음 → 제거가능",
-       r"(b) 주부가 $\frac{1}{(z-1)^3}$ 한 항 → 3차 극점",
-       r"(c) $e^{1/z}=1+\frac1z+\frac{1}{2!z^2}+\cdots$ → 주부가 무한 개 → 본질적 특이점"],
+  ans=r"(a) 제거가능 특이점 $\quad$ (b) 4차 극점 $\quad$ (c) 본질적 특이점",
+  sol=[r"(a) $\frac{1-\cos z}{z^2}=\frac12-\frac{z^2}{24}+\cdots$ → 주부 없음 → 제거가능",
+       r"(b) 주부가 $\frac{1}{(z+2)^4}$ 한 항 → 4차 극점",
+       r"(c) $\sin\frac1z=\frac1z-\frac{1}{3!z^3}+\frac{1}{5!z^5}-\cdots$ → 주부가 무한 개 → 본질적 특이점"],
   check=_c)
 
 

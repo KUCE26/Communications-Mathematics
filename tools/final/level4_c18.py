@@ -237,17 +237,17 @@ P(id="F4-96", ch=18, sec="18.4", type="18-cif",
 
 
 def _c():
-    f = lambda w: 1/((w - 2)**2*(w - 4))
-    assert abs(contour(f, 0, 5)) < 1e-9
-    assert abs(contour(f, 2, 1) + mp.pi*1j/2) < 1e-9 and abs(contour(f, 4, 1) - mp.pi*1j/2) < 1e-9
+    f = lambda w: 1/((w + 1)**2*(w - 2))
+    assert abs(contour(f, 0, 4)) < 1e-9
+    assert abs(contour(f, -1, 1) + 2*mp.pi*1j/9) < 1e-9 and abs(contour(f, 2, 1) - 2*mp.pi*1j/9) < 1e-9
 P(id="F4-97", ch=18, sec="18.4", type="18-cif",
-  src=r"수업 18장 복습문제 유형 · 새 문제",
-  q=r"$\displaystyle\oint_C\frac{dz}{(z-2)^2(z-4)}$ 를 (a) $C:|z-2|=1$, (b) $C:|z-4|=1$, (c) $C:|z|=5$ 에 대하여 각각 구하시오. (모두 반시계 방향)",
-  hint=r"(a) 는 $f(z)=\frac{1}{z-4}$ 로 도함수에 대한 코시 적분 공식, (b) 는 $f(z)=\frac{1}{(z-2)^2}$ 로 코시 적분 공식. (c) 는 두 특이점을 각각 감싸는 작은 원으로 나눠요.",
-  ans=r"(a) $-\dfrac{\pi i}{2}$ $\quad$ (b) $\dfrac{\pi i}{2}$ $\quad$ (c) $0$",
-  sol=[r"(a) $\oint\frac{f(z)}{(z-2)^2}dz=2\pi if'(2)$, $f'(z)=-\frac{1}{(z-4)^2}$ → $2\pi i\cdot\left(-\frac14\right)=-\frac{\pi i}{2}$",
-       r"(b) $\oint\frac{f(z)}{z-4}dz=2\pi if(4)=2\pi i\cdot\frac{1}{4}=\frac{\pi i}{2}$",
-       r"(c) 다중연결 영역에 대한 코시-구르사 정리: $|z|=5$ 위의 적분 = (a) + (b) $=0$"],
+  src=r"수업 18장 복습문제 유형 · 숫자 바꾼 문제",
+  q=r"$\displaystyle\oint_C\frac{dz}{(z+1)^2(z-2)}$ 를 (a) $C:|z+1|=1$, (b) $C:|z-2|=1$, (c) $C:|z|=4$ 에 대하여 각각 구하시오. (모두 반시계 방향)",
+  hint=r"(a) 는 $f(z)=\frac{1}{z-2}$ 로 도함수에 대한 코시 적분 공식, (b) 는 $f(z)=\frac{1}{(z+1)^2}$ 로 코시 적분 공식. (c) 는 두 특이점을 각각 감싸는 작은 원으로 나눠요.",
+  ans=r"(a) $-\dfrac{2\pi i}{9}$ $\quad$ (b) $\dfrac{2\pi i}{9}$ $\quad$ (c) $0$",
+  sol=[r"(a) $\oint\frac{f(z)}{(z+1)^2}dz=2\pi if'(-1)$, $f'(z)=-\frac{1}{(z-2)^2}$ → $2\pi i\cdot\left(-\frac19\right)=-\frac{2\pi i}{9}$",
+       r"(b) $\oint\frac{f(z)}{z-2}dz=2\pi if(2)=2\pi i\cdot\frac{1}{9}=\frac{2\pi i}{9}$",
+       r"(c) 다중연결 영역에 대한 코시-구르사 정리: $|z|=4$ 위의 적분 = (a) + (b) $=0$"],
   check=_c)
 
 

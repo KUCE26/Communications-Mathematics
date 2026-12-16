@@ -7,16 +7,16 @@ m = symbols('m', positive=True)
 
 # ───────── 19.1 수열과 급수 ─────────
 def _c():
-    r = (1 + 2*I)/5
-    assert EQ(r/(1 - r), I/2)
-    assert abs(mp.nsum(lambda kk: (complex(r))**kk, [1, mp.inf]) - 0.5j) < 1e-12
+    r = (2 + I)/4
+    assert EQ(r/(1 - r), (3 + 4*I)/5)
+    assert abs(mp.nsum(lambda kk: (complex(r))**kk, [1, mp.inf]) - (0.6 + 0.8j)) < 1e-12
 P(id="F2-100", ch=19, sec="19.1", type="19-laurent",
-  src=r"Zill 19.1 예제 유형 · 새 문제",
-  q=r"급수 $\displaystyle\sum_{k=1}^\infty\frac{(1+2i)^k}{5^k}$ 가 수렴함을 보이고 합을 구하시오.",
-  hint=r"공비 $z=\frac{1+2i}{5}$ 인 기하급수예요. $k=1$ 부터 시작하니 합은 $\frac{z}{1-z}$.",
-  ans=r"$\dfrac i2$",
-  sol=[r"$|z|=\frac{\sqrt5}{5}<1$ → 수렴",
-       r"$\frac{z}{1-z}=\frac{(1+2i)/5}{(4-2i)/5}=\frac{1+2i}{4-2i}=\frac{(1+2i)(4+2i)}{20}=\frac{10i}{20}=\frac i2$"],
+  src=r"Zill 19.1 예제 유형 · 숫자 바꾼 문제",
+  q=r"급수 $\displaystyle\sum_{k=1}^\infty\frac{(2+i)^k}{4^k}$ 가 수렴함을 보이고 합을 구하시오.",
+  hint=r"공비 $z=\frac{2+i}{4}$ 인 기하급수예요. $k=1$ 부터 시작하니 합은 $\frac{z}{1-z}$.",
+  ans=r"$\dfrac{3+4i}{5}$",
+  sol=[r"$|z|=\frac{\sqrt5}{4}<1$ → 수렴",
+       r"$\frac{z}{1-z}=\frac{(2+i)/4}{(2-i)/4}=\frac{2+i}{2-i}=\frac{(2+i)^2}{5}=\frac{3+4i}{5}$"],
   check=_c)
 
 
@@ -47,15 +47,15 @@ P(id="F2-102", ch=19, sec="19.1", type="19-laurent",
 
 # ───────── 19.2 테일러 급수 ─────────
 def _c():
-    ser = series(1/(1 - z)**2, z, 0, 6).removeO()
-    assert all(ser.coeff(z, kk) == kk + 1 for kk in range(6))
+    ser = series(1/(1 - z)**3, z, 0, 7).removeO()
+    assert all(ser.coeff(z, kk) == R((kk + 1)*(kk + 2), 2) for kk in range(7))
 P(id="F2-103", ch=19, sec="19.2", type="19-laurent",
-  src=r"Zill 19.2 예제 유형 · 새 문제",
-  q=r"$\dfrac{1}{1-z}=\displaystyle\sum_{k=0}^\infty z^k$ 를 항별로 미분해 $f(z)=\dfrac{1}{(1-z)^2}$ 의 매클로린 급수를 구하시오.",
-  hint=r"멱급수는 수렴원 안에서 항별 미분이 돼요. $\left(\frac{1}{1-z}\right)'=\frac{1}{(1-z)^2}$.",
-  ans=r"$\dfrac{1}{(1-z)^2}=\sum_{k=0}^\infty(k+1)z^k=1+2z+3z^2+\cdots\ \ (|z|<1)$",
-  sol=[r"$\frac{d}{dz}\sum_{k=0}^\infty z^k=\sum_{k=1}^\infty kz^{k-1}$",
-       r"지수를 맞추면 $\sum_{k=0}^\infty(k+1)z^k$, 수렴 반지름은 그대로 $1$"],
+  src=r"Zill 19.2 예제 유형 · 숫자 바꾼 문제",
+  q=r"$\dfrac{1}{1-z}=\displaystyle\sum_{k=0}^\infty z^k$ 를 항별로 두 번 미분해 $f(z)=\dfrac{1}{(1-z)^3}$ 의 매클로린 급수를 구하시오.",
+  hint=r"멱급수는 수렴원 안에서 항별 미분이 돼요. $\left(\frac{1}{1-z}\right)''=\frac{2}{(1-z)^3}$.",
+  ans=r"$\dfrac{1}{(1-z)^3}=\sum_{k=0}^\infty\dfrac{(k+1)(k+2)}{2}z^k=1+3z+6z^2+\cdots\ \ (|z|<1)$",
+  sol=[r"$\frac{d^2}{dz^2}\sum_{k=0}^\infty z^k=\sum_{k=2}^\infty k(k-1)z^{k-2}$ 이고 좌변은 $\frac{2}{(1-z)^3}$",
+       r"지수를 맞추면($k\to k+2$) $\frac{2}{(1-z)^3}=\sum_{k=0}^\infty(k+2)(k+1)z^k$ → 양변을 $2$ 로 나눠요. 수렴 반지름은 그대로 $1$"],
   check=_c)
 
 
@@ -143,17 +143,17 @@ P(id="F2-109", ch=19, sec="19.3", type="19-laurent",
 
 
 def _c():
-    s = series(exp(-w), w, 0, 4).removeO().subs(w, 1/z**2)
-    assert EQ(s - (1 - 1/z**2 + 1/(2*z**4) - 1/(6*z**6)), 0)
-    assert NEAR(contour(lambda q: mp.exp(-1/q**2), 0, 1), 0)
+    s = series(exp(-w), w, 0, 4).removeO().subs(w, 1/z**3)
+    assert EQ(s - (1 - 1/z**3 + 1/(2*z**6) - 1/(6*z**9)), 0)
+    assert NEAR(contour(lambda q: mp.exp(-1/q**3), 0, 1), 0)
 P(id="F2-110", ch=19, sec="19.3", type="19-laurent",
-  src=r"Zill 19.3 예제 유형 · 새 문제",
-  q=r"$f(z)=e^{-1/z^2}$ 의 $0<|z|$ 에서의 로랑 급수를 구하고, $z=0$ 의 특이점 종류와 $\operatorname{Res}(f,0)$ 을 쓰시오.",
-  hint=r"$e^w=\sum\frac{w^k}{k!}$ 에 $w=-\frac{1}{z^2}$ 을 넣어요.",
-  ans=r"$\sum_{k=0}^\infty\dfrac{(-1)^k}{k!\,z^{2k}}=1-\dfrac{1}{z^2}+\dfrac{1}{2z^4}-\cdots$, 본질적 특이점, $\operatorname{Res}(f,0)=0$",
-  sol=[r"$e^{-1/z^2}=1-\frac{1}{z^2}+\frac{1}{2!z^4}-\frac{1}{3!z^6}+\cdots$",
+  src=r"Zill 19.3 예제 유형 · 숫자 바꾼 문제",
+  q=r"$f(z)=e^{-1/z^3}$ 의 $0<|z|$ 에서의 로랑 급수를 구하고, $z=0$ 의 특이점 종류와 $\operatorname{Res}(f,0)$ 을 쓰시오.",
+  hint=r"$e^w=\sum\frac{w^k}{k!}$ 에 $w=-\frac{1}{z^3}$ 을 넣어요.",
+  ans=r"$\sum_{k=0}^\infty\dfrac{(-1)^k}{k!\,z^{3k}}=1-\dfrac{1}{z^3}+\dfrac{1}{2z^6}-\cdots$, 본질적 특이점, $\operatorname{Res}(f,0)=0$",
+  sol=[r"$e^{-1/z^3}=1-\frac{1}{z^3}+\frac{1}{2!z^6}-\frac{1}{3!z^9}+\cdots$",
        r"음의 거듭제곱 항이 무한히 많아 본질적 특이점",
-       r"$\frac1z$ 항이 없으므로(짝수 차만 있음) 유수는 $0$"],
+       r"$\frac1z$ 항이 없으므로(차수가 모두 $3$ 의 배수) 유수는 $0$"],
   check=_c)
 
 
@@ -172,16 +172,16 @@ P(id="F2-111", ch=19, sec="19.3", type="19-laurent",
 
 # ───────── 19.4 영점과 극점 ─────────
 def _c():
-    f1, f2 = exp(z) - 1 - z, z*sin(z**2)
+    f1, f2 = exp(z) - 1 - z, (1 - cos(z))*sin(z)
     assert [diff(f1, z, kk).subs(z, 0) for kk in range(3)] == [0, 0, 1]
-    assert [diff(f2, z, kk).subs(z, 0) for kk in range(4)] == [0, 0, 0, 6]
+    assert [diff(f2, z, kk).subs(z, 0) for kk in range(4)] == [0, 0, 0, 3]
 P(id="F2-112", ch=19, sec="19.4", type="19-res",
-  src=r"Zill 19.4 예제 유형 · 새 문제",
-  q=r"$z=0$ 이 다음 함수의 몇 차 영점인지 구하시오.<br>(a) $f(z)=e^z-1-z$  (b) $g(z)=z\sin z^2$",
-  hint=r"매클로린 급수의 가장 낮은 차수 항을 찾아요.",
+  src=r"Zill 19.4 예제 유형 · 숫자 바꾼 문제",
+  q=r"$z=0$ 이 다음 함수의 몇 차 영점인지 구하시오.<br>(a) $f(z)=e^z-1-z$  (b) $g(z)=(1-\cos z)\sin z$",
+  hint=r"매클로린 급수의 가장 낮은 차수 항을 찾아요. 곱이면 두 인수의 차수를 더해요.",
   ans=r"(a) 2차 영점 $\quad$ (b) 3차 영점",
   sol=[r"(a) $e^z-1-z=\frac{z^2}{2!}+\frac{z^3}{3!}+\cdots$ → 가장 낮은 차수 $z^2$ → 2차",
-       r"(b) $z\sin z^2=z\left(z^2-\frac{z^6}{6}+\cdots\right)=z^3-\cdots$ → 3차"],
+       r"(b) $1-\cos z=\frac{z^2}{2}-\cdots$ (2차), $\sin z=z-\cdots$ (1차) → 곱은 $\frac{z^3}{2}-\cdots$ → 3차"],
   check=_c)
 
 
@@ -242,15 +242,16 @@ P(id="F2-116", ch=19, sec="19.5", type="19-res",
 
 
 def _c():
-    assert NEAR(contour(lambda q: (2*q + 6)/(q*q + 4), 1j, 2), complex(3*pi + 2*pi*I))
+    assert abs(3j - 2j) < 2 < abs(-3j - 2j)
+    assert NEAR(contour(lambda q: (3*q + 2)/(q*q + 9), 2j, 2), complex(2*pi/3 + 3*pi*I))
 P(id="F2-117", ch=19, sec="19.5", type="19-res",
-  src=r"Zill 19.5 예제 유형 · 새 문제",
-  q=r"양의 방향 원 $|z-i|=2$ 에 대하여 $\displaystyle\oint\frac{2z+6}{z^2+4}\,dz$ 를 유수 정리로 구하시오.",
-  hint=r"극점 $\pm2i$ 중 원 $|z-i|=2$ 안에 있는 것만 써요: $|2i-i|=1$, $|-2i-i|=3$.",
-  ans=r"$3\pi+2\pi i$",
-  sol=[r"$z=2i$ 는 원 안($1<2$), $z=-2i$ 는 원 밖($3>2$)",
-       r"$\operatorname{Res}(f,2i)=\frac{4i+6}{4i}=1-\frac32i$",
-       r"$2\pi i\left(1-\frac32i\right)=2\pi i+3\pi$"],
+  src=r"Zill 19.5 예제 유형 · 숫자 바꾼 문제",
+  q=r"양의 방향 원 $|z-2i|=2$ 에 대하여 $\displaystyle\oint\frac{3z+2}{z^2+9}\,dz$ 를 유수 정리로 구하시오.",
+  hint=r"극점 $\pm3i$ 중 원 $|z-2i|=2$ 안에 있는 것만 써요: $|3i-2i|=1$, $|-3i-2i|=5$.",
+  ans=r"$\dfrac{2\pi}{3}+3\pi i$",
+  sol=[r"$z=3i$ 는 원 안($1<2$), $z=-3i$ 는 원 밖($5>2$)",
+       r"$\operatorname{Res}(f,3i)=\frac{9i+2}{6i}=\frac32-\frac{i}{3}$",
+       r"$2\pi i\left(\frac32-\frac i3\right)=3\pi i+\frac{2\pi}3$"],
   check=_c)
 
 
