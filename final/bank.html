@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>문제 은행 · 기초통신수학 II 기말고사</title>
   <meta name="description" content="기초통신수학 II 기말고사 대비 문제 은행 — 푸리에 급수·적분·변환과 복소해석(교재 Zill Ch.12 · 15 · 17–19) 1~4단계 문제, 힌트·정답·풀이 포함">
+  <meta name="theme-color" content="#72081f">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../assets/site.css?v=1796657703">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="../assets/book.css?v=1796644000">
+  <link rel="stylesheet" href="../assets/dash.css?v=1797700370">
+  <link rel="stylesheet" href="../assets/site.css?v=1797700370">
   <script>
     /* 단계 색을 첫 화면부터 적용 (bank.js와 같은 규칙: 1~4, 그 밖의 값은 1단계) */
     (function () { var l = parseInt(new URLSearchParams(location.search).get('level'), 10); document.documentElement.setAttribute('data-level', l >= 1 && l <= 4 ? l : 1); })();
@@ -25,52 +26,75 @@
   <script defer src="../assets/common.js"></script>
   <script defer src="../assets/final-migrate.js?v=1796090924"></script>
   <script defer src="../assets/bank.js?v=1796090924"></script>
-  <script defer src="../assets/pages.js?v=1796060644"></script>
+  <script defer src="../assets/pages.js?v=1797700370"></script>
 </head>
-<body class="bk-desk">
-  <header class="top bk-bar">
-    <nav class="bk-crumbs" aria-label="위치">
-      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
-      <span class="bk-sep" aria-hidden="true">›</span>
-      <a class="brand" href="../index.html#final"><span><b>기초통신수학 II</b>기말 문제 은행</span></a>
-    </nav>
-    <nav class="top-links" aria-label="페이지">
-      <a href="concepts.html">개념 정리</a>
-      <a href="../index.html#final">대시보드</a>
-    </nav>
+<body class="cm-page cm-bank">
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="/">
+          <img src="../assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">개인 학습 기록</span>
+      </div>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="../index.html#final">목차</a>
+        <a href="concepts.html">개념 정리</a>
+        <a href="bank.html?level=1" aria-current="page">문제 은행</a>
+        <a href="mock.html">모의고사</a>
+        <a href="playbook.html">풀이 행동강령</a>
+      </nav>
+      <a class="top-btn" href="/">← KUCE26 홈</a>
+    </div>
   </header>
 
-  <div class="bk-sheet bk-paper">
-  <div class="bk-runhead" data-book="cm" aria-hidden="true"><span><b>02</b>기초통신수학 II</span><span>기말고사 · 02 문제 은행</span></div>
+  <div class="page-head">
+    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; 공부 은행 &nbsp;›&nbsp; <a href="../index.html#final">기초통신수학 II</a> &nbsp;›&nbsp; 기말 문제 은행</nav>
+    <p class="hero-title">기말 문제 은행 <span class="slash">//</span> PROBLEM BANK</p>
+    <div class="hero-rule" aria-hidden="true"><svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg></div>
+  </div>
+
+  <div class="bk-sheet cols3">
 
   <section class="hero wrap">
+    <div class="gold-card hero-card">
+      <p class="eyebrow" id="lv-eyebrow">LEVEL</p>
+      <h1 id="lv-title">문제 은행</h1>
+      <p class="lead" id="lv-lead"></p>
+      <div class="facts" id="lv-facts"></div>
+    </div>
+    <h2 class="sec col-h">LEVELS (단계)</h2>
     <nav class="levels" aria-label="단계 선택">
       <a href="bank.html?level=1" data-level="1">1단계<small>기본</small></a>
       <a href="bank.html?level=2" data-level="2">2단계<small>표준</small></a>
       <a href="bank.html?level=3" data-level="3">3단계<small>응용</small></a>
       <a href="bank.html?level=4" data-level="4">4단계<small>심화</small></a>
     </nav>
-    <p class="eyebrow" id="lv-eyebrow">LEVEL</p>
-    <h1 id="lv-title">문제 은행</h1>
-    <p class="lead" id="lv-lead"></p>
-    <div class="facts" id="lv-facts"></div>
   </section>
 
   <div class="filterbar">
     <div class="wrap">
+      <h2 class="sec col-h first">CONTENTS (단원)</h2>
       <div class="fgroup" id="f-ch" role="group" aria-label="단원으로 거르기"></div>
       <span class="fsep" id="f-sec-sep" aria-hidden="true" hidden></span>
       <div class="fgroup" id="f-sec" role="group" aria-label="소단원으로 거르기" hidden></div>
       <span class="fsep" aria-hidden="true"></span>
-      <div class="fgroup" role="group" aria-label="풀이 상태로 거르기">
-        <button class="chip" type="button" data-status="all" aria-pressed="true">전체</button>
-        <button class="chip" type="button" data-status="todo" aria-pressed="false">안 푼 문제</button>
-        <button class="chip" type="button" data-status="retry" aria-pressed="false">다시 풀기</button>
-        <button class="chip" type="button" data-status="ok" aria-pressed="false">맞음</button>
-      </div>
-      <div class="progress" aria-live="polite">
-        <span class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="retry" id="bar-retry"></i></span>
-        <span>맞음 <b id="p-ok">0</b> · 다시 <b id="p-retry">0</b> / <span class="p-total">0</span></span>
+      <h2 class="sec col-h">MY RECORD (내 기록)</h2>
+      <div class="rec-box">
+        <div class="fgroup" role="group" aria-label="풀이 상태로 거르기">
+          <button class="chip" type="button" data-status="all" aria-pressed="true">전체</button>
+          <button class="chip" type="button" data-status="todo" aria-pressed="false">안 푼 문제</button>
+          <button class="chip" type="button" data-status="retry" aria-pressed="false">다시 풀기</button>
+          <button class="chip" type="button" data-status="ok" aria-pressed="false">맞음</button>
+        </div>
+        <div class="progress" aria-live="polite">
+          <span class="bar" aria-hidden="true"><i class="ok" id="bar-ok"></i><i class="retry" id="bar-retry"></i></span>
+          <span>맞음 <b id="p-ok">0</b> · 다시 <b id="p-retry">0</b> / <span class="p-total">0</span></span>
+        </div>
       </div>
     </div>
   </div>
@@ -96,7 +120,7 @@
     교재(Dennis G. Zill, Advanced Engineering Mathematics)의 예제·연습문제 유형을 바탕으로 만든 개인 학습용 문제예요. 정답은 모두 다시 계산해 확인했어요(정의를 묻는 참·거짓 문제는 근거로 확인).<br>
     맞음/다시 풀기 기록은 이 브라우저에만 저장돼요. · <a href="../index.html#final">대시보드</a> · <a href="concepts.html">개념 정리</a>
   </footer>
-    <nav class="bk-folio-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><span class="bk-folio-no">02</span><a href="mock.html">다음 장 · 모의고사 →</a></nav>
+    <nav class="bk-folio-nav foot-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><a href="mock.html">다음 · 모의고사 →</a></nav>
   </div>
   </div>
 </body>

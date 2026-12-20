@@ -5,16 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>개념 정리 · 기초통신수학 II 기말고사</title>
   <meta name="description" content="기초통신수학 II 기말고사 범위(교재 Zill Ch.12 · 15 · 17–19) 핵심 공식과 출제 유형 14가지 정리 — 유형별 풀이 순서와 연습 문제 연결">
+  <meta name="theme-color" content="#72081f">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../assets/site.css?v=1796657703">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="../assets/book.css?v=1796644000">
+  <link rel="stylesheet" href="../assets/dash.css?v=1797700370">
+  <link rel="stylesheet" href="../assets/site.css?v=1797700370">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script defer src="../assets/final-problems.js?v=1796703964"></script>
@@ -22,34 +23,52 @@
   <script defer src="../assets/final-migrate.js?v=1796090924"></script>
   <script defer src="../assets/final-playbook-map.js?v=1796090924"></script>
   <script defer src="../assets/concepts.js?v=1796090924"></script>
-  <script defer src="../assets/pages.js?v=1796060644"></script>
+  <script defer src="../assets/pages.js?v=1797700370"></script>
 </head>
-<body class="bk-desk">
-  <header class="top bk-bar">
-    <nav class="bk-crumbs" aria-label="위치">
-      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
-      <span class="bk-sep" aria-hidden="true">›</span>
-      <a class="brand" href="../index.html#final"><span><b>기초통신수학 II</b>기말 개념 정리</span></a>
-    </nav>
-    <nav class="top-links" aria-label="페이지">
-      <a href="bank.html?level=1">문제 은행</a>
-      <a href="../index.html#final">대시보드</a>
-    </nav>
+<body class="cm-page cm-concepts">
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="/">
+          <img src="../assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">개인 학습 기록</span>
+      </div>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="../index.html#final">목차</a>
+        <a href="concepts.html" aria-current="page">개념 정리</a>
+        <a href="bank.html?level=1">문제 은행</a>
+        <a href="mock.html">모의고사</a>
+        <a href="playbook.html">풀이 행동강령</a>
+      </nav>
+      <a class="top-btn" href="/">← KUCE26 홈</a>
+    </div>
   </header>
 
-  <div class="bk-sheet bk-paper">
-  <div class="bk-runhead" data-book="cm" aria-hidden="true"><span><b>02</b>기초통신수학 II</span><span>기말고사 · 01 개념 정리</span></div>
+  <div class="page-head">
+    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; 공부 은행 &nbsp;›&nbsp; <a href="../index.html#final">기초통신수학 II</a> &nbsp;›&nbsp; 기말 개념 정리</nav>
+    <p class="hero-title">기말 개념 정리 <span class="slash">//</span> CONCEPTS</p>
+    <div class="hero-rule" aria-hidden="true"><svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg></div>
+  </div>
+
+  <div class="bk-sheet">
 
   <section class="hero wrap">
-    <p class="eyebrow ko">기말 시험 범위 Ch.12 · 15 · 17 – 19</p>
-    <h1>개념 정리와 출제 유형</h1>
-    <p class="lead">단원별 핵심 공식과 출제 유형을 교재(Zill) 단원 순서대로 정리했어요. 유형 아래의 단계 링크를 누르면 문제 은행에서 그 유형 문제만 모아 볼 수 있어요.</p>
-    <div class="facts">
-      <span><b>7</b>개 강의 단위</span>
-      <span><b data-count="types">14</b>개 출제 유형</span>
-      <span><b data-count="problems">480</b>문제와 연결</span>
+    <div class="gold-card hero-card">
+      <p class="eyebrow ko">기말 시험 범위 Ch.12 · 15 · 17 – 19</p>
+      <h1>개념 정리와 출제 유형</h1>
+      <p class="lead">단원별 핵심 공식과 출제 유형을 교재(Zill) 단원 순서대로 정리했어요. 유형 아래의 단계 링크를 누르면 문제 은행에서 그 유형 문제만 모아 볼 수 있어요.</p>
+      <div class="facts">
+        <span><b>7</b>개 강의 단위</span>
+        <span><b data-count="types">14</b>개 출제 유형</span>
+        <span><b data-count="problems">480</b>문제와 연결</span>
+      </div>
+      <p class="hero-link"><a href="playbook.html">유형마다 무엇부터 할지 더 자세히 — 풀이 행동강령 →</a></p>
     </div>
-    <p class="hero-link"><a href="playbook.html">유형마다 무엇부터 할지 더 자세히 — 풀이 행동강령 →</a></p>
   </section>
 
   <nav class="toc" aria-label="단원 목차">
@@ -525,7 +544,7 @@
     교재(Dennis G. Zill, Advanced Engineering Mathematics Ch.12 · 15 · 17–19)를 기준으로 정리한 개인 학습용 자료예요. 유형마다 적은 근거(강의·복습·과제 번호)는 처음 정리할 때 적어 둔 그대로예요.<br>
     <a href="../index.html#final">대시보드</a> · <a href="bank.html?level=1">문제 은행</a>
   </footer>
-    <nav class="bk-folio-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><span class="bk-folio-no">01</span><a href="bank.html?level=1">다음 장 · 문제 은행 →</a></nav>
+    <nav class="bk-folio-nav foot-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><a href="bank.html?level=1">다음 · 문제 은행 →</a></nav>
   </div>
   </div>
 </body>

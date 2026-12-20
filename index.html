@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>기초통신수학 II · 중간고사 문제 은행</title>
   <meta name="description" content="고려대학교 차세대통신학과 기초통신수학 II(미적분학) 중간고사 대비 — Ch.12~16.4 개념 정리, 1~4단계 문제 은행 492문제, 모의고사 A–E 5세트">
+  <meta name="theme-color" content="#72081f">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -12,175 +13,187 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/book.css?v=1796644000">
+  <link rel="stylesheet" href="assets/dash.css?v=1797700370">
+  <link rel="stylesheet" href="assets/site.css?v=1797700370">
 </head>
-<body class="bk-desk">
-  <header class="top bk-bar">
-    <nav class="bk-crumbs" aria-label="위치">
-      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
-      <span class="bk-sep" aria-hidden="true">›</span>
-      <a class="brand" href="index.html" aria-current="page"><span><b>기초통신수학 II</b>목차</span></a>
-    </nav>
-    <nav class="top-links" aria-label="페이지">
-      <a href="concepts.html">개념 정리</a>
-      <a href="bank.html?level=1">문제 은행</a>
-    </nav>
+<body class="cm-index">
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="/">
+          <img src="assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">개인 학습 기록</span>
+      </div>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="index.html" aria-current="page">목차</a>
+        <a href="concepts.html">개념 정리</a>
+        <a href="bank.html?level=1">문제 은행</a>
+        <a href="mock.html">모의고사</a>
+        <a href="playbook.html">풀이 행동강령</a>
+      </nav>
+      <a class="top-btn" href="/">← KUCE26 홈</a>
+    </div>
   </header>
 
-  <main class="bk-room">
-    <div class="bk-spread" data-book="cm">
-      <nav class="bk-tabs" id="terms" aria-label="시험">
-        <a href="#mid" data-term="mid" data-level="2"><span>MID</span><b>중간고사</b><small>벡터 ~ 그린 정리</small></a>
-        <a href="#final" data-term="final" data-level="4"><span>FINAL</span><b>기말고사</b><small>푸리에 해석 · 복소해석</small></a>
-      </nav>
-      <div class="bk-book">
-        <section class="bk-leaf bk-leaf-l bk-paper" aria-labelledby="cm-title">
-          <div class="bk-label"><span class="bk-label-num">02</span><span>문제 은행</span></div>
-          <p class="bk-eyebrow" data-term-panel="mid">MIDTERM PROBLEM BANK</p>
-          <p class="bk-eyebrow" data-term-panel="final">FINAL EXAM PROBLEM BANK</p>
-          <h1 class="bk-title" id="cm-title">기초<br>통신수학 II<span data-term-panel="final" hidden><br>기말고사</span></h1>
-          <p class="bk-desc" data-term-panel="mid">벡터부터 그린 정리까지, <span class="nw">기초통신수학 II 중간고사 대비</span> <span class="nw">문제 은행에 오신 걸 환영합니다.</span></p>
-          <p class="bk-desc" data-term-panel="final">푸리에 급수부터 복소해석까지, <span class="nw">기초통신수학 II 기말고사 대비</span> <span class="nw">문제 은행에 오신 걸 환영합니다.</span></p>
-          <div class="bk-colophon">
-            <p data-term-panel="mid"><b>시험 범위 Ch.12 – 16.4:</b> 개념 한 장과 풀이 행동강령, 단계별 492문제와 모의고사 5세트, 계산기 없이 정확한 값으로</p>
-            <p data-term-panel="final"><b>시험 범위 Ch.12 · 15 · 17 – 19:</b> 개념 한 장과 풀이 행동강령, 단계별 <span data-final-n="all">480</span>문제와 모의고사 5세트, 수업 자료 기준으로</p>
-            <p class="bk-imprint"><img class="bk-emblem" src="assets/img/ku-emblem.webp" alt="고려대학교 엠블럼" width="164" height="220"><span>고려대학교 차세대통신학과<br><small>Korea University Department of Next Generation Telecommunication</small></span></p>
-          </div>
-        </section>
+  <main class="dash-main" data-terms>
+    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; 공부 은행 &nbsp;›&nbsp; 기초통신수학 II</nav>
+    <h1 class="hero-title" id="cm-title">기초통신수학 II <span class="slash">//</span> PROBLEM BANK</h1>
+    <p class="hero-lead" data-term-panel="mid">벡터부터 그린 정리까지, <span class="nw">기초통신수학 II 중간고사 대비</span> <span class="nw">문제 은행에 오신 걸 환영합니다.</span></p>
+    <p class="hero-lead" data-term-panel="final">푸리에 급수부터 복소해석까지, <span class="nw">기초통신수학 II 기말고사 대비</span> <span class="nw">문제 은행에 오신 걸 환영합니다.</span></p>
+    <div class="hero-rule" aria-hidden="true">
+      <svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg>
+    </div>
 
-        <section class="bk-leaf bk-leaf-r bk-paper" aria-labelledby="cm-toc">
-          <div class="bk-head"><h2 id="cm-toc">목차</h2><span>CONTENTS</span></div>
-          <ol class="bk-toc" data-term-panel="mid" data-bk-toc>
-            <li class="bk-toc-part" data-term-cap><span class="bk-toc-no"></span><span class="bk-toc-text"><b>중간고사</b><small>Ch.12 – 16.4</small></span></li>
-            <li><a href="concepts.html" aria-describedby="d0">
-              <span class="bk-toc-no">01</span>
-              <span class="bk-toc-text"><b id="t0">개념 정리</b><small>Ch.12 – 16.4 · 출제 유형</small></span>
-              <span class="bk-toc-meta"><span class="prog"><span class="prog-note">8개 단위 · 492문제 연결</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li class="bk-toc-part">
-              <span class="bk-toc-no">02</span>
-              <span class="bk-toc-text"><b>문제 은행</b><small>1~4단계 492문제</small></span>
-            </li>
-            <li class="bk-toc-sub"><a href="bank.html?level=1" aria-describedby="d1">
-              <span class="bk-lv" data-level="1">1</span>
-              <span class="bk-toc-text"><b id="t1">1단계 · 기본</b><small>120문제 · 공식 바로 적용</small></span>
-              <span class="bk-toc-meta"><span class="prog bk-gauge" data-level="1" data-total="120"><span class="prog-bar bk-meter"><i></i></span><span class="prog-txt"><b>0</b> / 120 맞음</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li class="bk-toc-sub"><a href="bank.html?level=2" aria-describedby="d2">
-              <span class="bk-lv" data-level="2">2</span>
-              <span class="bk-toc-text"><b id="t2">2단계 · 표준</b><small>120문제 · 강의 예제·과제</small></span>
-              <span class="bk-toc-meta"><span class="prog bk-gauge" data-level="2" data-total="120"><span class="prog-bar bk-meter"><i></i></span><span class="prog-txt"><b>0</b> / 120 맞음</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li class="bk-toc-sub"><a href="bank.html?level=3" aria-describedby="d3">
-              <span class="bk-lv" data-level="3">3</span>
-              <span class="bk-toc-text"><b id="t3">3단계 · 응용</b><small>126문제 · 복습·기출 유형</small></span>
-              <span class="bk-toc-meta"><span class="prog bk-gauge" data-level="3" data-total="126"><span class="prog-bar bk-meter"><i></i></span><span class="prog-txt"><b>0</b> / 126 맞음</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li class="bk-toc-sub"><a href="bank.html?level=4" aria-describedby="d4">
-              <span class="bk-lv" data-level="4">4</span>
-              <span class="bk-toc-text"><b id="t4">4단계 · 심화</b><small>126문제 · 실전형·심화</small></span>
-              <span class="bk-toc-meta"><span class="prog bk-gauge" data-level="4" data-total="126"><span class="prog-bar bk-meter"><i></i></span><span class="prog-txt"><b>0</b> / 126 맞음</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li><a href="mock.html" aria-describedby="mock-d">
-              <span class="bk-toc-no">03</span>
-              <span class="bk-toc-text"><b id="mock-t">모의고사 · A–E 5세트</b><small>10문항 · 권장 81분 · 목표 평균 70점</small></span>
-              <span class="bk-toc-meta"><span class="mc-prog" data-mock-prog><b>0</b> / 50 맞음</span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li><a href="playbook.html" aria-describedby="pb-d">
-              <span class="bk-toc-no">04</span>
-              <span class="bk-toc-text"><b id="pb-t">풀이 행동강령</b><small>유형별 체크리스트</small></span>
-              <span class="bk-toc-meta"><span class="mc-prog" data-pb-prog><b>0</b> 항목 체크</span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-          </ol>
-          <ol class="bk-toc" data-term-panel="final" data-bk-toc>
-            <li class="bk-toc-part" data-term-cap><span class="bk-toc-no"></span><span class="bk-toc-text"><b>기말고사</b><small>Ch.12 · 15 · 17 – 19</small></span></li>
-            <li><a href="final/concepts.html">
-              <span class="bk-toc-no">01</span>
-              <span class="bk-toc-text"><b>개념 정리</b><small>Ch.12 · 15 · 17 – 19 · 출제 유형</small></span>
-              <span class="bk-toc-meta"><span class="prog"><span class="prog-note">7개 단위 · <span data-final-n="all">480</span>문제 연결</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li class="bk-toc-part">
-              <span class="bk-toc-no">02</span>
-              <span class="bk-toc-text"><b>문제 은행</b><small>1~4단계 <span data-final-n="all">480</span>문제</small></span>
-            </li>
-            <li class="bk-toc-sub"><a href="final/bank.html?level=1">
-              <span class="bk-lv" data-level="1">1</span>
-              <span class="bk-toc-text"><b>1단계 · 기본</b><small><span data-final-n="1">120</span>문제 · 공식 바로 적용</small></span>
-              <span class="bk-toc-meta"><span class="prog bk-gauge" data-final-level="1"><span class="prog-bar bk-meter" data-level="1"><i></i></span><span class="prog-txt"><b>0</b> / <span data-final-n="1">120</span> 맞음</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li class="bk-toc-sub"><a href="final/bank.html?level=2">
-              <span class="bk-lv" data-level="2">2</span>
-              <span class="bk-toc-text"><b>2단계 · 표준</b><small><span data-final-n="2">120</span>문제 · 교재 예제 유형</small></span>
-              <span class="bk-toc-meta"><span class="prog bk-gauge" data-final-level="2"><span class="prog-bar bk-meter" data-level="2"><i></i></span><span class="prog-txt"><b>0</b> / <span data-final-n="2">120</span> 맞음</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li class="bk-toc-sub"><a href="final/bank.html?level=3">
-              <span class="bk-lv" data-level="3">3</span>
-              <span class="bk-toc-text"><b>3단계 · 응용</b><small><span data-final-n="3">120</span>문제 · 교재 연습문제 유형</small></span>
-              <span class="bk-toc-meta"><span class="prog bk-gauge" data-final-level="3"><span class="prog-bar bk-meter" data-level="3"><i></i></span><span class="prog-txt"><b>0</b> / <span data-final-n="3">120</span> 맞음</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li class="bk-toc-sub"><a href="final/bank.html?level=4">
-              <span class="bk-lv" data-level="4">4</span>
-              <span class="bk-toc-text"><b>4단계 · 심화</b><small><span data-final-n="4">120</span>문제 · 개념을 엮는 심화</small></span>
-              <span class="bk-toc-meta"><span class="prog bk-gauge" data-final-level="4"><span class="prog-bar bk-meter" data-level="4"><i></i></span><span class="prog-txt"><b>0</b> / <span data-final-n="4">120</span> 맞음</span></span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li><a href="final/mock.html">
-              <span class="bk-toc-no">03</span>
-              <span class="bk-toc-text"><b>모의고사 · A–E 5세트</b><small>10문항 · 권장 81분 · 15개 주제</small></span>
-              <span class="bk-toc-meta"><span class="mc-prog" data-final-mock-prog><b>0</b> / 50 맞음</span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-            <li><a href="final/playbook.html">
-              <span class="bk-toc-no">04</span>
-              <span class="bk-toc-text"><b>풀이 행동강령</b><small>유형별 체크리스트</small></span>
-              <span class="bk-toc-meta"><span class="mc-prog" data-final-pb-prog><b>0</b> 항목 체크</span></span>
-              <span class="bk-toc-go" aria-hidden="true">→</span>
-            </a></li>
-          </ol>
-          <p class="bk-leaf-foot">풀이 기록은 이 브라우저에만 저장돼요.</p>
+    <div class="cols">
+      <!-- 왼쪽: 사이트 소개 · 내 기록 -->
+      <div class="col col-l">
+        <section class="gold-card" aria-label="사이트 소개">
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="gc-head">
+            <span class="kicker" data-term-panel="mid">MIDTERM PROBLEM BANK</span>
+            <span class="kicker" data-term-panel="final">FINAL EXAM PROBLEM BANK</span>
+            <span class="gc-title">기초통신수학 II<span data-term-panel="final" hidden> 기말고사</span></span>
+            <span class="gc-sub">공부 은행 02 · 문제 은행</span>
+          </div>
+          <p data-term-panel="mid"><b>시험 범위 Ch.12 – 16.4:</b> 개념 한 장과 풀이 행동강령, 단계별 492문제와 모의고사 5세트, 계산기 없이 정확한 값으로</p>
+          <p data-term-panel="final"><b>시험 범위 Ch.12 · 15 · 17 – 19:</b> 개념 한 장과 풀이 행동강령, 단계별 <span data-final-n="all">480</span>문제와 모의고사 5세트, 수업 자료 기준으로</p>
+          <p class="imprint">고려대학교 차세대통신학과<br><small>Korea University Department of Next Generation Telecommunication</small></p>
+        </section>
+        <h2 class="sec" id="rec-h">MY RECORD (내 기록)</h2>
+        <section class="panel log grow" aria-labelledby="rec-h">
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="kv-list" data-term-panel="mid">
+            <div class="kv prog" data-level="1" data-total="120"><div class="kv-line"><span class="k">1단계 · 기본</span><span class="v prog-txt"><b>0</b> / 120 맞음</span></div><div class="kv-bar prog-bar"><i></i></div></div>
+            <div class="kv prog" data-level="2" data-total="120"><div class="kv-line"><span class="k">2단계 · 표준</span><span class="v prog-txt"><b>0</b> / 120 맞음</span></div><div class="kv-bar prog-bar"><i></i></div></div>
+            <div class="kv prog" data-level="3" data-total="126"><div class="kv-line"><span class="k">3단계 · 응용</span><span class="v prog-txt"><b>0</b> / 126 맞음</span></div><div class="kv-bar prog-bar"><i></i></div></div>
+            <div class="kv prog" data-level="4" data-total="126"><div class="kv-line"><span class="k">4단계 · 심화</span><span class="v prog-txt"><b>0</b> / 126 맞음</span></div><div class="kv-bar prog-bar"><i></i></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">모의고사</span><span class="v mc-prog" data-mock-prog><b>0</b> / 50 맞음</span></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">풀이 행동강령</span><span class="v mc-prog" data-pb-prog><b>0</b> 항목 체크</span></div><div class="kv-hair"></div></div>
+          </div>
+          <div class="kv-list" data-term-panel="final">
+            <div class="kv prog" data-final-level="1"><div class="kv-line"><span class="k">1단계 · 기본</span><span class="v prog-txt"><b>0</b> / <span data-final-n="1">120</span> 맞음</span></div><div class="kv-bar prog-bar" data-level="1"><i></i></div></div>
+            <div class="kv prog" data-final-level="2"><div class="kv-line"><span class="k">2단계 · 표준</span><span class="v prog-txt"><b>0</b> / <span data-final-n="2">120</span> 맞음</span></div><div class="kv-bar prog-bar" data-level="2"><i></i></div></div>
+            <div class="kv prog" data-final-level="3"><div class="kv-line"><span class="k">3단계 · 응용</span><span class="v prog-txt"><b>0</b> / <span data-final-n="3">120</span> 맞음</span></div><div class="kv-bar prog-bar" data-level="3"><i></i></div></div>
+            <div class="kv prog" data-final-level="4"><div class="kv-line"><span class="k">4단계 · 심화</span><span class="v prog-txt"><b>0</b> / <span data-final-n="4">120</span> 맞음</span></div><div class="kv-bar prog-bar" data-level="4"><i></i></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">모의고사</span><span class="v mc-prog" data-final-mock-prog><b>0</b> / 50 맞음</span></div><div class="kv-hair"></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">풀이 행동강령</span><span class="v mc-prog" data-final-pb-prog><b>0</b> 항목 체크</span></div><div class="kv-hair"></div></div>
+          </div>
+          <p class="side-foot"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13"><path d="M6.5.6l1.8 3.8 4.1.5-3 2.9.8 4.1-3.7-2-3.7 2 .8-4.1-3-2.9 4.1-.5z"></path></svg><span>풀이 기록은 이 브라우저에만 저장돼요.</span></p>
+        </section>
+        <section class="totals" aria-label="전체 규모" data-term-panel="mid">
+          <i class="wire pr b" aria-hidden="true"></i>
+          <div><span class="k">문제 은행</span><span class="v">492문제</span></div>
+          <div><span class="k">모의고사</span><span class="v">5세트</span></div>
+          <div><span class="k">강의 단위</span><span class="v">8개</span></div>
+        </section>
+        <section class="totals" aria-label="전체 규모" data-term-panel="final">
+          <i class="wire pr b" aria-hidden="true"></i>
+          <div><span class="k">문제 은행</span><span class="v"><span data-final-n="all">480</span>문제</span></div>
+          <div><span class="k">모의고사</span><span class="v">5세트</span></div>
+          <div><span class="k">강의 단위</span><span class="v">7개</span></div>
+        </section>
+      </div>
+
+      <!-- 가운데: 구성 안내 · 문제 은행 단계 -->
+      <div class="col col-c">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first" id="guide-h">GUIDE (구성 안내)</h2>
+        <section class="panel grow" aria-labelledby="guide-h">
+          <i class="wire pl" aria-hidden="true"></i>
+          <i class="wire pr" aria-hidden="true"></i>
+          <div class="well text">
+            <dl class="guide">
+              <dt>개념 정리<small>Ch.12 – 16.4 · 출제 유형</small></dt>
+              <dd id="d0">단원별 <em class="hl-gold">핵심 공식</em>과 시험에 나올 <em class="hl-teal">출제 유형 57가지</em>를 한 페이지에. 유형마다 풀이 순서와 바로 풀어 볼 문제를 연결했어요.</dd>
+              <dt>1단계 · 기본<small>120문제 · 공식 바로 적용</small></dt>
+              <dd id="d1">공식을 그대로 대입하면 풀리는 문제예요. <em class="hl-gold">편도함수·그래디언트, 극좌표·구면좌표 적분, 선적분</em>처럼 절대 놓치면 안 되는 계산부터.</dd>
+              <dt>2단계 · 표준<small>120문제 · 강의 예제·과제</small></dt>
+              <dd id="d2"><em class="hl-gold">강의 예제와 과제</em>를 숫자만 바꾼 유사 문제예요. 두 경로 극한, 연쇄법칙, 극값 판정, 적분 순서 바꾸기, 퍼텐셜까지.</dd>
+              <dt>3단계 · 응용<small>126문제 · 복습·기출 유형</small></dt>
+              <dd id="d3"><em class="hl-gold">복습문제와 기출</em> 수준의 여러 단계 문제예요. 곡선 경로 극한, 미분가능성의 정의, 닫힌 영역의 최대·최소, u·v 변수변환, 곡선을 닫는 그린 정리.</dd>
+              <dt>4단계 · 심화<small>126문제 · 실전형·심화</small></dt>
+              <dd id="d4"><em class="hl-red">기출 실전형과 심화</em> 고난도 문제예요. 2계 연쇄법칙, 그래디언트 복원, 질량중심, 특이점 벡터장처럼 개념을 엮어야 풀려요.</dd>
+              <dt>중간고사 모의고사 · A–E 5세트</dt>
+              <dd id="mock-d">시험 범위 15개 주제를 10문항에 모두 담은 A–E 세트(각 10문항 · 권장 81분 · 목표 평균 70점). 시간을 재면서 실전처럼 풀어 보세요.</dd>
+              <dt>풀이 행동강령 · 유형별 체크리스트</dt>
+              <dd id="pb-d">문제를 보면 무엇부터 할지 — 적분 범위 잡기, 변환 고르기, 경계에서 임계점 찾기까지 유형마다 순서대로 정리했어요. 내 행동강령과 비교해 빠진 것을 체크해 보세요.</dd>
+              <dt>기말고사<small>Zill Ch.12 · 15 · 17–19</small></dt>
+              <dd>푸리에 급수·적분·변환과 복소해석 범위의 개념 정리, 문제 은행, 모의고사, 풀이 행동강령이에요. 목차의 「기말고사」 탭에서 골라요.</dd>
+            </dl>
+          </div>
+          <div class="panel-foot"><span>수업 자료의 강의 예제·복습문제·과제 유형을 바탕으로 새로 만든 개인 학습용 문제예요.</span><a class="btn-link" href="concepts.html" data-term-panel="mid">개념 정리 →</a><a class="btn-link" href="final/concepts.html" data-term-panel="final">개념 정리 →</a></div>
+        </section>
+        <h2 class="sec" id="lv-h">LEVELS (문제 은행 단계)</h2>
+        <nav class="pcards" aria-labelledby="lv-h" data-term-panel="mid">
+          <i class="wire pl b" aria-hidden="true"></i>
+          <i class="wire pr b" aria-hidden="true"></i>
+          <a class="pcard" href="bank.html?level=1" aria-describedby="d1"><span class="lv-no" data-level="1">1</span><span class="tt" id="t1">1단계 · 기본</span><span class="st">120문제 · 공식 바로 적용</span><span class="prog pc-prog" data-level="1" data-total="120"><span class="kv-bar prog-bar"><i></i></span><span class="prog-txt"><b>0</b> / 120 맞음</span></span></a>
+          <a class="pcard" href="bank.html?level=2" aria-describedby="d2"><span class="lv-no" data-level="2">2</span><span class="tt" id="t2">2단계 · 표준</span><span class="st">120문제 · 강의 예제·과제</span><span class="prog pc-prog" data-level="2" data-total="120"><span class="kv-bar prog-bar"><i></i></span><span class="prog-txt"><b>0</b> / 120 맞음</span></span></a>
+          <a class="pcard" href="bank.html?level=3" aria-describedby="d3"><span class="lv-no" data-level="3">3</span><span class="tt" id="t3">3단계 · 응용</span><span class="st">126문제 · 복습·기출 유형</span><span class="prog pc-prog" data-level="3" data-total="126"><span class="kv-bar prog-bar"><i></i></span><span class="prog-txt"><b>0</b> / 126 맞음</span></span></a>
+          <a class="pcard" href="bank.html?level=4" aria-describedby="d4"><span class="lv-no" data-level="4">4</span><span class="tt" id="t4">4단계 · 심화</span><span class="st">126문제 · 실전형·심화</span><span class="prog pc-prog" data-level="4" data-total="126"><span class="kv-bar prog-bar"><i></i></span><span class="prog-txt"><b>0</b> / 126 맞음</span></span></a>
+        </nav>
+        <nav class="pcards" aria-labelledby="lv-h" data-term-panel="final">
+          <i class="wire pl b" aria-hidden="true"></i>
+          <i class="wire pr b" aria-hidden="true"></i>
+          <a class="pcard" href="final/bank.html?level=1"><span class="lv-no" data-level="1">1</span><span class="tt">1단계 · 기본</span><span class="st"><span data-final-n="1">120</span>문제 · 공식 바로 적용</span><span class="prog pc-prog" data-final-level="1"><span class="kv-bar prog-bar" data-level="1"><i></i></span><span class="prog-txt"><b>0</b> / <span data-final-n="1">120</span> 맞음</span></span></a>
+          <a class="pcard" href="final/bank.html?level=2"><span class="lv-no" data-level="2">2</span><span class="tt">2단계 · 표준</span><span class="st"><span data-final-n="2">120</span>문제 · 교재 예제 유형</span><span class="prog pc-prog" data-final-level="2"><span class="kv-bar prog-bar" data-level="2"><i></i></span><span class="prog-txt"><b>0</b> / <span data-final-n="2">120</span> 맞음</span></span></a>
+          <a class="pcard" href="final/bank.html?level=3"><span class="lv-no" data-level="3">3</span><span class="tt">3단계 · 응용</span><span class="st"><span data-final-n="3">120</span>문제 · 교재 연습문제 유형</span><span class="prog pc-prog" data-final-level="3"><span class="kv-bar prog-bar" data-level="3"><i></i></span><span class="prog-txt"><b>0</b> / <span data-final-n="3">120</span> 맞음</span></span></a>
+          <a class="pcard" href="final/bank.html?level=4"><span class="lv-no" data-level="4">4</span><span class="tt">4단계 · 심화</span><span class="st"><span data-final-n="4">120</span>문제 · 개념을 엮는 심화</span><span class="prog pc-prog" data-final-level="4"><span class="kv-bar prog-bar" data-level="4"><i></i></span><span class="prog-txt"><b>0</b> / <span data-final-n="4">120</span> 맞음</span></span></a>
+        </nav>
+      </div>
+
+      <!-- 오른쪽: 목차(중간 · 기말) · 단계별 문제 수 -->
+      <div class="col col-r">
+        <i class="wire bus" aria-hidden="true"></i>
+        <h2 class="sec first tight" id="cm-toc">CONTENTS (목차)</h2>
+        <div class="note">
+          <div class="tabs" id="terms" role="group" aria-label="시험">
+            <span class="lbl">시험</span>
+            <button class="tab" type="button" data-term="mid" data-level="2" aria-pressed="true" title="벡터 ~ 그린 정리">중간고사</button>
+            <button class="tab" type="button" data-term="final" data-level="4" aria-pressed="false" title="푸리에 해석 · 복소해석">기말고사</button>
+          </div>
+        </div>
+        <nav class="rows" aria-labelledby="cm-toc" data-term-panel="mid">
+          <i class="wire pl" aria-hidden="true"></i>
+          <p class="row-cap" data-term-cap><b>중간고사</b> Ch.12 – 16.4</p>
+          <a class="row" href="concepts.html" aria-describedby="d0"><span class="tx"><span class="tt" id="t0">개념 정리</span><span class="st">Ch.12 – 16.4 · 출제 유형 · 8개 단위 · 492문제 연결</span></span><span class="no">01</span></a>
+          <a class="row" href="bank.html?level=1"><span class="tx"><span class="tt">문제 은행</span><span class="st">1~4단계 492문제</span></span><span class="no">02</span></a>
+          <a class="row" href="mock.html" aria-describedby="mock-d"><span class="tx"><span class="tt" id="mock-t">모의고사 · A–E 5세트</span><span class="st">10문항 · 권장 81분 · 목표 평균 70점</span></span><span class="no">03</span></a>
+          <a class="row" href="playbook.html" aria-describedby="pb-d"><span class="tx"><span class="tt" id="pb-t">풀이 행동강령</span><span class="st">유형별 체크리스트</span></span><span class="no">04</span></a>
+        </nav>
+        <nav class="rows" aria-labelledby="cm-toc" data-term-panel="final">
+          <i class="wire pl" aria-hidden="true"></i>
+          <p class="row-cap" data-term-cap><b>기말고사</b> Ch.12 · 15 · 17 – 19</p>
+          <a class="row" href="final/concepts.html"><span class="tx"><span class="tt">개념 정리</span><span class="st">Ch.12 · 15 · 17 – 19 · 출제 유형 · 7개 단위 · <span data-final-n="all">480</span>문제 연결</span></span><span class="no">01</span></a>
+          <a class="row" href="final/bank.html?level=1"><span class="tx"><span class="tt">문제 은행</span><span class="st">1~4단계 <span data-final-n="all">480</span>문제</span></span><span class="no">02</span></a>
+          <a class="row" href="final/mock.html"><span class="tx"><span class="tt">모의고사 · A–E 5세트</span><span class="st">10문항 · 권장 81분 · 15개 주제</span></span><span class="no">03</span></a>
+          <a class="row" href="final/playbook.html"><span class="tx"><span class="tt">풀이 행동강령</span><span class="st">유형별 체크리스트</span></span><span class="no">04</span></a>
+        </nav>
+        <h2 class="sec" id="by-h">BY LEVEL (단계별 문제 수)</h2>
+        <section class="side grow" aria-labelledby="by-h">
+          <i class="wire pl b" aria-hidden="true"></i>
+          <div class="kv-list" data-term-panel="mid">
+            <div class="kv"><div class="kv-line"><span class="k">1단계 · 공식 바로 적용</span><span class="v">120</span></div><div class="kv-bar"><i class="w95"></i></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">2단계 · 강의 예제·과제</span><span class="v">120</span></div><div class="kv-bar"><i class="w95"></i></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">3단계 · 복습·기출 유형</span><span class="v">126</span></div><div class="kv-bar"><i></i></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">4단계 · 실전형·심화</span><span class="v">126</span></div><div class="kv-bar"><i></i></div></div>
+          </div>
+          <div class="kv-list" data-term-panel="final">
+            <div class="kv"><div class="kv-line"><span class="k">1단계 · 공식 바로 적용</span><span class="v" data-final-n="1">120</span></div><div class="kv-bar"><i></i></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">2단계 · 교재 예제 유형</span><span class="v" data-final-n="2">120</span></div><div class="kv-bar"><i></i></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">3단계 · 교재 연습문제 유형</span><span class="v" data-final-n="3">120</span></div><div class="kv-bar"><i></i></div></div>
+            <div class="kv"><div class="kv-line"><span class="k">4단계 · 개념을 엮는 심화</span><span class="v" data-final-n="4">120</span></div><div class="kv-bar"><i></i></div></div>
+          </div>
+          <p class="side-foot" data-term-panel="mid"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13"><path d="M6.5.6l1.8 3.8 4.1.5-3 2.9.8 4.1-3.7-2-3.7 2 .8-4.1-3-2.9 4.1-.5z"></path></svg><span>1~4단계 492문제 · 모의고사 A–E 5세트</span></p>
+          <p class="side-foot" data-term-panel="final"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13"><path d="M6.5.6l1.8 3.8 4.1.5-3 2.9.8 4.1-3.7-2-3.7 2 .8-4.1-3-2.9 4.1-.5z"></path></svg><span>1~4단계 <span data-final-n="all">480</span>문제 · 모의고사 A–E 5세트</span></p>
         </section>
       </div>
     </div>
-
-    <article class="bk-sheet bk-paper" aria-labelledby="guide-h">
-      <div class="bk-runhead" data-book="cm" aria-hidden="true"><span><b>02</b>기초통신수학 II</span><span>일러두기</span></div>
-      <section class="wrap">
-        <h2 class="bk-sheet-title" id="guide-h">이 책의 구성</h2>
-        <dl class="bk-defs">
-          <dt>개념 정리<small>Ch.12 – 16.4 · 출제 유형</small></dt>
-          <dd id="d0">단원별 <em class="hl-gold">핵심 공식</em>과 시험에 나올 <em class="hl-teal">출제 유형 57가지</em>를 한 페이지에. 유형마다 풀이 순서와 바로 풀어 볼 문제를 연결했어요.</dd>
-          <dt>1단계 · 기본<small>120문제 · 공식 바로 적용</small></dt>
-          <dd id="d1">공식을 그대로 대입하면 풀리는 문제예요. <em class="hl-gold">편도함수·그래디언트, 극좌표·구면좌표 적분, 선적분</em>처럼 절대 놓치면 안 되는 계산부터.</dd>
-          <dt>2단계 · 표준<small>120문제 · 강의 예제·과제</small></dt>
-          <dd id="d2"><em class="hl-gold">강의 예제와 과제</em>를 숫자만 바꾼 유사 문제예요. 두 경로 극한, 연쇄법칙, 극값 판정, 적분 순서 바꾸기, 퍼텐셜까지.</dd>
-          <dt>3단계 · 응용<small>126문제 · 복습·기출 유형</small></dt>
-          <dd id="d3"><em class="hl-gold">복습문제와 기출</em> 수준의 여러 단계 문제예요. 곡선 경로 극한, 미분가능성의 정의, 닫힌 영역의 최대·최소, u·v 변수변환, 곡선을 닫는 그린 정리.</dd>
-          <dt>4단계 · 심화<small>126문제 · 실전형·심화</small></dt>
-          <dd id="d4"><em class="hl-red">기출 실전형과 심화</em> 고난도 문제예요. 2계 연쇄법칙, 그래디언트 복원, 질량중심, 특이점 벡터장처럼 개념을 엮어야 풀려요.</dd>
-          <dt>중간고사 모의고사 · A–E 5세트</dt>
-          <dd id="mock-d">시험 범위 15개 주제를 10문항에 모두 담은 A–E 세트(각 10문항 · 권장 81분 · 목표 평균 70점). 시간을 재면서 실전처럼 풀어 보세요.</dd>
-          <dt>풀이 행동강령 · 유형별 체크리스트</dt>
-          <dd id="pb-d">문제를 보면 무엇부터 할지 — 적분 범위 잡기, 변환 고르기, 경계에서 임계점 찾기까지 유형마다 순서대로 정리했어요. 내 행동강령과 비교해 빠진 것을 체크해 보세요.</dd>
-          <dt>기말고사<small>Zill Ch.12 · 15 · 17–19</small></dt>
-          <dd>푸리에 급수·적분·변환과 복소해석 범위의 개념 정리, 문제 은행, 모의고사, 풀이 행동강령이에요. 위 목차의 「기말고사」 탭에서 골라요.</dd>
-        </dl>
-      </section>
-      <div class="bk-folio">
-        <p class="foot">수업 자료의 강의 예제·복습문제·과제 유형을 바탕으로 새로 만든 개인 학습용 문제예요. 풀이 기록은 이 브라우저에만 저장돼요.</p>
-        <nav class="bk-folio-nav" aria-label="책 이동"><a href="/">← 서가로</a><span class="bk-folio-no">02</span><a href="concepts.html">첫 장 · 개념 정리 →</a></nav>
-      </div>
-    </article>
   </main>
 
   <script src="assets/common.js"></script>
@@ -192,22 +205,21 @@
   /* 시험 탭: 주소가 #final 이면 기말고사, 아니면 중간고사 목차를 펼쳐요. 스크립트가 없으면 두 목차가 차례로 다 보여요 */
   (function () {
     var bar = document.getElementById('terms');
-    var spread = bar && bar.closest('.bk-spread');
+    var spread = bar && bar.closest('[data-terms]');
     if (!spread) return;
-    var tabs = bar.querySelectorAll('a[data-term]');
+    var tabs = bar.querySelectorAll('[data-term]');
     var panels = spread.querySelectorAll('[data-term-panel]');
     var caps = spread.querySelectorAll('[data-term-cap]');
     for (var c = 0; c < caps.length; c++) caps[c].hidden = true;
     function render() {
       var term = location.hash === '#final' ? 'final' : 'mid';
       for (var i = 0; i < tabs.length; i++) {
-        if (tabs[i].getAttribute('data-term') === term) tabs[i].setAttribute('aria-current', 'page');
-        else tabs[i].removeAttribute('aria-current');
+        tabs[i].setAttribute('aria-pressed', tabs[i].getAttribute('data-term') === term ? 'true' : 'false');
       }
       for (var j = 0; j < panels.length; j++) panels[j].hidden = panels[j].getAttribute('data-term-panel') !== term;
     }
     bar.addEventListener('click', function (e) {
-      var a = e.target.closest('a[data-term]');
+      var a = e.target.closest('[data-term]');
       if (!a) return;
       e.preventDefault();
       history.replaceState(null, '', a.getAttribute('data-term') === 'final' ? '#final' : location.pathname + location.search);
@@ -217,7 +229,6 @@
     render();
   })();
   </script>
-  <script src="assets/spread.js?v=1796060644"></script>
   <script>
   (function () {
     var progress = window.CM ? window.CM.load() : {};
