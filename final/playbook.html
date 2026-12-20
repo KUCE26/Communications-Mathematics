@@ -5,49 +5,68 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>풀이 행동강령 · 기초통신수학 II 기말고사</title>
   <meta name="description" content="기초통신수학 II 기말고사 범위(교재 Zill Ch.12 · 15 · 17–19) 유형별 풀이 행동강령 6가지 — 순서대로 할 행동, 세부 체크, 신호 → 첫 행동 표, 모의고사 문항 연결. 내 강령과 비교 체크">
+  <meta name="theme-color" content="#72081f">
   <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <link rel="stylesheet" href="../assets/site.css?v=1796657703">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="../assets/book.css?v=1796644000">
+  <link rel="stylesheet" href="../assets/dash.css?v=1797700370">
+  <link rel="stylesheet" href="../assets/site.css?v=1797700370">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script defer src="../assets/common.js"></script>
   <script defer src="../assets/final-migrate.js?v=1796090924"></script>
   <script defer src="../assets/playbook.js?v=1796090924"></script>
-  <script defer src="../assets/pages.js?v=1796060644"></script>
+  <script defer src="../assets/pages.js?v=1797700370"></script>
 </head>
 <!-- 자동 생성 파일 — tools/final/playbook_content.py 를 고친 뒤 python3 tools/make_playbook.py --final 로 다시 만드세요. -->
-<body class="pb-page bk-desk" data-pb-scope="f">
-  <header class="top bk-bar">
-    <nav class="bk-crumbs" aria-label="위치">
-      <a class="bk-home" href="/"><span class="bk-home-k">KUCE26 </span>서가</a>
-      <span class="bk-sep" aria-hidden="true">›</span>
-      <a class="brand" href="../index.html#final"><span><b>기초통신수학 II</b>기말 풀이 행동강령</span></a>
-    </nav>
-    <nav class="top-links" aria-label="페이지">
-      <a href="concepts.html">개념 정리</a>
-      <a href="../index.html#final">대시보드</a>
-    </nav>
+<body class="pb-page cm-page cm-playbook" data-pb-scope="f">
+  <header class="dash-top">
+    <div class="dash-top-in">
+      <div class="brand-wrap">
+        <a class="brand" href="/">
+          <img src="../assets/img/ku-emblem.png" width="180" height="240" alt="고려대학교 교표">
+          <span class="brand-text">
+            <span class="brand-name">KUCE26</span>
+            <span class="brand-sub">박주언 · 고려대학교 차세대통신학과</span>
+          </span>
+        </a>
+        <span class="top-badge">개인 학습 기록</span>
+      </div>
+      <nav class="top-nav" aria-label="메뉴">
+        <a href="../index.html#final">목차</a>
+        <a href="concepts.html">개념 정리</a>
+        <a href="bank.html?level=1">문제 은행</a>
+        <a href="mock.html">모의고사</a>
+        <a href="playbook.html" aria-current="page">풀이 행동강령</a>
+      </nav>
+      <a class="top-btn" href="/">← KUCE26 홈</a>
+    </div>
   </header>
 
-  <div class="bk-sheet bk-paper">
-  <div class="bk-runhead" data-book="cm" aria-hidden="true"><span><b>02</b>기초통신수학 II</span><span>기말고사 · 04 풀이 행동강령</span></div>
+  <div class="page-head">
+    <nav class="crumbs" aria-label="위치"><a href="/">KUCE26</a> &nbsp;›&nbsp; 공부 은행 &nbsp;›&nbsp; <a href="../index.html#final">기초통신수학 II</a> &nbsp;›&nbsp; 기말 풀이 행동강령</nav>
+    <p class="hero-title">기말 풀이 행동강령 <span class="slash">//</span> PLAYBOOK</p>
+    <div class="hero-rule" aria-hidden="true"><svg width="92" height="16" viewBox="0 0 92 16" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M1 8h14c3 0 3-6 6-6s3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 12 6 12 3-12 6-12 3 6 6 6h14"></path></svg></div>
+  </div>
+
+  <div class="bk-sheet">
 
   <section class="hero wrap">
-    <p class="eyebrow ko">기말 시험 범위 Ch.12 · 15 · 17 – 19 · 유형별</p>
-    <h1>풀이 행동강령</h1>
-    <p class="lead">문제를 보고 <b>무엇부터, 어떤 순서로</b> 할지 유형마다 정리했어요. 대칭성으로 계수 줄이기, 변환 계수 확인, 경로 안 특이점 고르기처럼 놓치기 쉬운 세부 체크와, 그 유형이 나온 모의고사 문항까지 담았어요.</p>
-    <div class="facts">
-      <span><b>6</b>개 유형 카드</span>
-      <span><b>18</b>개 행동</span>
-      <span><b>6</b>개 세부 체크</span>
-      <span><b>9</b>개 신호 → 첫 행동</span>
+    <div class="gold-card hero-card">
+      <p class="eyebrow ko">기말 시험 범위 Ch.12 · 15 · 17 – 19 · 유형별</p>
+      <h1>풀이 행동강령</h1>
+      <p class="lead">문제를 보고 <b>무엇부터, 어떤 순서로</b> 할지 유형마다 정리했어요. 대칭성으로 계수 줄이기, 변환 계수 확인, 경로 안 특이점 고르기처럼 놓치기 쉬운 세부 체크와, 그 유형이 나온 모의고사 문항까지 담았어요.</p>
+      <div class="facts">
+        <span><b>6</b>개 유형 카드</span>
+        <span><b>18</b>개 행동</span>
+        <span><b>6</b>개 세부 체크</span>
+        <span><b>9</b>개 신호 → 첫 행동</span>
+      </div>
     </div>
   </section>
 
@@ -99,7 +118,7 @@
   <div class="bk-folio">
   <footer class="foot">수업 자료·교재(Zill)와 이 사이트의 기말 문제 은행 480문제 · 모의고사 50문항을 보고 정리한 개인 학습용 자료예요.<br>
     <a href="../index.html#final">대시보드</a> · <a href="concepts.html">개념 정리</a> · <a href="bank.html?level=1">문제 은행</a> · <a href="mock.html">모의고사</a></footer>
-    <nav class="bk-folio-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><span class="bk-folio-no">04</span><a href="/">서가로 돌아가기 →</a></nav>
+    <nav class="bk-folio-nav foot-nav" aria-label="쪽 이동"><a href="../index.html#final">← 목차로</a><a href="/">KUCE26 홈으로 →</a></nav>
   </div>
   </div>
   <noscript><p>체크·메모 기능과 수식 표시는 JavaScript가 필요해요.</p></noscript>
