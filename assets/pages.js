@@ -1,11 +1,11 @@
-/* 쪽 넘김 (책 양식 book.css v1.2.0) — 긴 본문을 책장 넘기듯 한 쪽씩 보여 줘요. 한 쪽 = 브라우저 화면 하나.
-   - 종이 높이는 화면에서 정하고(book.css --desk-h), 덩어리(카드·절)를 실제로 그려 보며 스크롤 없이 들어가는 만큼 한 쪽에 담아요.
+/* 쪽 넘김 (대시보드 양식 · 규칙은 site.css 「쪽 넘김」) — 긴 본문을 한 쪽씩 넘겨 보여 줘요. 한 쪽 = 브라우저 화면 하나.
+   - 판(.bk-sheet) 높이는 화면에서 정하고(site.css --desk-h), 덩어리(카드·절)를 실제로 그려 보며 스크롤 없이 들어가는 만큼 한 쪽에 담아요.
      그래서 쪽 수는 화면 크기에 따라 달라요. 장(단원)은 새 쪽에서 시작하고, 소단원 제목과 첫 카드는 떨어뜨리지 않아요.
    - 한 화면보다 큰 덩어리는 안의 문단·목록·표 줄 경계에서 나눠 다음 쪽으로 이어요. 그래도 안 되는 한 덩어리만 그 쪽 종이 안에서 스크롤해요.
    - 힌트·정답·풀이 펼치기, 필터, 비교 모드, 창 크기 바꾸기가 일어나면 다시 담고, 보던 덩어리가 있는 쪽을 계속 보여 줘요.
    - 기존 주소·앵커(#c12 #t-… #ch14 #p2-05 #q3 #sec-plan #u14a #p-14-domain …)는 그 앵커가 든 쪽을 펼쳐요.
    - 숨김은 이 스크립트가 붙이는 클래스(.bk-fit-sheet · .bk-paged · .bk-off)로만 해요. 스크립트가 꺼지거나 실패하면 지금처럼 긴 한 장이에요.
-   - 인쇄할 때는 쪽 나눔 없이 전부 찍혀요(book.css 의 숨김·맞춤 규칙이 화면 전용).
+   - 인쇄할 때는 쪽 나눔 없이 전부 찍혀요(site.css 의 숨김·맞춤 규칙이 화면 전용).
    - 저장소(localStorage)나 외부 요청은 쓰지 않아요. 쪽 위치는 주소의 # 에만 남겨요(새로고침해도 같은 자리). */
 (function () {
   'use strict';
@@ -87,8 +87,9 @@
 
   /* 종이 위 크롬(늘 보임): 머리글 · 색인 띠 · 쪽 넘김 막대. 나머지 종이 자식은 앞(장 표제·도구 줄)·뒤(다음 장·판권) 덩어리 */
   var band = sheet.querySelector(':scope > .toc, :scope > .filterbar');
+  function aside(el) { return getComputedStyle(el).position === 'absolute'; }   // 넓은 화면에서 옆 기둥에 놓인 칸(안내 카드 · 단원/기록): 쪽마다 그대로 보여요
   function isChrome(el) {
-    return el === root || el === band || el.hidden || el.matches('.bk-runhead, .bk-pager, script, noscript, .pb-float');
+    return el === root || el === band || el.hidden || el.matches('.bk-runhead, .bk-pager, script, noscript, .pb-float') || aside(el);
   }
 
   /* ── 상태 ── */
@@ -171,7 +172,7 @@
   function capacity() {  // 머리글·색인 띠·쪽 막대를 뺀 종이 안 높이
     var h = sheet.clientHeight;
     Array.prototype.forEach.call(sheet.children, function (c) {
-      if (c === bottom || c === band || c.classList.contains('bk-runhead')) h -= c.getBoundingClientRect().height;
+      if (c === bottom || (c === band && !aside(c)) || c.classList.contains('bk-runhead')) h -= c.getBoundingClientRect().height;
     });
     return h - 24;
   }
@@ -206,8 +207,12 @@
   }
 
   /* ── 쪽 나누기: 종이에 실제로 그려 보며 넘치기 직전까지 담아요 ── */
+  function place() {     // 판 높이 = 화면에서 판 위쪽(머리띠 · 제목 띠)을 뺀 나머지 (site.css --desk-h)
+    document.documentElement.style.setProperty('--sheet-top', Math.ceil(sheet.getBoundingClientRect().top + (window.pageYOffset || 0)) + 'px');
+  }
   function paginate() {
     clearAll();
+    place();
     sheet.classList.add('bk-fit-sheet', 'bk-paged');
     sheet.classList.remove('bk-scroll');
     document.documentElement.classList.add('bk-fit-on');
