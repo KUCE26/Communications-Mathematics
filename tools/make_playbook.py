@@ -334,8 +334,8 @@ def page_html():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="assets/dash.css?v=1797857568">
-  <link rel="stylesheet" href="assets/site.css?v=1797857568">
+  <link rel="stylesheet" href="assets/dash.css?v=1797863082">
+  <link rel="stylesheet" href="assets/site.css?v=1797863082">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script defer src="assets/common.js"></script>
@@ -475,8 +475,8 @@ def page_html_final():
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&display=swap">
-  <link rel="stylesheet" href="../assets/dash.css?v=1797857568">
-  <link rel="stylesheet" href="../assets/site.css?v=1797857568">
+  <link rel="stylesheet" href="../assets/dash.css?v=1797863082">
+  <link rel="stylesheet" href="../assets/site.css?v=1797863082">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <script defer src="../assets/common.js"></script>
