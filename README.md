@@ -138,7 +138,7 @@ bank.html           문제 은행 (?level=1..4)
 mock.html           모의고사 (?set=1~5 → A~E세트)
 login.html          예전 로그인 주소 → 대시보드로 넘기기만 해요
 assets/
-  dash.css          KUCE26 공통 대시보드 양식 정본의 사본 (v4.0.0 · 첫 화면 kuce26.github.io 와 같은 파일이라 직접 고치지 않아요)
+  dash.css          KUCE26 공통 대시보드 양식 정본의 사본 (v4.1.0 · 첫 화면 kuce26.github.io 와 같은 파일이라 직접 고치지 않아요)
   site.css          이 사이트 전용 스타일(대시보드 · 개념 · 문제 은행 · 모의고사 · 행동강령 · 쪽 넘김) · 전용 색은 맨 위 :root 토큰으로만
   book.css          예전 책 양식 v2.0.0 사본 — 지금은 어느 쪽도 불러오지 않고 파일만 남겨 둬요 (spread.js 도 같아요)
   common.js         수식 렌더링(KaTeX), 풀이 기록 저장 (이 브라우저), 예전 계정별 기록 합치기
