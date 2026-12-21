@@ -8,8 +8,8 @@
   --retry: #f0c674;    --retry-wash: rgba(240, 198, 116, .12); --on-retry: #2e2206;
   --bad: #ffa598;      --bad-wash: rgba(255, 165, 152, .14);
   --link: #a8d4ec;     --link-wash: rgba(168, 212, 236, .1);
-  --gold-wash: rgba(217, 187, 126, .1);
-  --flash: rgba(227, 194, 122, .45);
+  --gold-wash: rgba(234, 93, 109, .1);
+  --flash: rgba(234, 93, 109, .4);
   --clear: rgba(0, 0, 0, 0);
   /* 단계 색: 1 청록 · 2 금색 · 3 주황 · 4 분홍. 작은 숫자와 점에만 써요. --lv 가 지금 단계 색 */
   --lv-1: #8fd6e2;
